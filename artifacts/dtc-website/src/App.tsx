@@ -1,59 +1,42 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Route, Switch } from "wouter";
 import { Navbar } from "@/components/Navbar";
-import { Ticker } from "@/components/Ticker";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { Categories } from "@/components/Categories";
-import { Catalogue } from "@/components/Catalogue";
-import { Brands } from "@/components/Brands";
-import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { useEffect } from "react";
+import { HomePage } from "@/pages/HomePage";
+import { ProductsPage } from "@/pages/ProductsPage";
+import { CataloguePage } from "@/pages/CataloguePage";
+import { AboutPage } from "@/pages/AboutPage";
+import { ContactPage } from "@/pages/ContactPage";
 
 const queryClient = new QueryClient();
 
+function NotFound() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen text-center px-6">
+      <div className="text-8xl font-extrabold text-gray-100 mb-4">404</div>
+      <h1 className="text-2xl font-extrabold text-gray-900 mb-2">Page not found</h1>
+      <p className="text-gray-500 mb-8">This page doesn't exist.</p>
+      <a href="/" className="btn-primary text-sm">Go Home</a>
+    </div>
+  );
+}
+
 function App() {
-  useEffect(() => {
-    const link1 = document.createElement("link");
-    link1.rel = "preconnect";
-    link1.href = "https://fonts.googleapis.com";
-    document.head.appendChild(link1);
-
-    const link2 = document.createElement("link");
-    link2.rel = "preconnect";
-    link2.href = "https://fonts.gstatic.com";
-    link2.crossOrigin = "anonymous";
-    document.head.appendChild(link2);
-
-    const link3 = document.createElement("link");
-    link3.rel = "stylesheet";
-    link3.href =
-      "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap";
-    document.head.appendChild(link3);
-
-    document.title = "Dharamdas Trading Company | Sofa Hardware & Accessories | Bengaluru";
-
-    const metaDesc = document.createElement("meta");
-    metaDesc.name = "description";
-    metaDesc.content =
-      "Dharamdas Trading Company — Bengaluru's one-stop shop for sofa hardware, recliner mechanisms, fancy legs, springs, tools, threads and foam. Located at VV Puram & Ullal Main Road.";
-    document.head.appendChild(metaDesc);
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="min-h-screen bg-[hsl(30,15%,6%)]">
+        <div className="min-h-screen bg-[#FAFAFA]">
           <Navbar />
-          <Ticker />
           <main>
-            <Hero />
-            <About />
-            <Categories />
-            <Brands />
-            <Catalogue />
-            <Contact />
+            <Switch>
+              <Route path="/" component={HomePage} />
+              <Route path="/products" component={ProductsPage} />
+              <Route path="/catalogue" component={CataloguePage} />
+              <Route path="/about" component={AboutPage} />
+              <Route path="/contact" component={ContactPage} />
+              <Route component={NotFound} />
+            </Switch>
           </main>
           <Footer />
         </div>
