@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Mail, MessageCircle, Phone, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { BRAND, type Product } from "../data/site";
 
@@ -315,10 +315,6 @@ export function ProductModal({
                 >
                   <MessageCircle size={15} />
                   Ask on WhatsApp
-                </a>
-                <a href={BRAND.emailHref} className="button button-secondary">
-                  <Mail size={15} />
-                  Email
                 </a>
               </div>
             </div>

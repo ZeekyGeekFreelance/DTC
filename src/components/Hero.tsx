@@ -25,7 +25,7 @@ export function Hero() {
       <div className="container-wide">
         <div className="hero-shell">
           <div className="hero-copy">
-            <span className="chip" data-reveal>
+            <span className="chip hero-copy__chip" data-reveal>
               Bengaluru supplier for upholstery workshops
             </span>
 

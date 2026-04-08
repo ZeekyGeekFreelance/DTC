@@ -45,8 +45,10 @@ export function Footer() {
               {STORES.map((store) => (
                 <article key={store.name}>
                   <strong>{store.name}</strong>
-                  <p>{store.address}</p>
-                  <p>{store.city}</p>
+                  <a href={store.mapsUrl} target="_blank" rel="noreferrer">
+                    <p>{store.address}</p>
+                    <p>{store.city}</p>
+                  </a>
                 </article>
               ))}
             </div>
