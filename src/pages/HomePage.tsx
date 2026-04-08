@@ -81,7 +81,7 @@ export function HomePage() {
   const productItems = getLoopedPageItems(featuredProducts, productPage, PRODUCT_PAGE_SIZE);
 
   return (
-    <>
+    <div className="home-page">
       <Hero />
 
       <section className="section-gap">
@@ -92,26 +92,6 @@ export function HomePage() {
               title="Core ranges buyers check first."
               description="Quick visual access to recliners, leg collections, trims, and workshop essentials."
             />
-            <div className="section-nav" data-reveal>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Previous featured ranges"
-                onClick={() =>
-                  setRangePage((current) => (current - 1 + rangePageCount) % rangePageCount)
-                }
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Next featured ranges"
-                onClick={() => setRangePage((current) => (current + 1) % rangePageCount)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
           </div>
 
           <div className="featured-range-grid">
@@ -153,18 +133,43 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="section-index" data-reveal>
-            <div className="section-index__dots">
-              {Array.from({ length: rangePageCount }).map((_, index) => (
-                <button
-                  key={`range-page-${index}`}
-                  type="button"
-                  className={`section-index__dot${index === rangePage ? " is-active" : ""}`}
-                  onClick={() => setRangePage(index)}
-                  aria-label={`Go to featured ranges page ${index + 1}`}
-                />
-              ))}
+          <div className="section-index section-index--with-arrows" data-reveal>
+            <div className="section-index__pager">
+              <button
+                type="button"
+                className="icon-button section-index__arrow"
+                onPointerDown={(event) => event.stopPropagation()}
+                aria-label="Previous featured ranges"
+                onClick={() =>
+                  setRangePage((current) => (current - 1 + rangePageCount) % rangePageCount)
+                }
+              >
+                <ChevronLeft size={18} />
+              </button>
+
+              <div className="section-index__dots">
+                {Array.from({ length: rangePageCount }).map((_, index) => (
+                  <button
+                    key={`range-page-${index}`}
+                    type="button"
+                    className={`section-index__dot${index === rangePage ? " is-active" : ""}`}
+                    onClick={() => setRangePage(index)}
+                    aria-label={`Go to featured ranges page ${index + 1}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="icon-button section-index__arrow"
+                onPointerDown={(event) => event.stopPropagation()}
+                aria-label="Next featured ranges"
+                onClick={() => setRangePage((current) => (current + 1) % rangePageCount)}
+              >
+                <ChevronRight size={18} />
+              </button>
             </div>
+
             <span>
               {String(rangePage + 1).padStart(2, "0")} / {String(rangePageCount).padStart(2, "0")}
             </span>
@@ -180,34 +185,11 @@ export function HomePage() {
               title="Selected stock highlights."
               description="Open key items for photos, features, and contact-ready product details."
             />
-            <div className="section-nav" data-reveal>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Previous featured products"
-                onClick={() =>
-                  setProductPage((current) => (current - 1 + productPageCount) % productPageCount)
-                }
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Next featured products"
-                onClick={() => setProductPage((current) => (current + 1) % productPageCount)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-3">
             {productItems.map((product, index) => (
-              <div
-                key={`product-slot-${index}`}
-                style={{ transitionDelay: `${index * 80}ms` }}
-              >
+              <div key={`product-slot-${index}`} style={{ transitionDelay: `${index * 80}ms` }}>
                 <ProductCard
                   product={product}
                   onOpen={() => navigate(`/products#${product.id}`)}
@@ -217,18 +199,43 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="section-index" data-reveal>
-            <div className="section-index__dots">
-              {Array.from({ length: productPageCount }).map((_, index) => (
-                <button
-                  key={`product-page-${index}`}
-                  type="button"
-                  className={`section-index__dot${index === productPage ? " is-active" : ""}`}
-                  onClick={() => setProductPage(index)}
-                  aria-label={`Go to featured products page ${index + 1}`}
-                />
-              ))}
+          <div className="section-index section-index--with-arrows" data-reveal>
+            <div className="section-index__pager">
+              <button
+                type="button"
+                className="icon-button section-index__arrow"
+                onPointerDown={(event) => event.stopPropagation()}
+                aria-label="Previous featured products"
+                onClick={() =>
+                  setProductPage((current) => (current - 1 + productPageCount) % productPageCount)
+                }
+              >
+                <ChevronLeft size={18} />
+              </button>
+
+              <div className="section-index__dots">
+                {Array.from({ length: productPageCount }).map((_, index) => (
+                  <button
+                    key={`product-page-${index}`}
+                    type="button"
+                    className={`section-index__dot${index === productPage ? " is-active" : ""}`}
+                    onClick={() => setProductPage(index)}
+                    aria-label={`Go to featured products page ${index + 1}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="icon-button section-index__arrow"
+                onPointerDown={(event) => event.stopPropagation()}
+                aria-label="Next featured products"
+                onClick={() => setProductPage((current) => (current + 1) % productPageCount)}
+              >
+                <ChevronRight size={18} />
+              </button>
             </div>
+
             <span>
               {String(productPage + 1).padStart(2, "0")} / {String(productPageCount).padStart(2, "0")}
             </span>
@@ -310,6 +317,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
+

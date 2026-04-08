@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type MediaCarouselProps = {
   images: string[];
@@ -19,6 +19,8 @@ const aspectClassMap: Record<NonNullable<MediaCarouselProps["aspect"]>, string> 
   square: "media-carousel--square",
   wide: "media-carousel--wide",
 };
+
+const SWIPE_THRESHOLD = 36;
 
 export function MediaCarousel({
   images,
@@ -45,6 +47,8 @@ export function MediaCarousel({
   );
   const [activeIndex, setActiveIndex] = useState(hasLoop ? 1 : 0);
   const [animateTrack, setAnimateTrack] = useState(true);
+  const swipeStartX = useRef<number | null>(null);
+  const swipeDeltaX = useRef(0);
   const visibleIndex = hasLoop
     ? (activeIndex - 1 + safeImages.length) % safeImages.length
     : activeIndex;
@@ -104,8 +108,42 @@ export function MediaCarousel({
     setActiveIndex(index + 1);
   };
 
+  const beginSwipe = (clientX: number) => {
+    swipeStartX.current = clientX;
+    swipeDeltaX.current = 0;
+  };
+
+  const trackSwipe = (clientX: number) => {
+    if (swipeStartX.current === null) {
+      return;
+    }
+
+    swipeDeltaX.current = clientX - swipeStartX.current;
+  };
+
+  const finishSwipe = () => {
+    if (swipeStartX.current === null) {
+      return;
+    }
+
+    const delta = swipeDeltaX.current;
+    swipeStartX.current = null;
+    swipeDeltaX.current = 0;
+
+    if (!hasLoop || Math.abs(delta) < SWIPE_THRESHOLD) {
+      return;
+    }
+
+    setActiveIndex((current) => (delta < 0 ? current + 1 : current - 1));
+  };
+
   return (
-    <div className={`media-carousel ${aspectClassMap[aspect]} ${className}`.trim()}>
+    <div
+      className={`media-carousel ${aspectClassMap[aspect]} ${className}`.trim()}
+      onTouchStart={(event) => beginSwipe(event.changedTouches[0].clientX)}
+      onTouchMove={(event) => trackSwipe(event.changedTouches[0].clientX)}
+      onTouchEnd={finishSwipe}
+    >
       <div
         className="media-carousel__track"
         style={{
@@ -134,6 +172,7 @@ export function MediaCarousel({
           <button
             type="button"
             className="media-carousel__nav media-carousel__nav--prev"
+            onPointerDown={(event) => event.stopPropagation()}
             onClick={() => setActiveIndex((current) => current - 1)}
             aria-label="Previous image"
           >
@@ -142,6 +181,7 @@ export function MediaCarousel({
           <button
             type="button"
             className="media-carousel__nav media-carousel__nav--next"
+            onPointerDown={(event) => event.stopPropagation()}
             onClick={() => setActiveIndex((current) => current + 1)}
             aria-label="Next image"
           >
@@ -178,3 +218,4 @@ export function MediaCarousel({
     </div>
   );
 }
+

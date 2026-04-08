@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import type { Product } from "../data/site";
 import { MediaCarousel } from "./MediaCarousel";
 
@@ -6,9 +6,15 @@ type ProductCardProps = {
   product: Product;
   onOpen: (product: Product) => void;
   whatsappUrl: string;
+  carouselAutoPlay?: boolean;
 };
 
-export function ProductCard({ product, onOpen, whatsappUrl }: ProductCardProps) {
+export function ProductCard({
+  product,
+  onOpen,
+  whatsappUrl,
+  carouselAutoPlay = true,
+}: ProductCardProps) {
   return (
     <article className="product-card" data-reveal>
       <div className="product-card__media">
@@ -16,7 +22,7 @@ export function ProductCard({ product, onOpen, whatsappUrl }: ProductCardProps) 
           images={product.images}
           alt={product.name}
           aspect="landscape"
-          autoPlay
+          autoPlay={carouselAutoPlay}
           showArrows
           showDots
           showCount={false}

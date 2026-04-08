@@ -1,7 +1,8 @@
-﻿import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, MapPin, Phone } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, MapPin, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { BRAND, HERO_MEDIA, STATS } from "../data/site";
+import { AnimatedCount } from "./AnimatedCount";
 
 export function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -55,7 +56,7 @@ export function Hero() {
             <div className="hero-stats" data-reveal style={{ transitionDelay: "380ms" }}>
               {STATS.map((stat) => (
                 <article key={stat.label} className="hero-stat-card">
-                  <strong>{stat.value}</strong>
+                  <strong><AnimatedCount value={stat.value} /></strong>
                   <span>{stat.label}</span>
                 </article>
               ))}
@@ -64,7 +65,14 @@ export function Hero() {
 
           <div className="hero-showcase" data-reveal="right">
             <div className="hero-showcase__frame">
-              <img src={activeItem.image} alt={activeItem.title} className="hero-showcase__image" />
+              <img
+                src={activeItem.image}
+                alt={activeItem.title}
+                className="hero-showcase__image"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
               <div className="hero-showcase__overlay" />
 
               <div className="hero-showcase__topbar">
@@ -118,7 +126,7 @@ export function Hero() {
                   className={`hero-showcase__rail-item${index === activeIndex ? " is-active" : ""}`}
                   onClick={() => goTo(index)}
                 >
-                  <img src={item.image} alt={item.title} />
+                  <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
                   <div>
                     <span>{item.eyebrow}</span>
                     <strong>{item.title}</strong>

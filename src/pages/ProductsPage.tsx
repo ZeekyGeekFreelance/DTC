@@ -1,4 +1,4 @@
-﻿import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { CustomSelect } from "../components/CustomSelect";
@@ -313,6 +313,7 @@ export function ProductsPage() {
                     product={product}
                     onOpen={openProduct}
                     whatsappUrl={buildWhatsappUrl(product)}
+                    carouselAutoPlay
                   />
                 ))}
               </div>
@@ -374,4 +375,5 @@ export function ProductsPage() {
     </div>
   );
 }
+
 

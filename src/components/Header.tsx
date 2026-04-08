@@ -1,5 +1,5 @@
-﻿import { Menu, Phone, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { BRAND } from "../data/site";
 
@@ -18,6 +18,8 @@ function isActivePath(currentPath: string, href: string) {
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuPanelRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const [location] = useLocation();
 
   useEffect(() => {
@@ -30,6 +32,35 @@ export function Header() {
   useEffect(() => {
     setMenuOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (menuPanelRef.current?.contains(target) || menuButtonRef.current?.contains(target)) {
+        return;
+      }
+
+      setMenuOpen(false);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
 
   return (
     <>
@@ -64,10 +95,11 @@ export function Header() {
               <Phone size={14} />
               {BRAND.phone}
             </a>
-            <Link href="/contact" className="button button-primary hidden md:inline-flex">
+            <Link href="/contact" className="button button-primary hidden md:inline-flex site-header__quote">
               Get a quote
             </Link>
             <button
+              ref={menuButtonRef}
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               className="site-header__menu"
@@ -80,8 +112,12 @@ export function Header() {
       </header>
 
       {menuOpen ? (
-        <div className="mobile-nav">
-          <div className="mobile-nav__panel surface-card">
+        <div className="mobile-nav" onClick={() => setMenuOpen(false)}>
+          <div
+            ref={menuPanelRef}
+            className="mobile-nav__panel surface-card"
+            onClick={(event) => event.stopPropagation()}
+          >
             <nav className="mobile-nav__list">
               {NAV_ITEMS.map((item) => {
                 const active = isActivePath(location, item.href);
@@ -97,6 +133,9 @@ export function Header() {
                 );
               })}
             </nav>
+            <Link href="/contact" className="button button-primary w-full justify-center mt-4">
+              Get a quote
+            </Link>
             <a href={BRAND.phoneHref} className="button button-secondary w-full justify-center mt-4">
               <Phone size={15} />
               {BRAND.phone}
@@ -107,3 +146,4 @@ export function Header() {
     </>
   );
 }
+

@@ -1,4 +1,4 @@
-﻿import { ChevronLeft, ChevronRight, Download, Mail, Phone } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Mail, Phone } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SectionHeading } from "../components/SectionHeading";
@@ -23,10 +23,6 @@ export function CataloguePage() {
     setGridPage(Math.floor(selectedIndex / PAGE_GRID_SIZE));
   }, [selectedIndex]);
 
-  useEffect(() => {
-    gridBodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-  }, [gridPage]);
-
   const visiblePages = useMemo(
     () =>
       CATALOGUE_PAGES.slice(
@@ -42,8 +38,20 @@ export function CataloguePage() {
 
   const goToGridPage = (index: number) => {
     const resolvedPage = Math.max(0, Math.min(totalGridPages - 1, index));
+    const previousScrollY = window.scrollY;
+
     setGridPage(resolvedPage);
     setSelectedIndex(resolvedPage * PAGE_GRID_SIZE);
+
+    if (gridBodyRef.current) {
+      gridBodyRef.current.scrollTop = 0;
+    }
+
+    window.requestAnimationFrame(() => {
+      if (Math.abs(window.scrollY - previousScrollY) > 1) {
+        window.scrollTo(0, previousScrollY);
+      }
+    });
   };
 
   return (
@@ -159,7 +167,10 @@ export function CataloguePage() {
               <button
                 type="button"
                 className="pagination-row__button pagination-row__button--arrow"
-                onClick={() => goToGridPage(gridPage - 1)}
+                onClick={(event) => {
+                  event.currentTarget.blur();
+                  goToGridPage(gridPage - 1);
+                }}
                 aria-label="Previous catalogue page group"
                 disabled={gridPage === 0}
               >
@@ -171,7 +182,10 @@ export function CataloguePage() {
                   key={`catalogue-grid-page-${index}`}
                   type="button"
                   className={`pagination-row__button${index === gridPage ? " is-active" : ""}`}
-                  onClick={() => goToGridPage(index)}
+                  onClick={(event) => {
+                    event.currentTarget.blur();
+                    goToGridPage(index);
+                  }}
                 >
                   {String(index + 1).padStart(2, "0")}
                 </button>
@@ -180,7 +194,10 @@ export function CataloguePage() {
               <button
                 type="button"
                 className="pagination-row__button pagination-row__button--arrow"
-                onClick={() => goToGridPage(gridPage + 1)}
+                onClick={(event) => {
+                  event.currentTarget.blur();
+                  goToGridPage(gridPage + 1);
+                }}
                 aria-label="Next catalogue page group"
                 disabled={gridPage === totalGridPages - 1}
               >
@@ -193,3 +210,4 @@ export function CataloguePage() {
     </div>
   );
 }
+
