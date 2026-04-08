@@ -313,7 +313,6 @@ export function ProductsPage() {
                     product={product}
                     onOpen={openProduct}
                     whatsappUrl={buildWhatsappUrl(product)}
-                    carouselAutoPlay
                   />
                 ))}
               </div>

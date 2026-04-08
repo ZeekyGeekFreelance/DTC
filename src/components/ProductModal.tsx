@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Mail, MessageCircle, Phone, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BRAND, type Product } from "../data/site";
 
 type ProductModalProps = {
@@ -8,8 +8,6 @@ type ProductModalProps = {
   onClose: () => void;
   onOpenProduct: (product: Product) => void;
 };
-
-const SWIPE_THRESHOLD = 40;
 
 function buildWhatsappUrl(product: Product) {
   const message = `Hello, I want details about ${product.name} from the ${product.categoryTitle} range. Catalogue ref: ${product.referencePageIds.join(", ")}.`;
@@ -28,8 +26,6 @@ export function ProductModal({
   );
   const [activeImage, setActiveImage] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
-  const swipeStartX = useRef<number | null>(null);
-  const swipeDeltaX = useRef(0);
 
   useEffect(() => {
     setActiveImage(0);
@@ -38,13 +34,7 @@ export function ProductModal({
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
-    const previousPaddingRight = document.body.style.paddingRight;
-    const scrollbarCompensation = window.innerWidth - document.documentElement.clientWidth;
-
     document.body.style.overflow = "hidden";
-    if (scrollbarCompensation > 0) {
-      document.body.style.paddingRight = `${scrollbarCompensation}px`;
-    }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -69,7 +59,6 @@ export function ProductModal({
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      document.body.style.paddingRight = previousPaddingRight;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [fullscreen, media.length, onClose]);
@@ -78,49 +67,13 @@ export function ProductModal({
     setActiveImage((current) => (current + direction + media.length) % media.length);
   };
 
-  const startSwipe = (clientX: number) => {
-    swipeStartX.current = clientX;
-    swipeDeltaX.current = 0;
-  };
-
-  const updateSwipe = (clientX: number) => {
-    if (swipeStartX.current === null) {
-      return;
-    }
-
-    swipeDeltaX.current = clientX - swipeStartX.current;
-  };
-
-  const commitSwipe = () => {
-    if (swipeStartX.current === null) {
-      return;
-    }
-
-    const delta = swipeDeltaX.current;
-    swipeStartX.current = null;
-    swipeDeltaX.current = 0;
-
-    if (media.length <= 1 || Math.abs(delta) < SWIPE_THRESHOLD) {
-      return;
-    }
-
-    move(delta < 0 ? 1 : -1);
-  };
-
   return (
     <>
       {fullscreen ? (
-        <div
-          className="product-modal__fullscreen"
-          onClick={() => setFullscreen(false)}
-          onTouchStart={(event) => startSwipe(event.changedTouches[0].clientX)}
-          onTouchMove={(event) => updateSwipe(event.changedTouches[0].clientX)}
-          onTouchEnd={commitSwipe}
-        >
+        <div className="product-modal__fullscreen" onClick={() => setFullscreen(false)}>
           <button
             type="button"
             className="product-modal__fullscreen-close"
-            onPointerDown={(event) => event.stopPropagation()}
             onClick={() => setFullscreen(false)}
             aria-label="Exit full screen image"
           >
@@ -131,7 +84,6 @@ export function ProductModal({
             <button
               type="button"
               className="product-modal__fullscreen-nav is-prev"
-              onPointerDown={(event) => event.stopPropagation()}
               onClick={(event) => {
                 event.stopPropagation();
                 move(-1);
@@ -152,7 +104,6 @@ export function ProductModal({
             <button
               type="button"
               className="product-modal__fullscreen-nav is-next"
-              onPointerDown={(event) => event.stopPropagation()}
               onClick={(event) => {
                 event.stopPropagation();
                 move(1);
@@ -185,12 +136,7 @@ export function ProductModal({
           <div className="product-modal__layout">
             <div className="product-modal__media-pane">
               <div className="product-modal__gallery-shell">
-                <div
-                  className="product-modal__gallery-window"
-                  onTouchStart={(event) => startSwipe(event.changedTouches[0].clientX)}
-                  onTouchMove={(event) => updateSwipe(event.changedTouches[0].clientX)}
-                  onTouchEnd={commitSwipe}
-                >
+                <div className="product-modal__gallery-window">
                   <div
                     className="product-modal__gallery-track"
                     style={{ transform: `translateX(-${activeImage * 100}%)` }}
@@ -221,11 +167,7 @@ export function ProductModal({
                     <button
                       type="button"
                       className="product-modal__gallery-nav is-prev"
-                      onPointerDown={(event) => event.stopPropagation()}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        move(-1);
-                      }}
+                      onClick={() => move(-1)}
                       aria-label="Previous image"
                     >
                       <ChevronLeft size={18} />
@@ -233,11 +175,7 @@ export function ProductModal({
                     <button
                       type="button"
                       className="product-modal__gallery-nav is-next"
-                      onPointerDown={(event) => event.stopPropagation()}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        move(1);
-                      }}
+                      onClick={() => move(1)}
                       aria-label="Next image"
                     >
                       <ChevronRight size={18} />
@@ -253,7 +191,6 @@ export function ProductModal({
                         type="button"
                         className={`product-modal__gallery-dot${index === activeImage ? " is-active" : ""}`}
                         aria-label={`Go to image ${index + 1}`}
-                        onPointerDown={(event) => event.stopPropagation()}
                         onClick={() => setActiveImage(index)}
                       />
                     ))}
@@ -262,15 +199,6 @@ export function ProductModal({
                     {String(activeImage + 1).padStart(2, "0")} / {String(media.length).padStart(2, "0")}
                   </span>
                 </div>
-
-                <button
-                  type="button"
-                  className="product-modal__expand"
-                  onPointerDown={(event) => event.stopPropagation()}
-                  onClick={() => setFullscreen(true)}
-                >
-                  Open full screen image
-                </button>
               </div>
 
               {media.length > 1 ? (
@@ -289,6 +217,14 @@ export function ProductModal({
                   ))}
                 </div>
               ) : null}
+
+              <button
+                type="button"
+                className="product-modal__expand"
+                onClick={() => setFullscreen(true)}
+              >
+                Open full screen image
+              </button>
             </div>
 
             <div className="product-modal__content">
@@ -298,7 +234,6 @@ export function ProductModal({
                 </p>
                 <h2 className="product-modal__title">{product.name}</h2>
                 <p className="product-modal__description">{product.description}</p>
-                <p className="product-modal__mobile-hint">Swipe up for full specifications</p>
               </div>
 
               <div className="product-modal__info-scroll">
@@ -393,5 +328,3 @@ export function ProductModal({
     </>
   );
 }
-
-

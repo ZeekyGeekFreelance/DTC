@@ -6,15 +6,9 @@ type ProductCardProps = {
   product: Product;
   onOpen: (product: Product) => void;
   whatsappUrl: string;
-  carouselAutoPlay?: boolean;
 };
 
-export function ProductCard({
-  product,
-  onOpen,
-  whatsappUrl,
-  carouselAutoPlay = true,
-}: ProductCardProps) {
+export function ProductCard({ product, onOpen, whatsappUrl }: ProductCardProps) {
   return (
     <article className="product-card" data-reveal>
       <div className="product-card__media">
@@ -22,7 +16,7 @@ export function ProductCard({
           images={product.images}
           alt={product.name}
           aspect="landscape"
-          autoPlay={carouselAutoPlay}
+          autoPlay
           showArrows
           showDots
           showCount={false}
