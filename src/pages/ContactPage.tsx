@@ -66,7 +66,7 @@ export function ContactPage() {
           <Breadcrumbs current="Contact" />
           <div className="mt-8">
             <SectionHeading
-              eyebrow="Contact DTC"
+              eyebrow="Contact Dharamdas Trading Company"
               title="Speak with the team for stock checks, product guidance, and store visits."
               description="Reach Dharamdas Trading Company by phone, WhatsApp, email, or an enquiry message with the product range you need."
             />
@@ -117,7 +117,7 @@ export function ContactPage() {
               </div>
               <div>
                 <strong>WhatsApp enquiries</strong>
-                <p>Best for quick checks on availability, brand preference, and product photos.</p>
+                <p>Best for quick checks on Dharamdas Trading Company stock availability, brand preference, and product photos.</p>
               </div>
             </a>
 

@@ -63,7 +63,7 @@ export function CataloguePage() {
             <SectionHeading
               eyebrow="Catalogue"
               title="Browse the printed range from cover to contact details."
-              description="Review recliners, trims, tools, legs, and workshop supplies from the company brochure before you download or enquire."
+              description={`Review recliners, trims, tools, legs, and workshop supplies from the ${BRAND.name} brochure before you download or enquire.`}
             />
           </div>
         </div>

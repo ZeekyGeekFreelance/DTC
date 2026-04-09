@@ -205,8 +205,8 @@ export function ProductsPage() {
               <span className="chip">{filteredProducts.length} products</span>
               <h2>Browse stock by family, range, and brand.</h2>
               <p>
-                Review the live range, narrow by application, and open any item for
-                photos, features, and enquiry details.
+                Review the live Dharamdas Trading Company range, narrow by application,
+                and open any item for photos, features, and enquiry details.
               </p>
             </div>
           </div>

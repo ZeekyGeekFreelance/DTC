@@ -247,9 +247,9 @@ export function HomePage() {
         <div className="container-wide">
           <div className="value-panel surface-dark">
             <SectionHeading
-              eyebrow="Why DTC"
+              eyebrow="Why Dharamdas Trading Company"
               title="A supply partner built around workshop demand."
-              description="DTC supports repeat buying, replacement needs, and project-led sourcing across sofa hardware and upholstery supplies."
+              description={`${BRAND.name} supports repeat buying, replacement needs, and project-led sourcing across sofa hardware and upholstery supplies.`}
             />
 
             <div className="grid gap-5 lg:grid-cols-3">

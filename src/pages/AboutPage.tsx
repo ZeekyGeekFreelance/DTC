@@ -4,7 +4,7 @@ import { AnimatedCount } from "../components/AnimatedCount";
 import { BrandMarquee } from "../components/BrandMarquee";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SectionHeading } from "../components/SectionHeading";
-import { BRANDS, SPECIALIZATIONS, STATS } from "../data/site";
+import { BRAND, BRANDS, SPECIALIZATIONS, STATS } from "../data/site";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useReveal } from "../hooks/useReveal";
 
@@ -22,7 +22,7 @@ export function AboutPage() {
               <SectionHeading
                 eyebrow="About DTC"
                 title="A long-running Bengaluru source for sofa hardware and upholstery supplies."
-                description="The business serves workshops, furniture makers, and repeat buyers with stocked ranges, brand-backed products, and direct support."
+                description={`${BRAND.name} serves workshops, furniture makers, and repeat buyers with stocked ranges, brand-backed products, and direct support.`}
               />
 
               <div className="flex flex-wrap gap-3" data-reveal>
@@ -53,7 +53,7 @@ export function AboutPage() {
           <SectionHeading
             eyebrow="Business model"
             title="Three supply roles that shape the business."
-            description="These strengths define the working inventory, the stocked brands, and the service customers rely on every day."
+            description={`These strengths define how ${BRAND.name} manages working inventory, stocked brands, and day-to-day service for repeat buyers.`}
           />
 
           <div className="grid gap-5 lg:grid-cols-3">
@@ -83,7 +83,7 @@ export function AboutPage() {
           <SectionHeading
             eyebrow="Stocked brands"
             title="Trusted names already familiar to furniture workshops."
-            description="The range covers everyday upholstery materials alongside specialist hardware, fittings, and support products."
+            description={`The ${BRAND.name} range covers everyday upholstery materials alongside specialist hardware, fittings, and support products.`}
           />
 
           <div className="about-stocked-section__marquee" data-reveal>

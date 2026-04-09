@@ -73,7 +73,7 @@ export const BRAND = {
     "https://wa.me/919900000278?text=Hello%2C%20I%20have%20an%20enquiry%20about%20your%20sofa%20hardware%20products.",
   city: "Bengaluru, India",
   intro:
-    "Supply partner for recliner parts, sofa legs, trims, tools, springs, fasteners, and upholstery materials.",
+    "Dharamdas Trading Company is a supply partner for recliner parts, sofa legs, trims, tools, springs, fasteners, and upholstery materials.",
 };
 
 export const STATS = [
@@ -612,7 +612,7 @@ export const PRODUCT_PAGE_SUMMARY = {
   eyebrow: "Product catalogue",
   title: "Browse by range, brand, and application.",
   description:
-    "Explore recliner hardware, legs, trims, tools, springs, and workshop supplies with photo-led product detail views.",
+    "Explore recliner hardware, legs, trims, tools, springs, and workshop supplies from Dharamdas Trading Company with photo-led product detail views.",
 };
 
 export const FAMILY_OVERVIEW = FAMILY_DESCRIPTIONS;
