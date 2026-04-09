@@ -1,5 +1,5 @@
 ﻿import { ChevronLeft, ChevronRight, MessageCircle, Phone, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BRAND, type Product } from "../data/site";
 import { ui } from "../lib/ui";
 
@@ -9,6 +9,8 @@ type ProductModalProps = {
   onClose: () => void;
   onOpenProduct: (product: Product) => void;
 };
+
+const SWIPE_THRESHOLD = 36;
 
 function buildWhatsappUrl(product: Product) {
   const message = `Hello, I want details about ${product.name} from the ${product.categoryTitle} range. Catalogue ref: ${product.referencePageIds.join(", ")}.`;
@@ -27,6 +29,8 @@ export function ProductModal({
   );
   const [activeImage, setActiveImage] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
+  const swipeStartX = useRef<number | null>(null);
+  const swipeDeltaX = useRef(0);
 
   useEffect(() => {
     setActiveImage(0);
@@ -94,6 +98,35 @@ export function ProductModal({
 
   const move = (direction: number) => {
     setActiveImage((current) => (current + direction + media.length) % media.length);
+  };
+
+  const beginSwipe = (clientX: number) => {
+    swipeStartX.current = clientX;
+    swipeDeltaX.current = 0;
+  };
+
+  const trackSwipe = (clientX: number) => {
+    if (swipeStartX.current === null) {
+      return;
+    }
+
+    swipeDeltaX.current = clientX - swipeStartX.current;
+  };
+
+  const finishSwipe = () => {
+    if (swipeStartX.current === null) {
+      return;
+    }
+
+    const delta = swipeDeltaX.current;
+    swipeStartX.current = null;
+    swipeDeltaX.current = 0;
+
+    if (media.length <= 1 || Math.abs(delta) < SWIPE_THRESHOLD) {
+      return;
+    }
+
+    move(delta < 0 ? 1 : -1);
   };
 
   return (
@@ -172,7 +205,13 @@ export function ProductModal({
           <div className="grid h-full w-full grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] max-[1180px]:grid-cols-1 max-[380px]:grid-rows-[minmax(0,40%)_minmax(0,60%)]">
             <div className="flex min-h-0 min-w-0 flex-col border-r border-[rgba(80,48,22,0.08)] bg-[linear-gradient(180deg,#e6d4c2_0%,#dbc7b5_100%)] max-[1180px]:border-b max-[1180px]:border-r-0">
               <div className="relative flex min-h-0 flex-1 flex-col bg-white/45">
-                <div className="h-full w-full overflow-hidden">
+                <div
+                  className="h-full w-full overflow-hidden [touch-action:pan-y]"
+                  onTouchStart={(event) => beginSwipe(event.changedTouches[0].clientX)}
+                  onTouchMove={(event) => trackSwipe(event.changedTouches[0].clientX)}
+                  onTouchEnd={finishSwipe}
+                  onTouchCancel={finishSwipe}
+                >
                   <div
                     className="flex h-full transition-transform duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]"
                     style={{ transform: `translateX(-${activeImage * 100}%)` }}

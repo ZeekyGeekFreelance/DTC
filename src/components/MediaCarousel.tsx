@@ -47,6 +47,8 @@ export function MediaCarousel({
   );
   const [activeIndex, setActiveIndex] = useState(hasLoop ? 1 : 0);
   const [animateTrack, setAnimateTrack] = useState(true);
+  const minLoopIndex = 0;
+  const maxLoopIndex = safeImages.length + 1;
   const swipeStartX = useRef<number | null>(null);
   const swipeDeltaX = useRef(0);
   const visibleIndex = hasLoop
@@ -76,27 +78,47 @@ export function MediaCarousel({
     }
 
     const timer = window.setInterval(() => {
-      setActiveIndex((current) => current + 1);
+      setActiveIndex((current) => {
+        const next = current + 1;
+        return next > maxLoopIndex ? maxLoopIndex : next;
+      });
     }, autoPlayMs);
 
     return () => window.clearInterval(timer);
-  }, [autoPlay, autoPlayMs, hasLoop]);
+  }, [autoPlay, autoPlayMs, hasLoop, maxLoopIndex]);
 
   const handleTransitionEnd = () => {
     if (!hasLoop) {
       return;
     }
 
-    if (activeIndex === 0) {
+    if (activeIndex <= minLoopIndex) {
       setAnimateTrack(false);
       setActiveIndex(safeImages.length);
       return;
     }
 
-    if (activeIndex === safeImages.length + 1) {
+    if (activeIndex >= maxLoopIndex) {
       setAnimateTrack(false);
       setActiveIndex(1);
     }
+  };
+
+  const step = (delta: number) => {
+    setActiveIndex((current) => {
+      if (!hasLoop) {
+        return 0;
+      }
+
+      const next = current + delta;
+      if (next < minLoopIndex) {
+        return minLoopIndex;
+      }
+      if (next > maxLoopIndex) {
+        return maxLoopIndex;
+      }
+      return next;
+    });
   };
 
   const goTo = (index: number) => {
@@ -134,7 +156,7 @@ export function MediaCarousel({
       return;
     }
 
-    setActiveIndex((current) => (delta < 0 ? current + 1 : current - 1));
+    step(delta < 0 ? 1 : -1);
   };
 
   return (
@@ -176,7 +198,7 @@ export function MediaCarousel({
             type="button"
             className="absolute left-[0.7rem] top-1/2 z-30 inline-flex h-[3.05rem] min-h-[3.05rem] w-[3.05rem] min-w-[3.05rem] -translate-y-1/2 transform-gpu items-center justify-center rounded-full border border-white/20 bg-[rgba(18,12,8,0.52)] text-white touch-manipulation [backface-visibility:hidden] [will-change:transform] transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-[rgba(17,12,9,0.78)] max-[560px]:h-[2.7rem] max-[560px]:w-[2.7rem] max-[560px]:min-h-[2.7rem] max-[560px]:min-w-[2.7rem] max-[380px]:h-[2.45rem] max-[380px]:w-[2.45rem] max-[380px]:min-h-[2.45rem] max-[380px]:min-w-[2.45rem]"
             onPointerDown={(event) => event.stopPropagation()}
-            onClick={() => setActiveIndex((current) => current - 1)}
+            onClick={() => step(-1)}
             aria-label="Previous image"
           >
             <ChevronLeft size={18} />
@@ -185,7 +207,7 @@ export function MediaCarousel({
             type="button"
             className="absolute right-[0.7rem] top-1/2 z-30 inline-flex h-[3.05rem] min-h-[3.05rem] w-[3.05rem] min-w-[3.05rem] -translate-y-1/2 transform-gpu items-center justify-center rounded-full border border-white/20 bg-[rgba(18,12,8,0.52)] text-white touch-manipulation [backface-visibility:hidden] [will-change:transform] transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-[rgba(17,12,9,0.78)] max-[560px]:h-[2.7rem] max-[560px]:w-[2.7rem] max-[560px]:min-h-[2.7rem] max-[560px]:min-w-[2.7rem] max-[380px]:h-[2.45rem] max-[380px]:w-[2.45rem] max-[380px]:min-h-[2.45rem] max-[380px]:min-w-[2.45rem]"
             onPointerDown={(event) => event.stopPropagation()}
-            onClick={() => setActiveIndex((current) => current + 1)}
+            onClick={() => step(1)}
             aria-label="Next image"
           >
             <ChevronRight size={18} />
