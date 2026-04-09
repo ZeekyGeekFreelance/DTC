@@ -7,6 +7,7 @@ import { CataloguePage } from "./pages/CataloguePage";
 import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
 import { ProductsPage } from "./pages/ProductsPage";
+import { ui } from "./lib/ui";
 
 function NotFoundPage() {
   useEffect(() => {
@@ -14,17 +15,19 @@ function NotFoundPage() {
   }, []);
 
   return (
-    <div className="page-top">
-      <div className="container-page section-gap">
-        <div className="surface-card p-8 md:p-12 text-center">
-          <p className="eyebrow mx-auto justify-center">404</p>
-          <h1 className="font-display text-4xl md:text-6xl text-balance">
+    <div className={ui.pageTop}>
+      <div className={`${ui.containerPage} ${ui.sectionGap}`}>
+        <div className={`${ui.surfaceCard} p-8 text-center md:p-12`}>
+          <p className="mx-auto inline-flex items-center justify-center gap-3 text-[0.72rem] font-extrabold tracking-[0.2em] text-[color:var(--accent)] uppercase before:h-px before:w-[1.85rem] before:bg-current before:content-['']">
+            404
+          </p>
+          <h1 className="text-balance font-display text-4xl md:text-6xl">
             This page does not exist.
           </h1>
-          <p className="mt-4 max-w-xl mx-auto text-[color:var(--text-soft)]">
+          <p className="mx-auto mt-4 max-w-xl text-[color:var(--text-soft)]">
             The link may be outdated, or the page may have moved.
           </p>
-          <a className="button button-primary mt-8" href="/">
+          <a className={`${ui.buttonBase} ${ui.buttonPrimary} mt-8`} href="/">
             Back to home
           </a>
         </div>
@@ -45,10 +48,10 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <div className="site-shell">
+    <div className="flex min-h-screen flex-col">
       <ScrollManager />
       <Header />
-      <main>
+      <main className="flex-1">
         <Switch>
           <Route path="/" component={HomePage} />
           <Route path="/products" component={ProductsPage} />
@@ -62,3 +65,4 @@ export default function App() {
     </div>
   );
 }
+

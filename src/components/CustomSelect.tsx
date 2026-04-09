@@ -54,37 +54,51 @@ export function CustomSelect({
   }, []);
 
   return (
-    <div
-      ref={rootRef}
-      className={`custom-select${open ? " is-open" : ""}${className ? ` ${className}` : ""}`}
-    >
-      {label ? <span className="custom-select__label">{label}</span> : null}
+    <div ref={rootRef} className={`relative ${className}`.trim()}>
+      {label ? (
+        <span className="mb-[0.55rem] block text-[0.74rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)]">
+          {label}
+        </span>
+      ) : null}
 
       <button
         type="button"
-        className={`custom-select__trigger${open ? " is-open" : ""}`}
+        className={`flex min-h-[3.4rem] w-full items-center justify-between gap-3 rounded-[1.25rem] border bg-white/80 px-4 py-[0.8rem] text-[color:var(--text)] transition-[border-color,box-shadow] duration-200 ${
+          open
+            ? "border-[rgba(191,98,44,0.4)] ring-[5px] ring-[rgba(191,98,44,0.1)]"
+            : "border-[color:var(--border)]"
+        }`.trim()}
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
         aria-haspopup="listbox"
       >
-        <span className="custom-select__value">{activeOption?.label ?? placeholder}</span>
-        <span className="custom-select__icon">
+        <span className="truncate whitespace-nowrap font-bold">
+          {activeOption?.label ?? placeholder}
+        </span>
+        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(36,22,13,0.05)] text-[color:var(--text-faint)]">
           <ChevronDown size={16} />
         </span>
       </button>
 
       {open ? (
-        <div className="custom-select__menu" role="listbox" aria-label={label ?? placeholder}>
+        <div
+          className="absolute inset-x-0 top-[calc(100%+0.55rem)] z-[80] max-h-[18rem] overflow-y-auto rounded-[1.2rem] border border-[color:var(--border)] bg-[rgba(255,250,244,0.96)] shadow-[0_22px_48px_rgba(36,22,13,0.12)]"
+          role="listbox"
+          aria-label={label ?? placeholder}
+        >
           {options.map((option) => {
             const active = option.id === value;
-
             return (
               <button
                 key={option.id}
                 type="button"
                 role="option"
                 aria-selected={active}
-                className={`custom-select__option${active ? " is-active" : ""}`}
+                className={`flex w-full items-center justify-between gap-3 border-b border-[rgba(80,48,22,0.08)] bg-transparent px-4 py-[0.95rem] text-left font-bold last:border-b-0 ${
+                  active
+                    ? "bg-[rgba(191,98,44,0.08)] text-[color:var(--accent-dark)]"
+                    : "hover:bg-[rgba(191,98,44,0.08)] hover:text-[color:var(--accent-dark)]"
+                }`.trim()}
                 onClick={() => {
                   onChange(option.id);
                   setOpen(false);

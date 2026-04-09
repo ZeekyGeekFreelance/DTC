@@ -14,10 +14,10 @@ type MediaCarouselProps = {
 };
 
 const aspectClassMap: Record<NonNullable<MediaCarouselProps["aspect"]>, string> = {
-  portrait: "media-carousel--portrait",
-  landscape: "media-carousel--landscape",
-  square: "media-carousel--square",
-  wide: "media-carousel--wide",
+  portrait: "aspect-[3/4]",
+  landscape: "aspect-[4/3]",
+  square: "aspect-square",
+  wide: "aspect-[16/10]",
 };
 
 const SWIPE_THRESHOLD = 36;
@@ -139,13 +139,13 @@ export function MediaCarousel({
 
   return (
     <div
-      className={`media-carousel ${aspectClassMap[aspect]} ${className}`.trim()}
+      className={`relative overflow-hidden bg-[#e9dccf] transform-gpu [backface-visibility:hidden] [contain:layout_paint] [will-change:transform] ${aspectClassMap[aspect]} ${className}`.trim()}
       onTouchStart={(event) => beginSwipe(event.changedTouches[0].clientX)}
       onTouchMove={(event) => trackSwipe(event.changedTouches[0].clientX)}
       onTouchEnd={finishSwipe}
     >
       <div
-        className="media-carousel__track"
+        className="flex h-full w-full transform-gpu [backface-visibility:hidden] [will-change:transform] [transition:transform_640ms_cubic-bezier(0.22,1,0.36,1)]"
         style={{
           transform: `translate3d(-${activeIndex * 100}%, 0, 0)`,
           transition: animateTrack ? undefined : "none",
@@ -153,11 +153,14 @@ export function MediaCarousel({
         onTransitionEnd={handleTransitionEnd}
       >
         {extendedImages.map((image, index) => (
-          <div key={`${image}-${index}`} className="media-carousel__slide">
+          <div
+            key={`${image}-${index}`}
+            className="min-w-full flex-[0_0_100%] [backface-visibility:hidden]"
+          >
             <img
               src={image}
               alt={`${alt} ${index + 1}`}
-              className="media-carousel__image"
+              className="h-full w-full object-cover transform-gpu [backface-visibility:hidden]"
               loading={index <= 1 ? "eager" : "lazy"}
               draggable={false}
             />
@@ -165,13 +168,13 @@ export function MediaCarousel({
         ))}
       </div>
 
-      <div className="media-carousel__gradient" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(180deg,transparent_0%,rgba(12,7,4,0.32)_100%)]" />
 
       {showArrows && safeImages.length > 1 ? (
         <>
           <button
             type="button"
-            className="media-carousel__nav media-carousel__nav--prev"
+            className="absolute left-[0.7rem] top-1/2 z-30 inline-flex h-[3.05rem] min-h-[3.05rem] w-[3.05rem] min-w-[3.05rem] -translate-y-1/2 transform-gpu items-center justify-center rounded-full border border-white/20 bg-[rgba(18,12,8,0.52)] text-white touch-manipulation [backface-visibility:hidden] [will-change:transform] transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-[rgba(17,12,9,0.78)] max-[560px]:h-[2.7rem] max-[560px]:w-[2.7rem] max-[560px]:min-h-[2.7rem] max-[560px]:min-w-[2.7rem] max-[380px]:h-[2.45rem] max-[380px]:w-[2.45rem] max-[380px]:min-h-[2.45rem] max-[380px]:min-w-[2.45rem]"
             onPointerDown={(event) => event.stopPropagation()}
             onClick={() => setActiveIndex((current) => current - 1)}
             aria-label="Previous image"
@@ -180,7 +183,7 @@ export function MediaCarousel({
           </button>
           <button
             type="button"
-            className="media-carousel__nav media-carousel__nav--next"
+            className="absolute right-[0.7rem] top-1/2 z-30 inline-flex h-[3.05rem] min-h-[3.05rem] w-[3.05rem] min-w-[3.05rem] -translate-y-1/2 transform-gpu items-center justify-center rounded-full border border-white/20 bg-[rgba(18,12,8,0.52)] text-white touch-manipulation [backface-visibility:hidden] [will-change:transform] transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-[rgba(17,12,9,0.78)] max-[560px]:h-[2.7rem] max-[560px]:w-[2.7rem] max-[560px]:min-h-[2.7rem] max-[560px]:min-w-[2.7rem] max-[380px]:h-[2.45rem] max-[380px]:w-[2.45rem] max-[380px]:min-h-[2.45rem] max-[380px]:min-w-[2.45rem]"
             onPointerDown={(event) => event.stopPropagation()}
             onClick={() => setActiveIndex((current) => current + 1)}
             aria-label="Next image"
@@ -191,25 +194,33 @@ export function MediaCarousel({
       ) : null}
 
       {(showDots || showCount) && safeImages.length > 1 ? (
-        <div className="media-carousel__footer">
+        <div className="absolute inset-x-[1rem] bottom-[0.9rem] flex items-center justify-between gap-[0.8rem] max-[780px]:inset-x-[0.72rem] max-[780px]:bottom-[0.68rem]">
           {showDots ? (
-            <div className="media-carousel__dots" aria-label="Carousel pages">
-              {safeImages.map((_, index) => (
-                <button
-                  key={`dot-${index}`}
-                  type="button"
-                  className={`media-carousel__dot${index === visibleIndex ? " is-active" : ""}`}
-                  aria-label={`Go to image ${index + 1}`}
-                  onClick={() => goTo(index)}
-                />
-              ))}
+            <div className="flex gap-2" aria-label="Carousel pages">
+              {safeImages.map((_, index) => {
+                const active = index === visibleIndex;
+                return (
+                  <button
+                    key={`dot-${index}`}
+                    type="button"
+                    className={`h-[0.62rem] w-[0.62rem] rounded-full border-0 transition-[transform,background-color] duration-200 ${active ? "scale-110" : ""}`.trim()}
+                    style={{
+                      backgroundColor: active
+                        ? "var(--accent)"
+                        : "rgba(255,255,255,0.36)",
+                    }}
+                    aria-label={`Go to image ${index + 1}`}
+                    onClick={() => goTo(index)}
+                  />
+                );
+              })}
             </div>
           ) : (
             <span />
           )}
 
           {showCount ? (
-            <span className="media-carousel__count">
+            <span className="text-[0.76rem] font-extrabold tracking-[0.14em] text-[color:var(--accent)]">
               {String(visibleIndex + 1).padStart(2, "0")} / {String(safeImages.length).padStart(2, "0")}
             </span>
           ) : null}

@@ -87,9 +87,9 @@ export function BrandMarquee({
 
   if (reduceMotion) {
     return (
-      <div className={`brand-marquee brand-marquee--static ${className}`.trim()}>
+      <div className={`flex w-full flex-wrap gap-[0.64rem] overflow-hidden ${className}`.trim()}>
         {items.map((item) => (
-          <span key={item} className={`brand-marquee__item ${itemClassName}`.trim()}>
+          <span key={item} className={`${itemClassName}`.trim()}>
             {item}
           </span>
         ))}
@@ -101,9 +101,9 @@ export function BrandMarquee({
   const sequences = Array.from({ length: repeatCount }, (_, index) => index);
 
   return (
-    <div ref={containerRef} className={`brand-marquee ${className}`.trim()}>
+    <div ref={containerRef} className={`w-full overflow-hidden ${className}`.trim()}>
       <div
-        className={`brand-marquee__track${loopDistance > 0 ? " brand-marquee-track" : ""}`}
+        className={`flex w-max items-center gap-[0.72rem]${loopDistance > 0 ? " brand-marquee-track" : ""}`}
         style={
           loopDistance > 0
             ? ({
@@ -118,10 +118,10 @@ export function BrandMarquee({
             key={`brand-sequence-${copyIndex}`}
             ref={copyIndex === 0 ? sequenceRef : undefined}
             aria-hidden={copyIndex > 0}
-            className="brand-marquee__sequence"
+            className="flex shrink-0 items-center gap-[0.72rem]"
           >
             {items.map((item) => (
-              <span key={`${item}-${copyIndex}`} className={`brand-marquee__item ${itemClassName}`.trim()}>
+              <span key={`${item}-${copyIndex}`} className={`${itemClassName}`.trim()}>
                 {item}
               </span>
             ))}

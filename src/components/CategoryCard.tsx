@@ -1,6 +1,7 @@
-import { ArrowRight } from "lucide-react";
+﻿import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import type { Category } from "../data/site";
+import { ui } from "../lib/ui";
 
 type CategoryCardProps = {
   category: Category;
@@ -14,7 +15,7 @@ export function CategoryCard({
   return (
     <article
       id={category.slug}
-      className="surface-card overflow-hidden h-full"
+      className={`${ui.surfaceCard} h-full overflow-hidden`}
       data-reveal
     >
       <div
@@ -26,7 +27,7 @@ export function CategoryCard({
         <div className="flex items-start justify-between gap-4">
           <div>
             <span
-              className="chip"
+              className={ui.chip}
               style={{
                 background: "rgba(255,255,255,0.72)",
                 color: category.accent,
@@ -35,7 +36,7 @@ export function CategoryCard({
             >
               {category.code}
             </span>
-            <h3 className="font-display mt-5 text-2xl text-balance">
+            <h3 className="mt-5 text-balance font-display text-2xl">
               {category.title}
             </h3>
             <p className="mt-1 text-sm font-semibold text-[color:var(--text-faint)]">
@@ -44,7 +45,7 @@ export function CategoryCard({
           </div>
           {category.badge ? (
             <span
-              className="chip"
+              className={ui.chip}
               style={{
                 background: `${category.accent}12`,
                 color: category.accent,
@@ -63,7 +64,7 @@ export function CategoryCard({
       <div className="p-6 md:p-7 bg-white/80">
         <div className="flex flex-wrap gap-2">
           {category.items.slice(0, compact ? 4 : category.items.length).map((item) => (
-            <span key={item} className="chip">
+            <span key={item} className={ui.chip}>
               {item}
             </span>
           ))}
@@ -81,3 +82,4 @@ export function CategoryCard({
     </article>
   );
 }
+
