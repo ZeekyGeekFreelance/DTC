@@ -54,7 +54,10 @@ export function CustomSelect({
   }, []);
 
   return (
-    <div ref={rootRef} className={`relative ${className}`.trim()}>
+    <div
+      ref={rootRef}
+      className={`relative ${open ? "z-[120]" : "z-auto"} ${className}`.trim()}
+    >
       {label ? (
         <span className="mb-[0.55rem] block text-[0.74rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)]">
           {label}
@@ -82,7 +85,7 @@ export function CustomSelect({
 
       {open ? (
         <div
-          className="absolute inset-x-0 top-[calc(100%+0.55rem)] z-[80] max-h-[18rem] overflow-y-auto rounded-[1.2rem] border border-[color:var(--border)] bg-[rgba(255,250,244,0.96)] shadow-[0_22px_48px_rgba(36,22,13,0.12)]"
+          className="absolute inset-x-0 top-[calc(100%+0.55rem)] z-[130] max-h-[18rem] overflow-y-auto rounded-[1.2rem] border border-[color:var(--border)] bg-[rgba(255,250,244,0.96)] shadow-[0_22px_48px_rgba(36,22,13,0.12)]"
           role="listbox"
           aria-label={label ?? placeholder}
         >

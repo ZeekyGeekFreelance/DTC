@@ -206,8 +206,8 @@ export function ProductsPage() {
 
       <section className={ui.sectionGapNoTop}>
         <div className={ui.containerWide}>
-          <div className="mb-[1.4rem] w-full max-[780px]:mb-[0.85rem] min-[781px]:sticky min-[781px]:top-[6.45rem] min-[781px]:z-[48]">
-            <div className={`${ui.surfaceCard} rounded-[1.15rem] bg-[rgba(255,249,243,0.92)] p-[0.7rem] px-[0.82rem] shadow-[0_12px_28px_rgba(39,24,12,0.06)] backdrop-blur-[14px] max-[780px]:rounded-2xl max-[780px]:p-[0.72rem]`}>
+          <div className="relative z-[70] mb-[1.4rem] w-full max-[780px]:mb-[0.85rem] min-[781px]:sticky min-[781px]:top-[6.45rem]">
+            <div className={`${ui.surfaceCard} overflow-visible rounded-[1.15rem] bg-[rgba(255,249,243,0.92)] p-[0.7rem] px-[0.82rem] shadow-[0_12px_28px_rgba(39,24,12,0.06)] backdrop-blur-[14px] max-[780px]:rounded-2xl max-[780px]:p-[0.72rem]`}>
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-[0.6rem] max-[1180px]:grid-cols-1 max-[780px]:gap-[0.55rem]">
                 <div className="min-w-0">
                   <span className="sr-only">Search</span>
