@@ -332,7 +332,7 @@ export function ProductsPage() {
                       className={`inline-flex h-[3rem] min-w-[3rem] items-center justify-center rounded-full border px-[0.9rem] text-[0.9rem] font-extrabold tracking-[0.06em] transition-[transform,background-color,color,border-color,box-shadow] duration-200 ${
                         index === safePage
                           ? "border-[color:var(--accent)] bg-[color:var(--accent)] text-white shadow-[0_18px_34px_rgba(191,98,44,0.18)]"
-                          : "border-[color:var(--border)] bg-white/85 text-[color:var(--text-soft)] hover:-translate-y-[3px] hover:border-[rgba(191,98,44,0.28)] hover:bg-white hover:text-[color:var(--accent-dark)] hover:shadow-[0_18px_34px_rgba(39,24,12,0.08)]"
+                          : "border-[color:var(--border)] bg-white/85 text-[color:var(--text-soft)] hover:scale-[1.018] hover:border-[rgba(191,98,44,0.28)] hover:bg-white hover:text-[color:var(--accent-dark)] hover:shadow-[0_18px_34px_rgba(39,24,12,0.08)]"
                       }`.trim()}
                       onClick={() => goToPage(index)}
                     >
@@ -378,4 +378,3 @@ export function ProductsPage() {
     </div>
   );
 }
-

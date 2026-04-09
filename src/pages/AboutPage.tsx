@@ -44,7 +44,7 @@ export function AboutPage() {
               {STATS.map((stat) => (
                 <article
                   key={stat.label}
-                  className="transform-gpu rounded-3xl border border-[color:var(--border)] bg-white/60 p-[1.3rem] px-[1.35rem] [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(39,24,12,0.08)] max-[780px]:p-4 max-[780px]:px-[1.05rem]"
+                  className="transform-gpu rounded-3xl border border-[color:var(--border)] bg-white/60 p-[1.3rem] px-[1.35rem] [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(39,24,12,0.08)] max-[780px]:p-4 max-[780px]:px-[1.05rem]"
                 >
                   <strong className="block font-display text-[clamp(3.35rem,5.05vw,5.8rem)] leading-[0.9] max-[780px]:text-[clamp(2.92rem,10.2vw,4.12rem)]">
                     <AnimatedCount value={stat.value} />
@@ -71,7 +71,7 @@ export function AboutPage() {
             {SPECIALIZATIONS.map((specialization, index) => (
               <article
                 key={specialization.title}
-                className="flex h-full transform-gpu flex-col gap-[0.85rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-[1.55rem] [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] max-[780px]:rounded-[1.5rem] max-[780px]:p-4 max-[560px]:rounded-[1.25rem] max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]"
+                className="flex h-full transform-gpu flex-col gap-[0.85rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-[1.55rem] [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] max-[780px]:rounded-[1.5rem] max-[780px]:p-4 max-[560px]:rounded-[1.25rem] max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]"
                 data-reveal
                 style={{ transitionDelay: `${index * 80}ms` }}
               >

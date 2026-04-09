@@ -77,7 +77,7 @@ export function Hero() {
               {STATS.map((stat) => (
                 <article
                   key={stat.label}
-                  className="rounded-3xl border border-[color:var(--border)] bg-white/60 p-[1.3rem] px-[1.35rem] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(39,24,12,0.08)] max-[780px]:p-4 max-[780px]:px-[1.05rem]"
+                  className="rounded-3xl border border-[color:var(--border)] bg-white/60 p-[1.3rem] px-[1.35rem] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(39,24,12,0.08)] max-[780px]:p-4 max-[780px]:px-[1.05rem]"
                 >
                   <strong className="block font-display text-[clamp(3.35rem,5.05vw,5.8rem)] leading-[0.9] max-[780px]:text-[clamp(2.92rem,10.2vw,4.12rem)]">
                     <AnimatedCount value={stat.value} />
@@ -91,7 +91,7 @@ export function Hero() {
           </div>
 
           <div className="flex flex-col gap-4 max-[780px]:gap-[0.9rem]" data-reveal="right">
-            <div className="relative min-h-[34rem] transform-gpu overflow-hidden rounded-[2rem] border border-white/30 bg-[#d8c4b2] [backface-visibility:hidden] [will-change:transform] shadow-[0_26px_90px_rgba(27,17,8,0.16)] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] max-[780px]:min-h-[22rem] max-[780px]:rounded-[1.5rem] max-[560px]:min-h-[19rem]">
+            <div className="relative min-h-[34rem] transform-gpu overflow-hidden rounded-[2rem] border border-white/30 bg-[#d8c4b2] [backface-visibility:hidden] [will-change:transform] shadow-[0_26px_90px_rgba(27,17,8,0.16)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] max-[780px]:min-h-[22rem] max-[780px]:rounded-[1.5rem] max-[560px]:min-h-[19rem]">
               <img
                 src={activeItem.image}
                 alt={activeItem.title}
@@ -165,7 +165,7 @@ export function Hero() {
                 <button
                   key={item.title}
                   type="button"
-                  className={`grid transform-gpu grid-cols-[3.6rem_minmax(0,1fr)] gap-[0.8rem] rounded-[1.6rem] border p-3 text-left [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] ${
+                  className={`grid transform-gpu grid-cols-[3.6rem_minmax(0,1fr)] gap-[0.8rem] rounded-[1.6rem] border p-3 text-left [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] ${
                     index === activeIndex
                       ? "border-[rgba(191,98,44,0.24)] bg-white shadow-[0_18px_36px_rgba(39,24,12,0.08)]"
                       : "border-[color:var(--border)] bg-white/70"
@@ -192,7 +192,7 @@ export function Hero() {
             <div className="flex gap-[0.9rem] max-[560px]:flex-col">
               <a
                 href={BRAND.phoneHref}
-                className="flex flex-1 transform-gpu flex-col items-start justify-center gap-[0.45rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-4 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px]"
+                className="flex flex-1 transform-gpu flex-col items-start justify-center gap-[0.45rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-4 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014]"
               >
                 <div className="inline-flex items-center gap-[0.55rem]">
                   <Phone size={18} />
@@ -204,7 +204,7 @@ export function Hero() {
               </a>
               <Link
                 href="/contact"
-                className="flex flex-1 transform-gpu flex-col items-start justify-center gap-[0.45rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-4 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px]"
+                className="flex flex-1 transform-gpu flex-col items-start justify-center gap-[0.45rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-4 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014]"
               >
                 <div className="inline-flex items-center gap-[0.55rem]">
                   <MapPin size={18} />

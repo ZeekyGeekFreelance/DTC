@@ -18,7 +18,7 @@ export function ProductCard({
 }: ProductCardProps) {
   return (
     <article
-      className={`group grid h-full min-h-0 transform-gpu grid-rows-[minmax(0,42%)_minmax(0,58%)] overflow-hidden rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] hover:border-[rgba(191,98,44,0.2)] hover:shadow-[0_28px_64px_rgba(39,24,12,0.14)] max-[780px]:rounded-[1.5rem] max-[560px]:rounded-[1.25rem] ${className}`.trim()}
+      className={`group grid h-full min-h-0 transform-gpu grid-rows-[minmax(0,42%)_minmax(0,58%)] overflow-hidden rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] hover:border-[rgba(191,98,44,0.2)] hover:shadow-[0_28px_64px_rgba(39,24,12,0.14)] max-[780px]:rounded-[1.5rem] max-[560px]:rounded-[1.25rem] ${className}`.trim()}
       data-reveal
     >
       <div className="relative min-h-0">

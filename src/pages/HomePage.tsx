@@ -95,7 +95,7 @@ export function HomePage() {
             {rangeItems.map((category, index) => (
               <article
                 key={`range-slot-${index}`}
-                className="grid h-[var(--home-range-card-height)] min-h-0 transform-gpu grid-rows-[minmax(0,48%)_minmax(0,52%)] overflow-hidden rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] hover:border-[rgba(191,98,44,0.2)] hover:shadow-[0_28px_64px_rgba(39,24,12,0.14)] max-[780px]:rounded-[1.5rem] max-[560px]:rounded-[1.25rem]"
+                className="grid h-[var(--home-range-card-height)] min-h-0 transform-gpu grid-rows-[minmax(0,48%)_minmax(0,52%)] overflow-hidden rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] hover:border-[rgba(191,98,44,0.2)] hover:shadow-[0_28px_64px_rgba(39,24,12,0.14)] max-[780px]:rounded-[1.5rem] max-[560px]:rounded-[1.25rem]"
                 data-reveal
                 style={{ transitionDelay: `${index * 90}ms` }}
               >
@@ -290,7 +290,7 @@ export function HomePage() {
               {SPECIALIZATIONS.map((specialization, index) => (
                 <article
                   key={specialization.title}
-                  className="flex h-full transform-gpu flex-col gap-[0.85rem] rounded-[1.6rem] border border-white/10 bg-white/5 p-[1.55rem] text-inherit [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] max-[780px]:rounded-[1.5rem] max-[780px]:p-4 max-[560px]:rounded-[1.25rem] max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]"
+                  className="flex h-full transform-gpu flex-col gap-[0.85rem] rounded-[1.6rem] border border-white/10 bg-white/5 p-[1.55rem] text-inherit [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] max-[780px]:rounded-[1.5rem] max-[780px]:p-4 max-[560px]:rounded-[1.25rem] max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]"
                   data-reveal
                   style={{ transitionDelay: `${index * 80}ms` }}
                 >
@@ -346,7 +346,7 @@ export function HomePage() {
               {STORES.map((store, index) => (
                 <article
                   key={store.name}
-                  className="flex h-full min-h-[17rem] transform-gpu flex-col gap-[0.72rem] overflow-hidden rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-[1.55rem] px-[1.65rem] [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] max-[780px]:min-h-0 max-[780px]:rounded-[1.5rem] max-[780px]:p-4 max-[560px]:rounded-[1.25rem] max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]"
+                  className="flex h-full min-h-[17rem] transform-gpu flex-col gap-[0.72rem] overflow-hidden rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-[1.55rem] px-[1.65rem] [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] max-[780px]:min-h-0 max-[780px]:rounded-[1.5rem] max-[780px]:p-4 max-[560px]:rounded-[1.25rem] max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]"
                   data-reveal="right"
                   style={{ transitionDelay: `${index * 80}ms` }}
                 >

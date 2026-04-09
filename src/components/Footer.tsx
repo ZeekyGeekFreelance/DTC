@@ -43,7 +43,7 @@ export function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="inline-flex w-fit items-start gap-[0.55rem] py-[0.48rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] transition-[color,transform] duration-200 hover:translate-x-1 hover:text-white"
+                  className="inline-flex w-fit transform-gpu items-start gap-[0.55rem] py-[0.48rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] [will-change:transform] transition-[color,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[4px] hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -56,12 +56,12 @@ export function Footer() {
             <div className="mt-4 grid gap-4">
               {STORES.map((store) => (
                 <article key={store.name}>
-                  <strong className="mb-1 block text-[rgba(255,242,230,0.76)]">{store.name}</strong>
+                  <strong className="mb-1 block text-[rgba(255,242,230,0.76)]">• {store.name}</strong>
                   <a
                     href={store.mapsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block text-[rgba(255,242,230,0.76)] transition-[color,transform] duration-200 hover:translate-x-1 hover:text-white"
+                    className="inline-block transform-gpu text-[rgba(255,242,230,0.76)] [will-change:transform] transition-[color,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[4px] hover:text-white"
                   >
                     <p className="m-0">{store.address}</p>
                     <p className="m-0 mt-1">{store.city}</p>
@@ -76,14 +76,14 @@ export function Footer() {
             <div className="mt-4 flex flex-col gap-[0.55rem]">
               <a
                 href={BRAND.phoneHref}
-                className="inline-flex items-start gap-[0.55rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] transition-[color,transform] duration-200 hover:translate-x-1 hover:text-white"
+                className="inline-flex transform-gpu items-start gap-[0.55rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] [will-change:transform] transition-[color,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[4px] hover:text-white"
               >
                 <Phone size={16} />
                 <span>{BRAND.phone}</span>
               </a>
               <a
                 href={BRAND.emailHref}
-                className="inline-flex items-start gap-[0.55rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] transition-[color,transform] duration-200 hover:translate-x-1 hover:text-white"
+                className="inline-flex transform-gpu items-start gap-[0.55rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] [will-change:transform] transition-[color,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[4px] hover:text-white"
               >
                 <Mail size={16} />
                 <span>{BRAND.email}</span>
@@ -104,4 +104,3 @@ export function Footer() {
     </footer>
   );
 }
-

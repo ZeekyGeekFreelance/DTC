@@ -96,7 +96,7 @@ export function Header() {
                   className={`rounded-full px-4 py-[0.72rem] text-[0.92rem] font-bold transition-[background-color,color,transform] duration-200 ${
                     active
                       ? "bg-[rgba(191,98,44,0.1)] text-[color:var(--accent)]"
-                      : "text-[color:var(--text-soft)] hover:-translate-y-px hover:bg-[rgba(191,98,44,0.1)] hover:text-[color:var(--accent)]"
+                      : "text-[color:var(--text-soft)] hover:scale-[1.01] hover:bg-[rgba(191,98,44,0.1)] hover:text-[color:var(--accent)]"
                   }`.trim()}
                 >
                   {item.label}
