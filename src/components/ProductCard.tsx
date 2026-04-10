@@ -18,10 +18,10 @@ export function ProductCard({
 }: ProductCardProps) {
   return (
     <article
-      className={`group grid h-full min-h-0 transform-gpu grid-rows-[minmax(0,42%)_minmax(0,58%)] overflow-hidden rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] hover:border-[rgba(191,98,44,0.2)] hover:shadow-[0_28px_64px_rgba(39,24,12,0.14)] max-[780px]:rounded-[1.5rem] max-[560px]:rounded-[1.25rem] ${className}`.trim()}
+      className={`group flex flex-col transform-gpu overflow-hidden rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] hover:border-[rgba(191,98,44,0.2)] hover:shadow-[0_28px_64px_rgba(39,24,12,0.14)] max-[780px]:rounded-[1.5rem] max-[560px]:rounded-[1.25rem] ${className}`.trim()}
       data-reveal
     >
-      <div className="relative min-h-0">
+      <div className="relative">
         <MediaCarousel
           images={product.images}
           alt={product.name}
@@ -30,7 +30,7 @@ export function ProductCard({
           showArrows
           showDots
           showCount={false}
-          className="h-full aspect-auto"
+          className="aspect-[16/9] w-full"
         />
 
         <div className="absolute inset-x-4 top-4 z-[2] flex justify-between gap-3">
@@ -45,25 +45,25 @@ export function ProductCard({
         </div>
       </div>
 
-      <div className="grid min-h-0 grid-rows-[auto_auto_minmax(0,1fr)_auto_auto_auto] gap-[0.62rem] overflow-hidden px-[1.3rem] py-[1.15rem] max-[780px]:p-4 max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]">
+      <div className="flex flex-1 flex-col gap-[0.75rem] px-[1.3rem] py-[1.15rem] max-[780px]:p-4 max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]">
         <p className="block text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)] max-[380px]:text-[0.7rem]">
           {product.categoryTitle}
         </p>
         <h3 className="m-0 line-clamp-2 font-display text-[clamp(1.5rem,2vw,1.85rem)] leading-[1.02] tracking-[-0.02em] max-[780px]:text-[clamp(1.45rem,7vw,2rem)] max-[780px]:leading-[1.04] max-[560px]:text-[clamp(1.3rem,7vw,1.75rem)] max-[380px]:text-[clamp(1.18rem,8vw,1.5rem)]">
           {product.name}
         </h3>
-        <p className="m-0 line-clamp-2 min-h-0 leading-[1.8] text-[color:var(--text-soft)] max-[780px]:text-[0.92rem] max-[780px]:leading-[1.55] max-[560px]:text-[0.9rem] max-[380px]:text-[0.86rem] max-[380px]:leading-[1.45]">
+        <p className="m-0 line-clamp-2 leading-[1.8] text-[color:var(--text-soft)] max-[780px]:text-[0.92rem] max-[780px]:leading-[1.55] max-[560px]:text-[0.9rem] max-[380px]:text-[0.86rem] max-[380px]:leading-[1.45]">
           {product.summary}
         </p>
 
-        <div className="mt-0 flex min-h-0 min-w-0 items-center justify-between gap-3 overflow-hidden text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[color:var(--text-faint)]">
+        <div className="flex min-w-0 items-center justify-between gap-3 text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[color:var(--text-faint)]">
           <span className="truncate whitespace-nowrap max-[380px]:text-[0.7rem]">{product.type}</span>
           <span className="truncate whitespace-nowrap max-[380px]:text-[0.7rem]">
             Ref {product.referencePageIds.join(" / ")}
           </span>
         </div>
 
-        <div className="mt-0 flex min-h-[2.05rem] max-h-[2.05rem] min-w-0 flex-wrap items-center gap-[0.48rem] overflow-hidden">
+        <div className="flex flex-wrap items-center gap-[0.48rem]">
           {product.tags.slice(0, 3).map((tag) => (
             <span
               key={`${product.id}-${tag}`}
@@ -74,7 +74,7 @@ export function ProductCard({
           ))}
         </div>
 
-        <div className="mt-0 grid min-w-0 self-end grid-cols-2 gap-[0.7rem] pt-0 max-[780px]:grid-cols-1 max-[780px]:gap-[0.55rem] max-[380px]:gap-[0.42rem]">
+        <div className="mt-auto grid grid-cols-2 gap-[0.7rem] pt-[1.1rem] max-[780px]:flex max-[780px]:flex-col-reverse max-[780px]:gap-[0.55rem] max-[380px]:gap-[0.42rem]">
           <button
             type="button"
             className={`${ui.buttonBase} ${ui.buttonPrimary} min-w-0`}

@@ -166,7 +166,7 @@ export function ProductsPage() {
   };
 
   return (
-    <div className={`${ui.pageTop} [--product-list-card-height:38.5rem]`}>
+    <div className={`${ui.pageTop}`}>
       {selectedProduct ? (
         <ProductModal
           product={selectedProduct}
@@ -206,7 +206,7 @@ export function ProductsPage() {
 
       <section className={ui.sectionGapNoTop}>
         <div className={ui.containerWide}>
-          <div className="relative z-[70] mb-[1.4rem] w-full max-[780px]:mb-[0.85rem] min-[781px]:sticky min-[781px]:top-[6.45rem]">
+          <div className="relative z-40 mb-[1.4rem] w-full max-[780px]:mb-[0.85rem] min-[781px]:sticky min-[781px]:top-[5.75rem]">
             <div className={`${ui.surfaceCard} overflow-visible rounded-[1.15rem] bg-[rgba(255,249,243,0.92)] p-[0.7rem] px-[0.82rem] shadow-[0_12px_28px_rgba(39,24,12,0.06)] backdrop-blur-[14px] max-[780px]:rounded-2xl max-[780px]:p-[0.72rem]`}>
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-[0.6rem] max-[1180px]:grid-cols-1 max-[780px]:gap-[0.55rem]">
                 <div className="min-w-0">
@@ -308,7 +308,6 @@ export function ProductsPage() {
                     product={product}
                     onOpen={openProduct}
                     whatsappUrl={buildWhatsappUrl(product)}
-                    className="h-[var(--product-list-card-height)]"
                   />
                 ))}
               </div>
