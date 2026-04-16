@@ -187,7 +187,7 @@ export function ProductModal({
         onClick={onClose}
       >
         <div
-          className="relative flex h-[min(92vh,860px)] w-[min(1360px,calc(100%-1.5rem))] overflow-hidden rounded-[1.9rem] bg-[#f5ede4] max-[1180px]:h-[min(94vh,860px)] max-[1180px]:w-[min(58rem,calc(100%-1rem))] max-[780px]:h-[min(96vh,860px)] max-[780px]:w-[calc(100%-0.7rem)] max-[380px]:h-[100dvh] max-[380px]:w-full max-[380px]:rounded-none"
+          className="relative flex h-[min(92vh,860px)] w-[min(1360px,calc(100%-1.5rem))] overflow-hidden rounded-[1.9rem] bg-[#f5ede4] max-[1180px]:h-[min(94vh,860px)] max-[1180px]:w-[min(58rem,calc(100%-1rem))] max-[780px]:h-[100dvh] max-[780px]:w-full max-[780px]:rounded-none"
           onClick={(event) => event.stopPropagation()}
           role="dialog"
           aria-modal="true"
@@ -195,14 +195,14 @@ export function ProductModal({
         >
           <button
             type="button"
-            className="absolute right-4 top-4 z-20 inline-flex h-[2.85rem] w-[2.85rem] items-center justify-center rounded-full border border-[rgba(36,22,13,0.12)] bg-white/90 text-[color:var(--text)] max-[780px]:right-[0.8rem] max-[780px]:top-[0.8rem] max-[560px]:h-[2.7rem] max-[560px]:w-[2.7rem] max-[380px]:h-[2.45rem] max-[380px]:w-[2.45rem]"
+            className="absolute right-4 top-4 z-20 inline-flex h-[2.85rem] w-[2.85rem] items-center justify-center rounded-full border border-[rgba(36,22,13,0.12)] bg-white/90 text-[color:var(--text)] max-[780px]:right-[0.8rem] max-[780px]:top-[0.8rem] max-[560px]:h-[2.7rem] max-[560px]:w-[2.7rem]"
             onClick={onClose}
             aria-label="Close product details"
           >
             <X size={18} />
           </button>
 
-          <div className="grid h-full w-full grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] max-[1180px]:grid-cols-1 max-[380px]:grid-rows-[minmax(0,40%)_minmax(0,60%)]">
+          <div className="grid h-full w-full grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] max-[1180px]:grid-cols-1 max-[780px]:grid-rows-[minmax(18rem,42dvh)_minmax(0,1fr)]">
             <div className="flex min-h-0 min-w-0 flex-col border-r border-[rgba(80,48,22,0.08)] bg-[linear-gradient(180deg,#e6d4c2_0%,#dbc7b5_100%)] max-[1180px]:border-b max-[1180px]:border-r-0">
               <div className="relative flex min-h-0 flex-1 flex-col bg-white/45">
                 <div
@@ -303,7 +303,7 @@ export function ProductModal({
                         index === activeImage
                           ? "border-[color:var(--accent)] ring-[3px] ring-[rgba(191,98,44,0.14)]"
                           : "border-[rgba(80,48,22,0.16)]"
-                      } max-[780px]:h-16 max-[780px]:w-[5.25rem] max-[780px]:min-w-[5.25rem] max-[380px]:h-[3.2rem] max-[380px]:w-[4.35rem] max-[380px]:min-w-[4.35rem]`.trim()}
+                      } max-[780px]:h-16 max-[780px]:w-[5.25rem] max-[780px]:min-w-[5.25rem]`.trim()}
                       onClick={() => setActiveImage(index)}
                     >
                       <img
@@ -319,7 +319,7 @@ export function ProductModal({
 
               <button
                 type="button"
-                className="mb-4 ml-4 mt-3 self-start border-0 bg-transparent p-0 text-[0.82rem] font-extrabold uppercase tracking-[0.08em] text-[color:var(--accent-dark)] max-[560px]:ml-[0.82rem] max-[560px]:mt-[0.45rem] max-[560px]:text-[0.72rem]"
+                className="mb-4 ml-4 mt-3 self-start border-0 bg-transparent p-0 text-[0.82rem] font-extrabold uppercase tracking-[0.08em] text-[color:var(--accent-dark)] max-[560px]:ml-[0.82rem] max-[560px]:mt-[0.45rem] max-[560px]:text-[0.76rem]"
                 onClick={() => setFullscreen(true)}
               >
                 Open full screen image
@@ -327,24 +327,24 @@ export function ProductModal({
             </div>
 
             <div className="flex min-h-0 min-w-0 flex-col overflow-hidden bg-[rgba(255,250,244,0.92)]">
-              <div className="px-8 pb-4 pt-8 max-[780px]:px-4 max-[780px]:pb-[0.3rem] max-[780px]:pt-[0.82rem]">
+              <div className="px-8 pb-4 pt-8 max-[780px]:px-4 max-[780px]:pb-2 max-[780px]:pt-[0.95rem]">
                 <p className="m-0 text-[0.76rem] font-extrabold uppercase tracking-[0.18em] text-[color:var(--accent)]">
                   {product.brand} / {product.categoryTitle}
                 </p>
-                <h2 className="m-0 mt-[0.7rem] font-display text-[clamp(2.2rem,3.4vw,3.55rem)] leading-[0.96] max-[380px]:text-[clamp(1.15rem,8vw,1.45rem)] max-[380px]:leading-[1.08]">
+                <h2 className="m-0 mt-[0.7rem] font-display text-[clamp(2.2rem,3.4vw,3.55rem)] leading-[0.96] max-[780px]:text-[clamp(1.75rem,7vw,2.35rem)] max-[780px]:leading-[1.05]">
                   {product.name}
                 </h2>
-                <p className="m-0 mt-[0.9rem] leading-[1.82] text-[color:var(--text-soft)] max-[380px]:line-clamp-2 max-[380px]:overflow-hidden max-[380px]:text-[0.82rem] max-[380px]:leading-[1.42]">
+                <p className="m-0 mt-[0.9rem] leading-[1.82] text-[color:var(--text-soft)] max-[780px]:text-[0.93rem] max-[780px]:leading-[1.65]">
                   {product.description}
                 </p>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-8 pb-6 max-[780px]:px-4 max-[380px]:pb-[0.5rem]">
-                <div className="grid grid-cols-2 gap-4 max-[780px]:grid-cols-1 max-[380px]:gap-[0.62rem]">
+              <div className="flex-1 overflow-y-auto px-8 pb-6 max-[780px]:px-4 max-[780px]:pb-4">
+                <div className="grid grid-cols-2 gap-4 max-[780px]:grid-cols-1 max-[780px]:gap-3">
                   {product.specs.map((spec) => (
                     <article
                       key={`${product.id}-${spec.label}`}
-                      className="rounded-[1.3rem] border border-[color:var(--border)] bg-white/80 p-4 max-[380px]:p-[0.82rem]"
+                      className="rounded-[1.3rem] border border-[color:var(--border)] bg-white/80 p-4 max-[780px]:p-[0.95rem]"
                     >
                       <span className="text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)]">
                         {spec.label}
@@ -355,7 +355,7 @@ export function ProductModal({
                 </div>
 
                 <div className="mt-4 flex flex-col gap-4">
-                  <section className="rounded-[1.3rem] border border-[color:var(--border)] bg-white/80 p-[1.2rem] max-[380px]:p-[0.82rem]">
+                  <section className="rounded-[1.3rem] border border-[color:var(--border)] bg-white/80 p-[1.2rem] max-[780px]:p-[0.95rem]">
                     <h3 className="m-0 font-display text-[1.4rem]">Highlights</h3>
                     <ul className="m-0 mt-[0.85rem] pl-4 leading-[1.78] text-[color:var(--text-soft)]">
                       {product.features.map((feature) => (
@@ -364,13 +364,13 @@ export function ProductModal({
                     </ul>
                   </section>
 
-                  <section className="rounded-[1.3rem] border border-[color:var(--border)] bg-white/80 p-[1.2rem] max-[380px]:p-[0.82rem]">
+                  <section className="rounded-[1.3rem] border border-[color:var(--border)] bg-white/80 p-[1.2rem] max-[780px]:p-[0.95rem]">
                     <h3 className="m-0 font-display text-[1.4rem]">Catalogue reference</h3>
                     <div className="mt-[0.85rem] flex flex-wrap gap-[0.6rem]">
                       {product.referencePageIds.map((pageId) => (
                         <span
                           key={`${product.id}-page-${pageId}`}
-                          className="rounded-full bg-[color:var(--accent-pale)] px-[0.72rem] py-[0.5rem] text-[0.74rem] font-bold text-[color:var(--accent-dark)] max-[780px]:px-[0.56rem] max-[780px]:py-[0.24rem] max-[780px]:text-[0.68rem] max-[380px]:px-[0.48rem] max-[380px]:py-[0.2rem] max-[380px]:text-[0.64rem]"
+                          className="rounded-full bg-[color:var(--accent-pale)] px-[0.72rem] py-[0.5rem] text-[0.74rem] font-bold text-[color:var(--accent-dark)] max-[780px]:px-[0.64rem] max-[780px]:py-[0.34rem] max-[780px]:text-[0.7rem]"
                         >
                           Page {pageId}
                         </span>
@@ -381,7 +381,7 @@ export function ProductModal({
                       {product.tags.map((tag) => (
                         <span
                           key={`${product.id}-tag-${tag}`}
-                          className="rounded-full bg-[rgba(92,117,86,0.08)] px-[0.72rem] py-[0.5rem] text-[0.74rem] font-bold text-[color:var(--sage)] max-[780px]:px-[0.56rem] max-[780px]:py-[0.24rem] max-[780px]:text-[0.68rem] max-[380px]:px-[0.48rem] max-[380px]:py-[0.2rem] max-[380px]:text-[0.64rem]"
+                          className="rounded-full bg-[rgba(92,117,86,0.08)] px-[0.72rem] py-[0.5rem] text-[0.74rem] font-bold text-[color:var(--sage)] max-[780px]:px-[0.64rem] max-[780px]:py-[0.34rem] max-[780px]:text-[0.7rem]"
                         >
                           {tag}
                         </span>
@@ -398,7 +398,7 @@ export function ProductModal({
                         Open nearby matches from the same range or brand.
                       </p>
                     </div>
-                    <div className="mt-[0.85rem] grid grid-cols-2 gap-[0.8rem] max-[780px]:grid-cols-1 max-[380px]:gap-[0.62rem]">
+                    <div className="mt-[0.85rem] grid grid-cols-2 gap-[0.8rem] max-[780px]:grid-cols-1 max-[780px]:gap-[0.72rem]">
                       {relatedProducts.map((item) => (
                         <button
                           key={item.id}

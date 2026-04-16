@@ -71,7 +71,7 @@ export function CataloguePage() {
       </section>
 
       <section className={ui.sectionGapNoTopWideBottom}>
-        <div className={`${ui.containerWide} grid items-start gap-6 min-[1181px]:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)]`}>
+        <div className={`${ui.containerWide} grid items-start gap-8 max-[780px]:gap-[1.55rem] min-[1181px]:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)]`}>
           <aside data-reveal>
             <div className={`${ui.surfaceCard} sticky top-28 p-[1.35rem] max-[1180px]:static`}>
               <div className="flex items-start justify-between gap-4">
@@ -96,7 +96,7 @@ export function CataloguePage() {
                 loading="eager"
               />
 
-              <div className="mt-4 flex flex-wrap gap-[0.8rem] max-[780px]:gap-[0.55rem]">
+              <div className="mt-5 flex flex-wrap gap-[0.9rem] max-[780px]:gap-[0.9rem]">
                 <button
                   type="button"
                   className={`${ui.buttonBase} ${ui.buttonSecondary}`}
@@ -117,7 +117,7 @@ export function CataloguePage() {
                 </button>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-[0.8rem] max-[780px]:gap-[0.55rem]">
+              <div className="mt-5 flex flex-wrap gap-[0.9rem] max-[780px]:gap-[0.9rem]">
                 <a href={CATALOGUE_FILE} className={`${ui.buttonBase} ${ui.buttonPrimary}`}>
                   <Download size={15} />
                   Download brochure
@@ -135,7 +135,7 @@ export function CataloguePage() {
           </aside>
 
           <div className={`${ui.surfaceCard} flex min-h-[150vh] flex-col overflow-hidden p-[1.45rem] max-[1180px]:min-h-0`} data-reveal="right">
-            <div className="mb-4 flex items-center justify-between gap-4 max-[780px]:flex-col max-[780px]:items-start">
+            <div className="mb-5 flex items-center justify-between gap-4 max-[780px]:mb-4 max-[780px]:flex-col max-[780px]:items-start">
               <div>
                 <p className="inline-flex items-center gap-3 text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-[color:var(--accent)] before:h-px before:w-[1.85rem] before:bg-current before:content-['']">
                   Browse spreads
@@ -150,7 +150,7 @@ export function CataloguePage() {
             </div>
 
             <div ref={gridBodyRef} className="flex-1 overflow-y-auto pr-[0.35rem] max-[1180px]:overflow-visible max-[1180px]:pr-0">
-              <div className="grid grid-cols-3 gap-4 max-[780px]:grid-cols-1 max-[780px]:gap-[0.9rem]">
+              <div className="grid grid-cols-3 gap-5 max-[780px]:grid-cols-1 max-[780px]:gap-[1.25rem]">
                 {visiblePages.map((page) => {
                   const pageIndex = CATALOGUE_PAGES.findIndex((entry) => entry.id === page.id);
                   const active = pageIndex === selectedIndex;
@@ -187,7 +187,7 @@ export function CataloguePage() {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-[0.7rem] border-t border-[rgba(80,48,22,0.08)] pt-4">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-[0.78rem] border-t border-[rgba(80,48,22,0.08)] pt-5">
               <button
                 type="button"
                 className={ui.iconButton}

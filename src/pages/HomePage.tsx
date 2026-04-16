@@ -91,7 +91,7 @@ export function HomePage() {
             />
           </div>
 
-          <div className="grid items-stretch gap-[1.3rem] lg:grid-cols-3 max-[780px]:gap-[0.9rem]">
+          <div className="grid items-stretch gap-[1.45rem] lg:grid-cols-3 max-[780px]:gap-[1.35rem] max-[560px]:gap-[1.2rem]">
             {rangeItems.map((category, index) => (
               <article
                 key={`range-slot-${index}`}
@@ -110,7 +110,7 @@ export function HomePage() {
                     className="h-full aspect-auto"
                   />
                 </div>
-                <div className="grid min-h-0 grid-rows-[auto_auto_minmax(0,1fr)_auto_auto] gap-[0.75rem] overflow-hidden px-[1.3rem] py-[1.15rem] max-[780px]:p-4 max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]">
+                <div className="grid min-h-0 grid-rows-[auto_auto_minmax(0,1fr)_auto_auto] gap-[0.9rem] overflow-hidden px-[1.35rem] py-[1.2rem] max-[780px]:gap-[1rem] max-[780px]:p-[1.25rem] max-[560px]:p-[1.15rem] max-[380px]:p-[1rem]">
                   <div className="flex flex-wrap items-center justify-between gap-[0.7rem]">
                     <span className={ui.chip}>{category.code}</span>
                     <span className="truncate whitespace-nowrap text-right text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[color:var(--text-faint)] max-[380px]:text-[0.7rem]">
@@ -207,7 +207,7 @@ export function HomePage() {
             />
           </div>
 
-          <div className="grid items-stretch gap-6 lg:grid-cols-3">
+          <div className="grid items-stretch gap-7 max-[780px]:gap-[1.35rem] max-[560px]:gap-[1.2rem] lg:grid-cols-3">
             {productItems.map((product, index) => (
               <div
                 key={`product-slot-${index}`}
@@ -286,7 +286,7 @@ export function HomePage() {
               description={`${BRAND.name} supports repeat buying, replacement needs, and project-led sourcing across sofa hardware and upholstery supplies.`}
             />
 
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="grid gap-6 max-[780px]:gap-[1.35rem] max-[560px]:gap-[1.2rem] lg:grid-cols-3">
               {SPECIALIZATIONS.map((specialization, index) => (
                 <article
                   key={specialization.title}
@@ -342,7 +342,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="grid gap-[1.3rem] max-[780px]:gap-[0.9rem]">
+            <div className="grid gap-[1.45rem] max-[780px]:gap-[1.35rem] max-[560px]:gap-[1.2rem]">
               {STORES.map((store, index) => (
                 <article
                   key={store.name}

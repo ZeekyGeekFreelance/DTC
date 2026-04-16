@@ -18,7 +18,7 @@ export function AboutPage() {
       <section className={ui.sectionGapIntro}>
         <div className={ui.containerWide}>
           <Breadcrumbs current="About" />
-          <div className="mt-8 grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
+          <div className="mt-9 grid gap-9 max-[780px]:gap-[1.6rem] xl:grid-cols-[1.05fr_0.95fr]">
             <div>
               <SectionHeading
                 eyebrow="About DTC"
@@ -26,7 +26,7 @@ export function AboutPage() {
                 description={`${BRAND.name} serves workshops, furniture makers, and repeat buyers with stocked ranges, brand-backed products, and direct support.`}
               />
 
-              <div className="flex flex-wrap gap-3" data-reveal>
+              <div className="flex flex-wrap gap-[0.85rem] max-[780px]:gap-[0.9rem]" data-reveal>
                 <Link href="/products" className={`${ui.buttonBase} ${ui.buttonPrimary}`}>
                   Explore products
                   <ArrowRight size={16} />
@@ -38,7 +38,7 @@ export function AboutPage() {
             </div>
 
             <div
-              className="mt-8 grid grid-cols-2 gap-4 max-[780px]:gap-[0.9rem] max-[560px]:gap-3"
+              className="mt-9 grid grid-cols-2 gap-5 max-[780px]:mt-8 max-[780px]:gap-[1.25rem] max-[560px]:gap-[1.1rem]"
               data-reveal="right"
             >
               {STATS.map((stat) => (
@@ -67,7 +67,7 @@ export function AboutPage() {
             description={`These strengths define how ${BRAND.name} manages working inventory, stocked brands, and day-to-day service for repeat buyers.`}
           />
 
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid gap-6 max-[780px]:gap-[1.3rem] max-[560px]:gap-[1.15rem] lg:grid-cols-3">
             {SPECIALIZATIONS.map((specialization, index) => (
               <article
                 key={specialization.title}
