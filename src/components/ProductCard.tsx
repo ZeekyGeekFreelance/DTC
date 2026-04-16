@@ -45,7 +45,7 @@ export function ProductCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-[0.75rem] px-[1.3rem] py-[1.15rem] max-[780px]:p-4 max-[560px]:p-[0.88rem] max-[380px]:p-[0.82rem]">
+      <div className="flex flex-1 flex-col gap-[0.95rem] px-[1.35rem] py-[1.22rem] max-[780px]:gap-[1.08rem] max-[780px]:p-[1.25rem] max-[560px]:p-[1.15rem] max-[380px]:p-[1rem]">
         <p className="block text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)] max-[380px]:text-[0.7rem]">
           {product.categoryTitle}
         </p>
@@ -63,7 +63,7 @@ export function ProductCard({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-[0.48rem]">
+        <div className="flex flex-wrap items-center gap-[0.58rem]">
           {product.tags.slice(0, 3).map((tag) => (
             <span
               key={`${product.id}-${tag}`}
@@ -74,7 +74,7 @@ export function ProductCard({
           ))}
         </div>
 
-        <div className="mt-auto grid grid-cols-2 gap-[0.7rem] pt-[1.1rem] max-[780px]:flex max-[780px]:flex-col-reverse max-[780px]:gap-[0.55rem] max-[380px]:gap-[0.42rem]">
+        <div className="mt-auto grid grid-cols-2 gap-[0.78rem] pt-[1.35rem] max-[780px]:flex max-[780px]:flex-col-reverse max-[780px]:gap-[0.88rem] max-[780px]:pt-[1.5rem] max-[380px]:gap-[0.72rem]">
           <button
             type="button"
             className={`${ui.buttonBase} ${ui.buttonPrimary} min-w-0`}

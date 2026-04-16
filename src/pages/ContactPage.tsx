@@ -76,13 +76,13 @@ export function ContactPage() {
       </section>
 
       <section className={ui.sectionGapNoTopWideBottom}>
-        <div className={`${ui.containerWide} grid items-start gap-8 xl:grid-cols-[0.86fr_1.14fr]`}>
-          <div className="flex flex-col gap-[1.2rem]">
+          <div className={`${ui.containerWide} grid items-start gap-10 max-[780px]:gap-[1.65rem] xl:grid-cols-[0.86fr_1.14fr]`}>
+          <div className="flex flex-col gap-[1.35rem] max-[780px]:gap-[1.35rem]">
             <div className={`${ui.surfaceCard} p-[1.4rem]`} data-reveal>
               <p className="inline-flex items-center gap-3 text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-[color:var(--accent)] before:h-px before:w-[1.85rem] before:bg-current before:content-['']">
                 Quick contact
               </p>
-              <div className="mt-4 flex flex-col gap-4 max-[780px]:gap-[0.55rem]">
+              <div className="mt-5 flex flex-col gap-[1rem] max-[780px]:gap-[1rem]">
                 <a href={BRAND.phoneHref} className="flex items-start gap-[0.8rem]">
                   <Phone size={18} />
                   <div className="flex flex-col gap-[0.15rem]">
@@ -132,7 +132,7 @@ export function ContactPage() {
               </div>
             </a>
 
-            <div className="grid gap-[1.2rem]">
+            <div className="grid gap-[1.35rem] max-[780px]:gap-[1.3rem]">
               {STORES.map((store, index) => (
                 <article
                   key={store.name}

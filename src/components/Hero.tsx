@@ -21,10 +21,10 @@ export function Hero() {
   };
 
   return (
-    <section className={`${ui.pageTop} pb-6`}>
+    <section className={`${ui.pageTop} pb-8 max-[780px]:pb-8`}>
       <div className={ui.containerWide}>
-        <div className="grid items-stretch gap-8 min-[1101px]:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
-          <div className="py-[2.2rem] pb-[1.2rem] max-[780px]:py-[0.6rem] max-[780px]:pb-[0.25rem]">
+        <div className="grid items-stretch gap-9 max-[780px]:gap-[1.65rem] min-[1101px]:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
+          <div className="py-[2.2rem] pb-[1.2rem] max-[780px]:py-[1.3rem] max-[780px]:pb-[0.85rem]">
             <span className={`${ui.chip} max-[560px]:hidden`} data-reveal>
               Bengaluru supplier for upholstery workshops
             </span>
@@ -55,7 +55,7 @@ export function Hero() {
             </p>
 
             <div
-              className="mt-[1.8rem] flex flex-wrap gap-[0.85rem] max-[780px]:gap-[0.55rem]"
+              className="mt-[2rem] flex flex-wrap gap-[0.92rem] max-[780px]:gap-[0.9rem]"
               data-reveal
               style={{ transitionDelay: "300ms" }}
             >
@@ -70,7 +70,7 @@ export function Hero() {
             </div>
 
             <div
-              className="mt-8 grid grid-cols-2 gap-4 max-[780px]:gap-[0.9rem] max-[560px]:gap-3"
+              className="mt-9 grid grid-cols-2 gap-5 max-[780px]:mt-8 max-[780px]:gap-[1.25rem] max-[560px]:gap-[1.1rem]"
               data-reveal
               style={{ transitionDelay: "380ms" }}
             >
@@ -90,7 +90,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 max-[780px]:gap-[0.9rem]" data-reveal="right">
+          <div className="flex flex-col gap-5 max-[780px]:gap-[1.28rem]" data-reveal="right">
             <div className="relative min-h-[34rem] transform-gpu overflow-hidden rounded-[2rem] border border-white/30 bg-[#d8c4b2] [backface-visibility:hidden] [will-change:transform] shadow-[0_26px_90px_rgba(27,17,8,0.16)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] max-[780px]:min-h-[22rem] max-[780px]:rounded-[1.5rem] max-[560px]:min-h-[19rem]">
               <img
                 src={activeItem.image}
@@ -160,7 +160,7 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="grid gap-[0.8rem] min-[781px]:grid-cols-3 max-[780px]:gap-[0.9rem]">
+            <div className="grid gap-[0.95rem] min-[781px]:grid-cols-3 max-[780px]:gap-[1.2rem]">
               {HERO_MEDIA.map((item, index) => (
                 <button
                   key={item.title}
@@ -189,7 +189,7 @@ export function Hero() {
               ))}
             </div>
 
-            <div className="flex gap-[0.9rem] max-[560px]:flex-col">
+            <div className="flex gap-[1.05rem] max-[780px]:gap-[1.2rem] max-[560px]:flex-col">
               <a
                 href={BRAND.phoneHref}
                 className="flex flex-1 transform-gpu flex-col items-start justify-center gap-[0.45rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-4 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014]"

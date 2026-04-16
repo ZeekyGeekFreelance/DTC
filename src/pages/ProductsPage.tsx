@@ -206,9 +206,9 @@ export function ProductsPage() {
 
       <section className={ui.sectionGapNoTop}>
         <div className={ui.containerWide}>
-          <div className="relative z-40 mb-[1.4rem] w-full max-[780px]:mb-[0.85rem] min-[781px]:sticky min-[781px]:top-[5.75rem]">
-            <div className={`${ui.surfaceCard} overflow-visible rounded-[1.15rem] bg-[rgba(255,249,243,0.92)] p-[0.7rem] px-[0.82rem] shadow-[0_12px_28px_rgba(39,24,12,0.06)] backdrop-blur-[14px] max-[780px]:rounded-2xl max-[780px]:p-[0.72rem]`}>
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-[0.6rem] max-[1180px]:grid-cols-1 max-[780px]:gap-[0.55rem]">
+          <div className="relative z-40 mb-[1.8rem] w-full max-[780px]:mb-[1.5rem] min-[781px]:sticky min-[781px]:top-[5.75rem]">
+            <div className={`${ui.surfaceCard} overflow-visible rounded-[1.15rem] bg-[rgba(255,249,243,0.92)] p-[0.88rem] px-[0.96rem] shadow-[0_12px_28px_rgba(39,24,12,0.06)] backdrop-blur-[14px] max-[780px]:rounded-2xl max-[780px]:p-[1.05rem]`}>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-[0.75rem] max-[1180px]:grid-cols-1 max-[780px]:gap-[0.9rem]">
                 <div className="min-w-0">
                   <span className="sr-only">Search</span>
                   <div className="relative">
@@ -233,7 +233,7 @@ export function ProductsPage() {
                   </div>
                 </div>
 
-                <div className="hidden grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.55rem] min-[1181px]:grid">
+                <div className="hidden grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.72rem] min-[1181px]:grid">
                   {renderFilterSelects()}
                 </div>
 
@@ -247,7 +247,7 @@ export function ProductsPage() {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-[0.5rem] justify-end min-[1181px]:hidden max-[560px]:grid-cols-1">
+                <div className="grid grid-cols-2 gap-[0.9rem] justify-end min-[1181px]:hidden max-[560px]:grid-cols-1">
                   <button
                     type="button"
                     className={`${ui.buttonBase} ${ui.buttonSecondary}`}
@@ -268,14 +268,14 @@ export function ProductsPage() {
               </div>
 
               {filtersOpen ? (
-                <div className="mt-[0.62rem] grid gap-[0.6rem] min-[561px]:grid-cols-2 min-[781px]:min-[1181px]:hidden">
+                <div className="mt-[1rem] grid gap-[0.88rem] min-[561px]:grid-cols-2 min-[781px]:min-[1181px]:hidden">
                   {renderFilterSelects()}
                 </div>
               ) : null}
 
               {activeFilterLabels.length ? (
-                <div className="mt-[0.58rem] flex items-center gap-[0.55rem] max-[780px]:block">
-                  <div className="flex min-w-0 flex-1 flex-wrap gap-[0.4rem]">
+                <div className="mt-[1rem] flex items-center gap-[0.8rem] max-[780px]:block">
+                  <div className="flex min-w-0 flex-1 flex-wrap gap-[0.5rem]">
                     {activeFilterLabels.map((label) => (
                       <span key={label} className={`${ui.chip} px-[0.58rem] py-[0.32rem] text-[0.68rem]`}>
                         {label}
@@ -289,7 +289,7 @@ export function ProductsPage() {
 
           <div
             ref={resultsTopRef}
-            className="mb-[1.35rem] flex items-center justify-between gap-4 font-bold text-[color:var(--text-faint)] max-[780px]:flex-col max-[780px]:items-start"
+            className="mb-[1.7rem] flex items-center justify-between gap-4 font-bold text-[color:var(--text-faint)] max-[780px]:mb-[1.55rem] max-[780px]:flex-col max-[780px]:items-start"
           >
             <p>
               Showing <strong>{filteredProducts.length}</strong> matching products
@@ -301,7 +301,7 @@ export function ProductsPage() {
 
           {hasResults ? (
             <>
-              <div className="grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid items-stretch gap-7 max-[780px]:gap-[1.35rem] max-[560px]:gap-[1.2rem] md:grid-cols-2 xl:grid-cols-3">
                 {paginatedProducts.map((product) => (
                   <ProductCard
                     key={product.id}
