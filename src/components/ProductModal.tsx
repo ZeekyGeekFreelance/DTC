@@ -204,7 +204,7 @@ export function ProductModal({
             <X size={18} />
           </button>
 
-          <div className="grid h-full w-full grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] max-[1180px]:grid-cols-1 max-[780px]:grid-rows-[minmax(18rem,42dvh)_minmax(0,1fr)]">
+          <div className="grid h-full w-full grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] max-[1180px]:grid-cols-1 max-[780px]:grid-rows-[minmax(20rem,48dvh)_minmax(0,1fr)] max-[560px]:grid-rows-[minmax(19rem,50dvh)_minmax(0,1fr)]">
             <div className="flex min-h-0 min-w-0 flex-col border-r border-[rgba(80,48,22,0.08)] bg-[linear-gradient(180deg,#e6d4c2_0%,#dbc7b5_100%)] max-[1180px]:border-b max-[1180px]:border-r-0">
               <div className="relative flex min-h-0 flex-1 flex-col bg-white/45">
                 <div
@@ -291,7 +291,7 @@ export function ProductModal({
 
               {media.length > 1 ? (
                 <div
-                  className="flex min-h-[5.75rem] gap-[0.7rem] overflow-x-auto overflow-y-hidden bg-white/70 px-4 py-4"
+                  className="flex min-h-[5.75rem] gap-[0.7rem] overflow-x-auto overflow-y-hidden bg-white/70 px-4 py-4 max-[780px]:min-h-[4.45rem] max-[780px]:gap-[0.5rem] max-[780px]:px-[0.72rem] max-[780px]:py-[0.62rem]"
                   role="tablist"
                   aria-label="Product images"
                 >
@@ -305,7 +305,7 @@ export function ProductModal({
                         index === activeImage
                           ? "border-[color:var(--accent)] ring-[3px] ring-[rgba(191,98,44,0.14)]"
                           : "border-[rgba(80,48,22,0.16)]"
-                      } max-[780px]:h-16 max-[780px]:w-[5.25rem] max-[780px]:min-w-[5.25rem]`.trim()}
+                      } max-[780px]:h-[3.1rem] max-[780px]:w-[4.15rem] max-[780px]:min-w-[4.15rem]`.trim()}
                       onClick={() => setActiveImage(index)}
                     >
                       <img
@@ -321,7 +321,7 @@ export function ProductModal({
 
               <button
                 type="button"
-                className="mb-4 ml-4 mt-3 self-start border-0 bg-transparent p-0 text-[0.82rem] font-extrabold uppercase tracking-[0.08em] text-[color:var(--accent-dark)] max-[560px]:ml-[0.82rem] max-[560px]:mt-[0.45rem] max-[560px]:text-[0.76rem]"
+                className="mb-4 ml-4 mt-3 self-start border-0 bg-transparent p-0 text-[0.82rem] font-extrabold uppercase tracking-[0.08em] text-[color:var(--accent-dark)] max-[780px]:mb-[0.45rem] max-[780px]:ml-[0.72rem] max-[780px]:mt-[0.3rem] max-[780px]:text-[0.68rem] max-[560px]:mb-[0.35rem] max-[560px]:ml-[0.62rem] max-[560px]:mt-[0.2rem] max-[560px]:text-[0.62rem]"
                 onClick={() => setFullscreen(true)}
               >
                 Open full screen image
