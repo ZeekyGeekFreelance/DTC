@@ -347,7 +347,7 @@ export function ProductModal({
                 </p>
                 <button
                   type="button"
-                  className="mt-2 hidden border-0 bg-transparent p-0 text-[0.74rem] font-extrabold uppercase tracking-[0.09em] text-[color:var(--accent-dark)] max-[780px]:inline-flex"
+                  className="mt-[0.45rem] hidden border-0 bg-transparent p-0 text-[0.66rem] font-bold tracking-[0.03em] text-[color:var(--accent-dark)] opacity-90 max-[780px]:inline-flex"
                   onClick={() => setDescriptionExpanded((current) => !current)}
                 >
                   {descriptionExpanded ? "Show less" : "Read more"}
@@ -440,8 +440,11 @@ export function ProductModal({
                 ) : null}
               </div>
 
-              <div className="flex gap-3 border-t border-[rgba(80,48,22,0.08)] bg-white/80 px-8 pb-6 pt-4 max-[780px]:flex-col max-[780px]:px-4 max-[780px]:pb-[0.72rem] max-[780px]:pt-[0.55rem]">
-                <a href={BRAND.phoneHref} className={`${ui.buttonBase} ${ui.buttonSecondary}`}>
+              <div className="flex gap-3 border-t border-[rgba(80,48,22,0.08)] bg-white/80 px-8 pb-6 pt-4 max-[780px]:gap-2 max-[780px]:px-4 max-[780px]:pb-[0.72rem] max-[780px]:pt-[0.55rem]">
+                <a
+                  href={BRAND.phoneHref}
+                  className={`${ui.buttonBase} ${ui.buttonSecondary} max-[780px]:min-w-0 max-[780px]:flex-1 max-[780px]:px-[0.68rem] max-[780px]:text-[0.81rem] max-[560px]:text-[0.75rem] max-[560px]:tracking-0`}
+                >
                   <Phone size={15} />
                   Call now
                 </a>
@@ -449,10 +452,10 @@ export function ProductModal({
                   href={buildWhatsappUrl(product)}
                   target="_blank"
                   rel="noreferrer"
-                  className={`${ui.buttonBase} ${ui.buttonPrimary}`}
+                  className={`${ui.buttonBase} ${ui.buttonPrimary} max-[780px]:min-w-0 max-[780px]:flex-1 max-[780px]:px-[0.68rem] max-[780px]:text-[0.81rem] max-[560px]:text-[0.75rem] max-[560px]:tracking-0`}
                 >
                   <MessageCircle size={15} />
-                  Ask on WhatsApp
+                  WhatsApp
                 </a>
               </div>
             </div>
