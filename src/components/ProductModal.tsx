@@ -29,12 +29,14 @@ export function ProductModal({
   );
   const [activeImage, setActiveImage] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const swipeStartX = useRef<number | null>(null);
   const swipeDeltaX = useRef(0);
 
   useEffect(() => {
     setActiveImage(0);
     setFullscreen(false);
+    setDescriptionExpanded(false);
   }, [product.id]);
 
   useEffect(() => {
@@ -334,9 +336,22 @@ export function ProductModal({
                 <h2 className="m-0 mt-[0.7rem] font-display text-[clamp(2.2rem,3.4vw,3.55rem)] leading-[0.96] max-[780px]:text-[clamp(1.75rem,7vw,2.35rem)] max-[780px]:leading-[1.05]">
                   {product.name}
                 </h2>
-                <p className="m-0 mt-[0.9rem] leading-[1.82] text-[color:var(--text-soft)] max-[780px]:text-[0.93rem] max-[780px]:leading-[1.65]">
+                <p
+                  className={`m-0 mt-[0.9rem] leading-[1.82] text-[color:var(--text-soft)] max-[780px]:text-[0.93rem] max-[780px]:leading-[1.65] ${
+                    descriptionExpanded
+                      ? ""
+                      : "max-[780px]:overflow-hidden max-[780px]:text-ellipsis max-[780px]:[display:-webkit-box] max-[780px]:[-webkit-line-clamp:1] max-[780px]:[-webkit-box-orient:vertical]"
+                  }`.trim()}
+                >
                   {product.description}
                 </p>
+                <button
+                  type="button"
+                  className="mt-2 hidden border-0 bg-transparent p-0 text-[0.74rem] font-extrabold uppercase tracking-[0.09em] text-[color:var(--accent-dark)] max-[780px]:inline-flex"
+                  onClick={() => setDescriptionExpanded((current) => !current)}
+                >
+                  {descriptionExpanded ? "Show less" : "Read more"}
+                </button>
               </div>
 
               <div className="flex-1 overflow-y-auto px-8 pb-6 max-[780px]:px-4 max-[780px]:pb-4">
