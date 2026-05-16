@@ -1,4 +1,4 @@
-﻿import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, MapPin, Phone } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, MapPin, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { BRAND, HERO_MEDIA, STATS } from "../data/site";
@@ -12,7 +12,7 @@ export function Hero() {
   useEffect(() => {
     const timer = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % HERO_MEDIA.length);
-    }, 4200);
+    }, 4800);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -21,68 +21,63 @@ export function Hero() {
   };
 
   return (
-    <section className={`${ui.pageTop} pb-8 max-[780px]:pb-8`}>
+    <section className={`${ui.pageTop} pb-14 max-[780px]:pb-10`} style={{ backgroundColor: "#f9fafb" }}>
       <div className={ui.containerWide}>
-        <div className="grid items-stretch gap-9 max-[780px]:gap-[1.65rem] min-[1101px]:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
-          <div className="py-[2.2rem] pb-[1.2rem] max-[780px]:py-[1.3rem] max-[780px]:pb-[0.85rem]">
-            <span className={`${ui.chip} max-[560px]:hidden`} data-reveal>
-              Bengaluru supplier for upholstery workshops
+        <div className="grid items-stretch gap-12 max-[780px]:gap-8 min-[1101px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+
+          {/* Left — text content, CSS-animated on load */}
+          <div className="py-10 pb-4 max-[780px]:py-6 max-[780px]:pb-2">
+            <span className="hero-badge inline-flex items-center gap-2 rounded-full border px-4 py-[0.45rem] text-[0.72rem] font-semibold uppercase tracking-[0.1em] max-[560px]:hidden"
+              style={{ borderColor: "#d1d5db", backgroundColor: "#ffffff", color: "#374151", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
+              Bengaluru · Sofa Hardware Specialists
             </span>
 
-            <p
-              className="mt-7 inline-flex items-center gap-3 text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-[color:var(--accent)] before:h-px before:w-[1.85rem] before:bg-current before:content-['']"
-              data-reveal
-              style={{ transitionDelay: "70ms" }}
-            >
-              Sofa hardware specialists
+            <p className="hero-eyebrow mt-6 inline-flex items-center gap-3 text-[0.72rem] font-bold uppercase tracking-[0.2em]"
+              style={{ color: "#c8922a" }}>
+              <span style={{ display: "inline-block", width: "1.75rem", height: "1px", background: "currentColor", flexShrink: 0 }} />
+              Trusted by workshops across Bengaluru
             </p>
 
-            <h1
-              className="m-0 mt-[1.2rem] text-balance font-display text-[clamp(3rem,6vw,6.2rem)] leading-[0.94] tracking-[-0.045em] max-[780px]:text-[clamp(2.35rem,11vw,3.3rem)] max-[780px]:leading-[0.98] max-[560px]:text-[clamp(2rem,12vw,2.8rem)]"
-              data-reveal
-              style={{ transitionDelay: "140ms" }}
-            >
-              Recliner hardware, sofa legs, trims, and workshop essentials in one place.
+            <h1 className="hero-heading m-0 mt-5 text-balance font-display text-[clamp(3rem,5.5vw,5.8rem)] leading-[0.95] tracking-[-0.04em] max-[780px]:text-[clamp(2.4rem,11vw,3.4rem)] max-[780px]:leading-[0.98] max-[560px]:text-[clamp(2rem,12vw,2.8rem)]"
+              style={{ color: "#0f172a" }}>
+              Recliner hardware, sofa legs, trims &amp; workshop essentials.
             </h1>
 
-            <p
-              className="m-0 mt-[1.4rem] max-w-[44rem] text-[color:var(--text-soft)] text-[clamp(1.02rem,1.6vw,1.18rem)] leading-[1.9] max-[780px]:mt-4 max-[780px]:text-[0.96rem] max-[780px]:leading-[1.65]"
-              data-reveal
-              style={{ transitionDelay: "220ms" }}
-            >
+            <p className="hero-body m-0 mt-5 max-w-[42rem] text-[clamp(1rem,1.5vw,1.08rem)] leading-[1.9] max-[780px]:mt-4 max-[780px]:text-[0.95rem] max-[780px]:leading-[1.7]"
+              style={{ color: "#374151" }}>
               {BRAND.name} supplies moving mechanisms, fittings, tools, fasteners, threads, and
               support materials for daily workshop buying and project enquiries.
             </p>
 
-            <div
-              className="mt-[2rem] flex flex-wrap gap-[0.92rem] max-[780px]:gap-[0.9rem]"
-              data-reveal
-              style={{ transitionDelay: "300ms" }}
-            >
-              <Link href="/products" className={`${ui.buttonBase} ${ui.buttonPrimary}`}>
+            <div className="hero-cta mt-8 flex flex-wrap gap-3">
+              <Link href="/products" className={`shimmer ${ui.buttonBase} ${ui.buttonPrimary}`}>
                 Explore products
-                <ArrowRight size={16} />
+                <ArrowRight size={15} />
               </Link>
-              <Link href="/catalogue" className={`${ui.buttonBase} ${ui.buttonSecondary}`}>
+              <Link href="/catalogue" className={`shimmer ${ui.buttonBase} ${ui.buttonSecondary}`}>
                 View catalogue
-                <BookOpen size={16} />
+                <BookOpen size={15} />
               </Link>
             </div>
 
-            <div
-              className="mt-9 grid grid-cols-2 gap-5 max-[780px]:mt-8 max-[780px]:gap-[1.25rem] max-[560px]:gap-[1.1rem]"
-              data-reveal
-              style={{ transitionDelay: "380ms" }}
-            >
-              {STATS.map((stat) => (
+            {/* Stats */}
+            <div className="hero-stats mt-10 grid grid-cols-2 gap-4 max-[780px]:mt-8 max-[560px]:gap-3">
+              {STATS.map((stat, i) => (
                 <article
                   key={stat.label}
-                  className="rounded-3xl border border-[color:var(--border)] bg-white/60 p-[1.3rem] px-[1.35rem] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(39,24,12,0.08)] max-[780px]:p-4 max-[780px]:px-[1.05rem]"
+                  className="card-lift rounded-xl border p-5 max-[780px]:p-4"
+                  style={{
+                    borderColor: "#e5e7eb",
+                    backgroundColor: "#ffffff",
+                    boxShadow: "0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.07)",
+                    animationDelay: `${640 + i * 80}ms`,
+                  }}
                 >
-                  <strong className="block font-display text-[clamp(3.35rem,5.05vw,5.8rem)] leading-[0.9] max-[780px]:text-[clamp(2.92rem,10.2vw,4.12rem)]">
+                  <strong className="stat-number block font-display text-[clamp(2.8rem,5vw,5rem)] leading-[0.9] max-[780px]:text-[clamp(2.4rem,10vw,3.6rem)]">
                     <AnimatedCount value={stat.value} />
                   </strong>
-                  <span className="mt-[0.35rem] block text-[clamp(0.96rem,1.2vw,1.18rem)] leading-[1.6] text-[color:var(--text-faint)] max-[780px]:text-[0.95rem]">
+                  <span className="mt-2 block text-[0.85rem] leading-[1.5] max-[780px]:text-[0.82rem]"
+                    style={{ color: "#6b7280" }}>
                     {stat.label}
                   </span>
                 </article>
@@ -90,130 +85,161 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-5 max-[780px]:gap-[1.28rem]" data-reveal="right">
-            <div className="relative min-h-[34rem] transform-gpu overflow-hidden rounded-[2rem] border border-white/30 bg-[#d8c4b2] [backface-visibility:hidden] [will-change:transform] shadow-[0_26px_90px_rgba(27,17,8,0.16)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] max-[780px]:min-h-[22rem] max-[780px]:rounded-[1.5rem] max-[560px]:min-h-[19rem]">
+          {/* Right — image carousel + thumbnails + contact tiles */}
+          <div className="hero-image flex flex-col gap-4">
+            {/* Main image */}
+            <div className="relative min-h-[34rem] overflow-hidden rounded-2xl max-[780px]:min-h-[22rem] max-[780px]:rounded-xl max-[560px]:min-h-[19rem]"
+              style={{ backgroundColor: "#1e293b", boxShadow: "0 4px 8px rgba(0,0,0,0.12), 0 24px 64px rgba(0,0,0,0.22)" }}>
               <img
+                key={activeItem.image}
                 src={activeItem.image}
                 alt={activeItem.title}
                 className="absolute inset-0 h-full w-full object-cover"
+                style={{ animation: "fade-in 500ms ease both" }}
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
               />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,7,5,0.12)_0%,rgba(10,7,5,0.8)_100%)]" />
+              {/* Rich layered overlay */}
+              <div className="absolute inset-0" style={{
+                background: "linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.18) 40%, rgba(0,0,0,0.82) 100%)"
+              }} />
+              {/* Gold accent line at bottom */}
+              <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: "linear-gradient(90deg, transparent, #c8922a, transparent)" }} />
 
-              <div className="absolute inset-x-[1.3rem] top-[1.3rem] z-[2] flex items-center justify-between max-[780px]:inset-x-4">
-                <span className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-[0.82rem] py-[0.48rem] text-[0.74rem] font-bold tracking-[0.04em] text-white max-[780px]:px-[0.64rem] max-[780px]:py-[0.38rem] max-[780px]:text-[0.68rem]">
+              {/* Top bar */}
+              <div className="absolute inset-x-5 top-5 z-[2] flex items-center justify-between">
+                <span className="inline-flex items-center rounded-md px-3 py-[0.4rem] text-[0.72rem] font-semibold tracking-[0.06em] text-white"
+                  style={{ border: "1px solid rgba(255,255,255,0.2)", backgroundColor: "rgba(0,0,0,0.35)", backdropFilter: "blur(8px)" }}>
                   {activeItem.eyebrow}
                 </span>
-                <span className="text-[0.78rem] font-extrabold tracking-[0.15em] text-[color:var(--accent)]">
-                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                  {String(HERO_MEDIA.length).padStart(2, "0")}
+                <span className="text-[0.75rem] font-bold tracking-[0.14em]" style={{ color: "#c8922a" }}>
+                  {String(activeIndex + 1).padStart(2, "0")} / {String(HERO_MEDIA.length).padStart(2, "0")}
                 </span>
               </div>
 
-              <div className="absolute inset-x-[1.3rem] bottom-[4.8rem] z-[2] text-white max-[780px]:inset-x-4 max-[780px]:bottom-[4.2rem]">
-                <h2 className="m-0 font-display text-[clamp(2.2rem,4vw,3.4rem)] tracking-[-0.02em] max-[780px]:text-[clamp(1.85rem,7vw,2.5rem)]">
+              {/* Caption */}
+              <div className="absolute inset-x-5 bottom-16 z-[2] max-[780px]:inset-x-4 max-[780px]:bottom-14">
+                <h2 className="m-0 font-display text-[clamp(2rem,4vw,3.2rem)] tracking-[-0.02em] text-white max-[780px]:text-[clamp(1.75rem,7vw,2.4rem)]">
                   {activeItem.title}
                 </h2>
-                <p className="m-0 mt-[0.7rem] max-w-[30rem] leading-[1.8] text-white/85 max-[780px]:mt-[0.55rem] max-[780px]:text-[0.92rem] max-[780px]:leading-[1.55]">
+                <p className="m-0 mt-2 max-w-[30rem] text-[0.9rem] leading-[1.75] max-[780px]:text-[0.86rem]"
+                  style={{ color: "rgba(255,255,255,0.78)" }}>
                   {activeItem.description}
                 </p>
               </div>
 
-              <div className="absolute inset-x-[1.3rem] bottom-[1.4rem] z-[2] flex items-center justify-between max-[780px]:inset-x-4">
-                <button
-                  type="button"
-                  className="inline-flex h-[3.05rem] min-h-[3.05rem] w-[3.05rem] min-w-[3.05rem] transform-gpu items-center justify-center rounded-full border border-white/20 bg-[rgba(17,12,9,0.5)] text-white [backface-visibility:hidden] [will-change:transform] transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-[rgba(17,12,9,0.78)] max-[560px]:h-[2.7rem] max-[560px]:w-[2.7rem] max-[560px]:min-h-[2.7rem] max-[560px]:min-w-[2.7rem] max-[380px]:h-[2.45rem] max-[380px]:w-[2.45rem] max-[380px]:min-h-[2.45rem] max-[380px]:min-w-[2.45rem]"
-                  aria-label="Previous hero slide"
+              {/* Controls */}
+              <div className="absolute inset-x-5 bottom-5 z-[2] flex items-center justify-between max-[780px]:inset-x-4">
+                <button type="button"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white transition-[background-color] duration-150"
+                  style={{ border: "1px solid rgba(255,255,255,0.2)", backgroundColor: "rgba(0,0,0,0.4)", backdropFilter: "blur(8px)" }}
+                  aria-label="Previous"
                   onClick={() => goTo(activeIndex - 1)}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = "rgba(0,0,0,0.65)")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = "rgba(0,0,0,0.4)")}
                 >
-                  <ChevronLeft size={18} />
+                  <ChevronLeft size={17} />
                 </button>
-                <div className="flex gap-[0.55rem]">
-                  {HERO_MEDIA.map((item, index) => {
-                    const active = index === activeIndex;
-                    return (
-                      <button
-                        key={item.title}
-                        type="button"
-                        className={`h-[0.62rem] w-[0.62rem] rounded-full border-0 transition-[transform,background-color] duration-200 ${active ? "scale-110" : ""}`.trim()}
-                        style={{
-                          backgroundColor: active
-                            ? "var(--accent)"
-                            : "rgba(255,255,255,0.36)",
-                        }}
-                        onClick={() => goTo(index)}
-                        aria-label={`Show ${item.title}`}
-                      />
-                    );
-                  })}
+                <div className="flex gap-2">
+                  {HERO_MEDIA.map((item, index) => (
+                    <button key={item.title} type="button"
+                      className="h-[0.5rem] rounded-full border-0 transition-[width,background-color] duration-400"
+                      style={{
+                        width: index === activeIndex ? "1.75rem" : "0.5rem",
+                        backgroundColor: index === activeIndex ? "#c8922a" : "rgba(255,255,255,0.38)",
+                      }}
+                      onClick={() => goTo(index)}
+                      aria-label={`Show ${item.title}`}
+                    />
+                  ))}
                 </div>
-                <button
-                  type="button"
-                  className="inline-flex h-[3.05rem] min-h-[3.05rem] w-[3.05rem] min-w-[3.05rem] transform-gpu items-center justify-center rounded-full border border-white/20 bg-[rgba(17,12,9,0.5)] text-white [backface-visibility:hidden] [will-change:transform] transition-[transform,background-color] duration-200 hover:scale-105 hover:bg-[rgba(17,12,9,0.78)] max-[560px]:h-[2.7rem] max-[560px]:w-[2.7rem] max-[560px]:min-h-[2.7rem] max-[560px]:min-w-[2.7rem] max-[380px]:h-[2.45rem] max-[380px]:w-[2.45rem] max-[380px]:min-h-[2.45rem] max-[380px]:min-w-[2.45rem]"
-                  aria-label="Next hero slide"
+                <button type="button"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white transition-[background-color] duration-150"
+                  style={{ border: "1px solid rgba(255,255,255,0.2)", backgroundColor: "rgba(0,0,0,0.4)", backdropFilter: "blur(8px)" }}
+                  aria-label="Next"
                   onClick={() => goTo(activeIndex + 1)}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = "rgba(0,0,0,0.65)")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = "rgba(0,0,0,0.4)")}
                 >
-                  <ChevronRight size={18} />
+                  <ChevronRight size={17} />
                 </button>
               </div>
             </div>
 
-            <div className="grid gap-[0.95rem] min-[781px]:grid-cols-3 max-[780px]:gap-[1.2rem]">
+            {/* Thumbnails */}
+            <div className="grid gap-3 min-[781px]:grid-cols-3">
               {HERO_MEDIA.map((item, index) => (
-                <button
-                  key={item.title}
-                  type="button"
-                  className={`grid transform-gpu grid-cols-[3.6rem_minmax(0,1fr)] gap-[0.8rem] rounded-[1.6rem] border p-3 text-left [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014] ${
-                    index === activeIndex
-                      ? "border-[rgba(191,98,44,0.24)] bg-white shadow-[0_18px_36px_rgba(39,24,12,0.08)]"
-                      : "border-[color:var(--border)] bg-white/70"
-                  }`.trim()}
+                <button key={item.title} type="button"
+                  className="grid grid-cols-[3rem_minmax(0,1fr)] gap-3 rounded-xl border p-3 text-left transition-[border-color,box-shadow,transform] duration-300"
+                  style={{
+                    borderColor: index === activeIndex ? "#c8922a" : "#e5e7eb",
+                    backgroundColor: "#ffffff",
+                    boxShadow: index === activeIndex ? "0 2px 12px rgba(200,146,42,0.22)" : "0 1px 3px rgba(0,0,0,0.05)",
+                    transform: index === activeIndex ? "translateY(-1px)" : "none",
+                  }}
                   onClick={() => goTo(index)}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-[3.6rem] w-[3.6rem] rounded-2xl object-cover"
-                  />
+                  <img src={item.image} alt={item.title} loading="lazy" decoding="async"
+                    className="h-12 w-12 rounded-lg object-cover" />
                   <div>
-                    <span className="text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)]">
+                    <span className="text-[0.67rem] font-semibold uppercase tracking-[0.1em]" style={{ color: "#9ca3af" }}>
                       {item.eyebrow}
                     </span>
-                    <strong className="mt-[0.35rem] block text-[0.94rem]">{item.title}</strong>
+                    <strong className="mt-1 block text-[0.86rem] font-semibold" style={{ color: "#111827" }}>
+                      {item.title}
+                    </strong>
                   </div>
                 </button>
               ))}
             </div>
 
-            <div className="flex gap-[1.05rem] max-[780px]:gap-[1.2rem] max-[560px]:flex-col">
-              <a
-                href={BRAND.phoneHref}
-                className="flex flex-1 transform-gpu flex-col items-start justify-center gap-[0.45rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-4 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014]"
-              >
-                <div className="inline-flex items-center gap-[0.55rem]">
-                  <Phone size={18} />
-                  <span className="text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)]">
-                    Direct call
-                  </span>
-                </div>
-                <strong>{BRAND.phone}</strong>
-              </a>
-              <Link
-                href="/contact"
-                className="flex flex-1 transform-gpu flex-col items-start justify-center gap-[0.45rem] rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-4 [backface-visibility:hidden] [will-change:transform] shadow-[0_24px_70px_rgba(39,24,12,0.08)] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.014]"
-              >
-                <div className="inline-flex items-center gap-[0.55rem]">
-                  <MapPin size={18} />
-                  <span className="text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)]">
-                    Visit us
-                  </span>
-                </div>
-                <strong>VV Puram and Ullal Road</strong>
-              </Link>
+            {/* Contact tiles */}
+            <div className="grid grid-cols-2 gap-3 max-[560px]:grid-cols-1">
+              {[
+                {
+                  href: BRAND.phoneHref,
+                  icon: <Phone size={14} />,
+                  label: "Direct call",
+                  value: BRAND.phone,
+                  isLink: false,
+                },
+                {
+                  href: "/contact",
+                  icon: <MapPin size={14} />,
+                  label: "Visit us",
+                  value: "VV Puram and Ullal Road",
+                  isLink: true,
+                },
+              ].map((tile) => {
+                const inner = (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg text-white"
+                        style={{ backgroundColor: "#0f172a" }}>
+                        {tile.icon}
+                      </div>
+                      <span className="text-[0.68rem] font-semibold uppercase tracking-[0.1em]" style={{ color: "#9ca3af" }}>
+                        {tile.label}
+                      </span>
+                    </div>
+                    <strong className="text-[0.9rem]" style={{ color: "#111827" }}>{tile.value}</strong>
+                  </>
+                );
+                const cls = "flex flex-col gap-2 rounded-xl border p-4 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-[2px]";
+                const sty = { borderColor: "#e5e7eb", backgroundColor: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.06)" };
+                const hoverIn = (e: React.MouseEvent) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = "#c8922a";
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 16px rgba(200,146,42,0.18)";
+                };
+                const hoverOut = (e: React.MouseEvent) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = "#e5e7eb";
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.06)";
+                };
+                return tile.isLink
+                  ? <Link key={tile.label} href={tile.href} className={cls} style={sty} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>{inner}</Link>
+                  : <a key={tile.label} href={tile.href} className={cls} style={sty} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>{inner}</a>;
+              })}
             </div>
           </div>
         </div>
@@ -221,4 +247,3 @@ export function Hero() {
     </section>
   );
 }
-

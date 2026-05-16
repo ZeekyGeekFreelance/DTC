@@ -1,4 +1,5 @@
 ﻿import { Mail, MapPin, Phone } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Link } from "wouter";
 import { BRAND, BRANDS, STORES } from "../data/site";
 import { ui } from "../lib/ui";
@@ -13,22 +14,34 @@ const NAV_ITEMS = [
 
 export function Footer() {
   return (
-    <footer className={`${ui.surfaceDark} mt-8 py-8 max-[780px]:mt-0`}>
-      <div className={`${ui.containerWide}`}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_repeat(3,minmax(0,0.75fr))] max-[1100px]:grid-cols-1">
+    <footer className="mt-8 max-[780px]:mt-0" style={{ backgroundColor: "#0f172a", color: "#ffffff" }}>
+      <div className={`${ui.containerWide} py-16 max-[780px]:py-12`}>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.87fr))] max-[1100px]:grid-cols-1 max-[1100px]:gap-10">
+
+          {/* Brand */}
           <div>
-            <p className="m-0 text-[0.8rem] font-extrabold uppercase tracking-[0.18em] text-[rgba(255,255,255,0.58)]">
-              Dharamdas Fancy Centre
+            <div className="flex items-center gap-3">
+              <div
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-display text-[1rem] font-bold text-white"
+                style={{ backgroundColor: "#c8922a" }}
+              >
+                DT
+              </div>
+              <p className="m-0 font-display text-[1.2rem]" style={{ color: "#ffffff" }}>{BRAND.name}</p>
+            </div>
+            <p className="m-0 mt-5 text-[0.92rem] leading-[1.8]" style={{ color: "rgba(255,255,255,0.65)" }}>
+              {BRAND.intro}
             </p>
-            <h2 className="m-0 mt-3 font-display text-[clamp(2.2rem,3vw,3.4rem)]">
-              {BRAND.name}
-            </h2>
-            <p className="m-0 mt-4 leading-8 text-[rgba(255,242,230,0.76)]">{BRAND.intro}</p>
-            <div className="mt-5 flex flex-wrap gap-[0.7rem]">
+            <div className="mt-5 flex flex-wrap gap-2">
               {BRANDS.slice(0, 6).map((brand) => (
                 <span
                   key={brand}
-                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-[0.82rem] py-[0.48rem] text-[0.74rem] font-bold tracking-[0.04em] text-[rgba(255,255,255,0.74)]"
+                  className="inline-flex items-center rounded-md px-3 py-[0.35rem] text-[0.72rem] font-medium"
+                  style={{
+                    border: "1px solid rgba(255,255,255,0.15)",
+                    backgroundColor: "rgba(255,255,255,0.08)",
+                    color: "rgba(255,255,255,0.65)",
+                  }}
                 >
                   {brand}
                 </span>
@@ -36,14 +49,20 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Navigate */}
           <div>
-            <h3 className="m-0 font-display text-[1.55rem]">Navigate</h3>
+            <h3 className="m-0 text-[0.7rem] font-bold uppercase tracking-[0.15em]" style={{ color: "rgba(255,255,255,0.5)" }}>
+              Navigate
+            </h3>
             <div className="mt-4 flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="inline-flex w-fit transform-gpu items-start gap-[0.55rem] py-[0.48rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] [will-change:transform] transition-[color,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[4px] hover:text-white"
+                  className="inline-flex w-fit py-[0.45rem] text-[0.92rem] font-medium transition-colors duration-150"
+                  style={{ color: "rgba(255,255,255,0.72)" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#ffffff")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.72)")}
                 >
                   {item.label}
                 </Link>
@@ -51,54 +70,74 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Stores */}
           <div>
-            <h3 className="m-0 font-display text-[1.55rem]">Stores</h3>
-            <div className="mt-4 grid gap-4">
+            <h3 className="m-0 text-[0.7rem] font-bold uppercase tracking-[0.15em]" style={{ color: "rgba(255,255,255,0.5)" }}>
+              Stores
+            </h3>
+            <div className="mt-4 grid gap-5">
               {STORES.map((store) => (
                 <article key={store.name}>
-                  <strong className="mb-1 block text-[rgba(255,242,230,0.76)]">• {store.name}</strong>
+                  <strong className="block text-[0.88rem] font-semibold" style={{ color: "#ffffff" }}>
+                    {store.name}
+                  </strong>
                   <a
                     href={store.mapsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block transform-gpu text-[rgba(255,242,230,0.76)] [will-change:transform] transition-[color,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[4px] hover:text-white"
+                    className="mt-1 block text-[0.85rem] leading-[1.7] transition-colors duration-150"
+                    style={{ color: "rgba(255,255,255,0.6)" }}
+                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#ffffff")}
+                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.6)")}
                   >
                     <p className="m-0">{store.address}</p>
-                    <p className="m-0 mt-1">{store.city}</p>
+                    <p className="m-0">{store.city}</p>
                   </a>
                 </article>
               ))}
             </div>
           </div>
 
+          {/* Contact */}
           <div>
-            <h3 className="m-0 font-display text-[1.55rem]">Contact</h3>
-            <div className="mt-4 flex flex-col gap-[0.55rem]">
+            <h3 className="m-0 text-[0.7rem] font-bold uppercase tracking-[0.15em]" style={{ color: "rgba(255,255,255,0.5)" }}>
+              Contact
+            </h3>
+            <div className="mt-4 flex flex-col gap-3">
               <a
                 href={BRAND.phoneHref}
-                className="inline-flex transform-gpu items-start gap-[0.55rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] [will-change:transform] transition-[color,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[4px] hover:text-white"
+                className="inline-flex items-center gap-3 text-[0.92rem] font-medium transition-colors duration-150"
+                style={{ color: "rgba(255,255,255,0.72)" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#ffffff")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.72)")}
               >
-                <Phone size={16} />
-                <span>{BRAND.phone}</span>
+                <Phone size={15} className="shrink-0" style={{ color: "#c8922a" } as CSSProperties} />
+                {BRAND.phone}
               </a>
               <a
                 href={BRAND.emailHref}
-                className="inline-flex transform-gpu items-start gap-[0.55rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)] [will-change:transform] transition-[color,transform] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:translate-x-[4px] hover:text-white"
+                className="inline-flex items-center gap-3 text-[0.92rem] font-medium transition-colors duration-150"
+                style={{ color: "rgba(255,255,255,0.72)" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#ffffff")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.72)")}
               >
-                <Mail size={16} />
-                <span>{BRAND.email}</span>
+                <Mail size={15} className="shrink-0" style={{ color: "#c8922a" } as CSSProperties} />
+                {BRAND.email}
               </a>
-              <div className="inline-flex items-start gap-[0.55rem] text-[0.92rem] font-bold text-[rgba(255,242,230,0.76)]">
-                <MapPin size={16} />
-                <span>{BRAND.city}</span>
+              <div className="inline-flex items-center gap-3 text-[0.92rem] font-medium" style={{ color: "rgba(255,255,255,0.72)" }}>
+                <MapPin size={15} className="shrink-0" style={{ color: "#c8922a" } as CSSProperties} />
+                {BRAND.city}
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-5 text-[0.86rem] text-[rgba(255,242,230,0.58)] max-[780px]:flex-col max-[780px]:items-start">
-          <p>Copyright {new Date().getFullYear()} {BRAND.name}</p>
-          <p>Stocked sofa hardware, trims, and workshop materials from Bengaluru.</p>
+        <div
+          className="mt-12 flex items-center justify-between gap-4 pt-6 text-[0.82rem] max-[780px]:flex-col max-[780px]:items-start"
+          style={{ borderTop: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.45)" }}
+        >
+          <p className="m-0">© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+          <p className="m-0">Sofa hardware, trims, and workshop materials | Bengaluru.</p>
         </div>
       </div>
     </footer>

@@ -26,27 +26,17 @@ export function CustomSelect({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState(false);
 
-  const activeOption = useMemo(
-    () => options.find((option) => option.id === value),
-    [options, value],
-  );
+  const activeOption = useMemo(() => options.find((o) => o.id === value), [options, value]);
 
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
-
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
+      if (event.key === "Escape") setOpen(false);
     };
-
     window.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("keydown", handleKeyDown);
-
     return () => {
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("keydown", handleKeyDown);
@@ -54,38 +44,48 @@ export function CustomSelect({
   }, []);
 
   return (
-    <div
-      ref={rootRef}
-      className={`relative ${open ? "z-[120]" : "z-auto"} ${className}`.trim()}
-    >
-      {label ? (
-        <span className="mb-[0.55rem] block text-[0.74rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--text-faint)]">
+    <div ref={rootRef} className={`relative ${open ? "z-[120]" : "z-auto"} ${className}`.trim()}>
+      {label && (
+        <span className="mb-[0.45rem] block text-[0.7rem] font-semibold uppercase tracking-[0.12em]"
+          style={{ color: "#6b7280" }}>
           {label}
         </span>
-      ) : null}
+      )}
 
       <button
         type="button"
-        className={`flex min-h-[3.4rem] w-full items-center justify-between gap-3 rounded-[1.25rem] border bg-white/80 px-4 py-[0.8rem] text-[color:var(--text)] transition-[border-color,box-shadow] duration-200 ${
-          open
-            ? "border-[rgba(191,98,44,0.4)] ring-[5px] ring-[rgba(191,98,44,0.1)]"
-            : "border-[color:var(--border)]"
-        }`.trim()}
-        onClick={() => setOpen((current) => !current)}
+        className="flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-[0.72rem] text-[0.88rem] font-medium transition-[border-color,box-shadow] duration-150"
+        style={{
+          backgroundColor: "#ffffff",
+          borderColor: open ? "#c8922a" : "#d1d5db",
+          color: "#111827",
+          boxShadow: open ? "0 0 0 3px rgba(200,146,42,0.15)" : "0 1px 2px rgba(0,0,0,0.05)",
+          minHeight: "2.85rem",
+        }}
+        onClick={() => setOpen((c) => !c)}
         aria-expanded={open}
         aria-haspopup="listbox"
       >
-        <span className="truncate whitespace-nowrap font-bold">
-          {activeOption?.label ?? placeholder}
-        </span>
-        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(36,22,13,0.05)] text-[color:var(--text-faint)]">
-          <ChevronDown size={16} />
-        </span>
+        <span className="truncate whitespace-nowrap">{activeOption?.label ?? placeholder}</span>
+        <ChevronDown
+          size={15}
+          style={{
+            color: "#9ca3af",
+            flexShrink: 0,
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform 200ms ease",
+          }}
+        />
       </button>
 
-      {open ? (
+      {open && (
         <div
-          className="absolute inset-x-0 top-[calc(100%+0.55rem)] z-[130] max-h-[18rem] overflow-y-auto rounded-[1.2rem] border border-[color:var(--border)] bg-[rgba(255,250,244,0.96)] shadow-[0_22px_48px_rgba(36,22,13,0.12)]"
+          className="absolute inset-x-0 top-[calc(100%+0.4rem)] z-[130] max-h-[16rem] overflow-y-auto rounded-lg border"
+          style={{
+            backgroundColor: "#ffffff",
+            borderColor: "#e5e7eb",
+            boxShadow: "0 4px 6px rgba(0,0,0,0.06), 0 12px_32px rgba(0,0,0,0.12)",
+          }}
           role="listbox"
           aria-label={label ?? placeholder}
         >
@@ -97,23 +97,27 @@ export function CustomSelect({
                 type="button"
                 role="option"
                 aria-selected={active}
-                className={`flex w-full items-center justify-between gap-3 border-b border-[rgba(80,48,22,0.08)] bg-transparent px-4 py-[0.95rem] text-left font-bold last:border-b-0 ${
-                  active
-                    ? "bg-[rgba(191,98,44,0.08)] text-[color:var(--accent-dark)]"
-                    : "hover:bg-[rgba(191,98,44,0.08)] hover:text-[color:var(--accent-dark)]"
-                }`.trim()}
-                onClick={() => {
-                  onChange(option.id);
-                  setOpen(false);
+                className="flex w-full items-center justify-between gap-3 border-b px-3 py-[0.72rem] text-left text-[0.88rem] font-medium last:border-b-0 transition-colors duration-100"
+                style={{
+                  borderColor: "#f3f4f6",
+                  backgroundColor: active ? "#fef3c7" : "transparent",
+                  color: active ? "#a0721e" : "#111827",
                 }}
+                onMouseEnter={(e) => {
+                  if (!active) (e.currentTarget as HTMLElement).style.backgroundColor = "#f9fafb";
+                }}
+                onMouseLeave={(e) => {
+                  if (!active) (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
+                }}
+                onClick={() => { onChange(option.id); setOpen(false); }}
               >
                 <span>{option.label}</span>
-                {active ? <Check size={14} /> : null}
+                {active && <Check size={13} style={{ color: "#c8922a", flexShrink: 0 }} />}
               </button>
             );
           })}
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
