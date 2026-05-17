@@ -5,6 +5,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SectionHeading } from "../components/SectionHeading";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useReveal } from "../hooks/useReveal";
+import { useSwipe } from "../hooks/useSwipe";
 import { ui } from "../lib/ui";
 
 const PAGE_GRID_SIZE = 6;
@@ -35,6 +36,11 @@ export function CataloguePage() {
   const goToIndex = (index: number) => {
     setSelectedIndex(Math.max(0, Math.min(cataloguePages.length - 1, index)));
   };
+
+  const pageSwipe = useSwipe(
+    () => goToIndex(selectedIndex + 1),
+    () => goToIndex(selectedIndex - 1),
+  );
 
   const goToGridPage = (index: number) => {
     const resolvedPage = Math.max(0, Math.min(totalGridPages - 1, index));
@@ -80,7 +86,8 @@ export function CataloguePage() {
               </div>
 
               <img src={selectedPage.image} alt={`${selectedPage.title} catalogue page`}
-                className="mt-4 w-full rounded-3xl border border-[color:var(--border)] bg-white/85 object-contain" loading="eager" />
+                className="mt-4 w-full rounded-3xl border border-[color:var(--border)] bg-white/85 object-contain" loading="eager"
+                {...pageSwipe} />
 
               <div className="mt-5 flex flex-wrap gap-[0.9rem]">
                 <button type="button" className={`${ui.buttonBase} ${ui.buttonSecondary}`} onClick={() => goToIndex(selectedIndex - 1)} disabled={selectedIndex === 0}>

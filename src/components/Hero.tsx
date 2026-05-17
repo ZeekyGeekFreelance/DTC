@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, MapPin, Phone } from "
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { useSiteContent } from "../cms/SiteContentProvider";
+import { useSwipe } from "../hooks/useSwipe";
 import { ui } from "../lib/ui";
 import { AnimatedCount } from "./AnimatedCount";
 
@@ -23,6 +24,11 @@ export function Hero() {
   const goTo = (index: number) => {
     setActiveIndex((index + heroMedia.length) % heroMedia.length);
   };
+
+  const swipeHandlers = useSwipe(
+    () => goTo(activeIndex + 1),
+    () => goTo(activeIndex - 1),
+  );
 
   if (!activeItem) return null;
 
@@ -78,7 +84,8 @@ export function Hero() {
 
           <div className="hero-image flex flex-col gap-4">
             <div className="relative min-h-[34rem] overflow-hidden rounded-2xl max-[780px]:min-h-[22rem] max-[780px]:rounded-xl max-[560px]:min-h-[19rem]"
-              style={{ backgroundColor: "#1e293b", boxShadow: "0 4px 8px rgba(0,0,0,0.12), 0 24px 64px rgba(0,0,0,0.22)" }}>
+              style={{ backgroundColor: "#1e293b", boxShadow: "0 4px 8px rgba(0,0,0,0.12), 0 24px 64px rgba(0,0,0,0.22)" }}
+              {...swipeHandlers}>
               <img key={activeItem.image} src={activeItem.image} alt={activeItem.title}
                 className="absolute inset-0 h-full w-full object-cover"
                 style={{ animation: "fade-in 500ms ease both" }}

@@ -6,6 +6,7 @@ import { Hero } from "../components/Hero";
 import { MediaCarousel } from "../components/MediaCarousel";
 import { ProductCard } from "../components/ProductCard";
 import { SectionHeading } from "../components/SectionHeading";
+import { useSwipe } from "../hooks/useSwipe";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useReveal } from "../hooks/useReveal";
 import { ui } from "../lib/ui";
@@ -55,8 +56,17 @@ export function HomePage() {
   const rangeItems = getLoopedPageItems(featuredRanges, rangePage, RANGE_PAGE_SIZE);
   const productItems = getLoopedPageItems(featuredProducts, productPage, PRODUCT_PAGE_SIZE);
 
+  const rangeSwipe = useSwipe(
+    () => setRangePage((c) => (c + 1) % rangePageCount),
+    () => setRangePage((c) => (c - 1 + rangePageCount) % rangePageCount),
+  );
+  const productSwipe = useSwipe(
+    () => setProductPage((c) => (c + 1) % productPageCount),
+    () => setProductPage((c) => (c - 1 + productPageCount) % productPageCount),
+  );
+
   return (
-    <div className="[--home-range-card-height:36rem] [--home-product-card-height:38.5rem]">
+    <div className="[--home-range-card-height:36rem] [--home-product-card-height:38.5rem] max-[780px]:[--home-product-card-height:34rem]">
       <Hero />
 
       {/* Featured Ranges */}
@@ -67,7 +77,7 @@ export function HomePage() {
             title={copy.home.featuredRangesTitle}
             description={copy.home.featuredRangesDescription}
           />
-          <div className="grid items-stretch gap-5 lg:grid-cols-3 max-[780px]:gap-4" data-reveal-stagger="100">
+          <div className="grid items-stretch gap-5 lg:grid-cols-3 max-[780px]:gap-4" data-reveal-stagger="100" {...rangeSwipe}>
             {rangeItems.map((category, index) => (
               <article
                 key={`range-slot-${index}`}
@@ -119,7 +129,7 @@ export function HomePage() {
             title={copy.home.featuredProductsTitle}
             description={copy.home.featuredProductsDescription}
           />
-          <div className="grid items-stretch gap-5 max-[780px]:gap-4 lg:grid-cols-3" data-reveal-stagger="100">
+          <div className="grid items-stretch gap-5 max-[780px]:gap-4 lg:grid-cols-3" data-reveal-stagger="100" {...productSwipe}>
             {productItems.map((product, index) => (
               <div key={`product-slot-${index}`} className="flex min-w-0" style={{ transitionDelay: `${index * 80}ms` }}>
                 <ProductCard

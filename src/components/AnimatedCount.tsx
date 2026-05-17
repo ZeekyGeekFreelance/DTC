@@ -45,12 +45,18 @@ export function AnimatedCount({ value, durationMs = 1800 }: AnimatedCountProps) 
   const elementRef = useRef<HTMLSpanElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const parsed = useMemo(() => parseCount(value), [value]);
-  const [displayValue, setDisplayValue] = useState(() => {
-    if (!parsed) {
-      return value;
-    }
 
-    return `0${parsed.suffix}`;
+  // Start slightly below target so the counter feels mid-flight rather than from zero.
+  // Uses 15% of the target value (min 1, max 50) so small and large numbers both feel natural.
+  const startValue = useMemo(() => {
+    if (!parsed) return 0;
+    const offset = Math.min(50, Math.max(1, Math.floor(parsed.target * 0.15)));
+    return Math.max(0, parsed.target - offset);
+  }, [parsed]);
+
+  const [displayValue, setDisplayValue] = useState(() => {
+    if (!parsed) return value;
+    return `${Math.round(startValue)}${parsed.suffix}`;
   });
 
   useEffect(() => {
@@ -58,13 +64,9 @@ export function AnimatedCount({ value, durationMs = 1800 }: AnimatedCountProps) 
       setDisplayValue(value);
       return;
     }
-
-    if (isVisible) {
-      return;
-    }
-
-    setDisplayValue(`0${parsed.suffix}`);
-  }, [isVisible, parsed, value]);
+    if (isVisible) return;
+    setDisplayValue(`${Math.round(startValue)}${parsed.suffix}`);
+  }, [isVisible, parsed, startValue, value]);
 
   useEffect(() => {
     if (isVisible) {
@@ -95,9 +97,7 @@ export function AnimatedCount({ value, durationMs = 1800 }: AnimatedCountProps) 
   }, [isVisible]);
 
   useEffect(() => {
-    if (!isVisible) {
-      return;
-    }
+    if (!isVisible) return;
 
     if (!parsed || prefersReducedMotion()) {
       setDisplayValue(value);
@@ -106,11 +106,12 @@ export function AnimatedCount({ value, durationMs = 1800 }: AnimatedCountProps) 
 
     let frame = 0;
     const startTime = performance.now();
+    const range = parsed.target - startValue;
 
     const step = (timestamp: number) => {
       const progress = Math.min(1, (timestamp - startTime) / durationMs);
       const eased = 1 - (1 - progress) ** 3;
-      const nextValue = parsed.target * eased;
+      const nextValue = startValue + range * eased;
 
       const formattedValue = parsed.decimals > 0
         ? nextValue.toFixed(parsed.decimals)
@@ -124,9 +125,8 @@ export function AnimatedCount({ value, durationMs = 1800 }: AnimatedCountProps) 
     };
 
     frame = window.requestAnimationFrame(step);
-
     return () => window.cancelAnimationFrame(frame);
-  }, [durationMs, isVisible, parsed, value]);
+  }, [durationMs, isVisible, parsed, startValue, value]);
 
   return <span ref={elementRef}>{displayValue}</span>;
 }

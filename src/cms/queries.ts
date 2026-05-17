@@ -2,34 +2,14 @@ export const SITE_CONTENT_QUERY = `
 {
   "siteSettings": *[_type == "siteSettings" && _id == "site-settings-v1"][0]{
     brandName, brandShortName, brandSupportLabel,
+    "brandLogoUrl": brandLogo.asset->url,
     phoneDisplay, phoneRaw, phoneHref,
     email, emailHref, whatsappHref, city, intro,
     catalogueFile, brands,
-    navItems[]{ href, label },
     stats[]{ value, label },
     stores[]{ name, type, address, city, mapsUrl },
     specializations[]{ title, summary, items },
-    familyOverview,
-    headerCtaLabel,
-    homeWhyEyebrow, homeWhyTitle, homeWhyDescription,
-    homeBrandsEyebrow, homeBrandsTitle, homeBrandsDescription,
-    productsHeroEyebrow, productsHeroTitle, productsHeroSubtitle,
-    productsSummaryTitle, productsSummaryDescription,
-    productsNoResultEyebrow, productsNoResultTitle, productsNoResultDescription, productsNoResultResetLabel,
-    productsFilterFamilyLabel, productsFilterRangeLabel, productsFilterBrandLabel,
-    catalogueHeroEyebrow, catalogueHeroTitle, catalogueHeroDescription,
-    catalogueFocusEyebrow, catalogueBrowseEyebrow,
-    catalogueDownloadLabel, catalogueCallLabel, catalogueEmailLabel,
-    aboutHeroEyebrow, aboutHeroTitle, aboutHeroSubtitle,
-    aboutPrimaryCtaLabel, aboutSecondaryCtaLabel,
-    aboutModelEyebrow, aboutModelTitle, aboutModelDescription,
-    aboutBrandsEyebrow, aboutBrandsTitle, aboutBrandsDescription,
-    contactHeroEyebrow, contactHeroTitle, contactHeroSubtitle,
-    contactQuickContactEyebrow, contactWhatsappTitle, contactWhatsappDescription,
-    contactEnquiryEyebrow, contactEnquiryTitle, contactEnquiryDescription,
-    contactEnquirySentTitle, contactEnquirySentDescription, contactEnquirySubmitLabel,
-    contactBusinessHoursWeekday, contactBusinessHoursSunday,
-    footerNavigateTitle, footerStoresTitle, footerContactTitle, footerBottomCaption,
+    homeWhyTitle, homeWhyDescription,
     "heroMedia": heroMedia[]{
       eyebrow, title, description,
       "image": image.asset->url
@@ -38,18 +18,10 @@ export const SITE_CONTENT_QUERY = `
       id, title, section,
       "image": image.asset->url
     },
-    "ssFeaturedCategories": featuredCategories[]->{"id": coalesce(id, slug.current)},
-    "ssFeaturedProducts": featuredProducts[]->{"id": coalesce(id, _id)}
-  },
-  "featuredRanges": *[_type == "homepageFeaturedRanges" && _id == "homepage-featured-ranges-v1"][0]{
-    eyebrow, title, description,
-    "categoryIds": categories[]->{
+    "featuredCategoryIds": featuredCategories[]->{
       "id": coalesce(id, slug.current)
-    }
-  },
-  "featuredProducts": *[_type == "homepageFeaturedProducts" && _id == "homepage-featured-products-v1"][0]{
-    eyebrow, title, description,
-    "productIds": products[]->{
+    },
+    "featuredProductIds": featuredProducts[]->{
       "id": coalesce(id, _id)
     }
   },

@@ -73,8 +73,16 @@ export function ProductsPage() {
     });
   }, [brand, family, range, search]);
 
+  const [pageSize, setPageSize] = useState(() => window.innerWidth <= 780 ? 6 : PAGE_SIZE);
+
+  useEffect(() => {
+    const update = () => setPageSize(window.innerWidth <= 780 ? 6 : PAGE_SIZE);
+    window.addEventListener("resize", update, { passive: true });
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
   const hasResults = filteredProducts.length > 0;
-  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / pageSize));
   const safePage = Math.min(page, totalPages - 1);
 
   useEffect(() => { if (page !== safePage) setPage(safePage); }, [page, safePage]);
@@ -85,7 +93,7 @@ export function ProductsPage() {
     : family !== "all" ? FAMILY_OVERVIEW[family]
     : PRODUCT_PAGE_SUMMARY.description;
 
-  const paginatedProducts = filteredProducts.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+  const paginatedProducts = filteredProducts.slice(safePage * pageSize, safePage * pageSize + pageSize);
 
   const relatedProducts = useMemo(() => {
     if (!selectedProduct) return [];
@@ -145,11 +153,13 @@ export function ProductsPage() {
         <div className={ui.containerWide}>
           <Breadcrumbs current="Products" />
           <div className="grid gap-6 min-[1101px]:grid-cols-[minmax(0,1.08fr)_minmax(22rem,0.92fr)]">
-            <SectionHeading
-              eyebrow={PRODUCT_PAGE_SUMMARY.eyebrow}
-              title={PRODUCT_PAGE_SUMMARY.title}
-              description={rangeDescription}
-            />
+            <div className="max-[1100px]:hidden">
+              <SectionHeading
+                eyebrow={PRODUCT_PAGE_SUMMARY.eyebrow}
+                title={PRODUCT_PAGE_SUMMARY.title}
+                description={rangeDescription}
+              />
+            </div>
             <div
               className="h-full rounded-2xl border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] max-[780px]:rounded-xl max-[780px]:p-5"
               style={{ borderColor: "#e5e7eb", backgroundColor: "#ffffff" }}

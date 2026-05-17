@@ -64,6 +64,7 @@ export type BrandConfig = {
   name: string;
   shortName: string;
   supportLabel: string;
+  logoUrl?: string;
   phone: string;
   phoneRaw: string;
   phoneHref: string;
