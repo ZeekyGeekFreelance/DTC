@@ -17,9 +17,13 @@ export function Footer() {
 
           <div>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-display text-[1rem] font-bold text-white" style={{ backgroundColor: "#c8922a" }}>
-                DT
-              </div>
+              {brand.logoUrl ? (
+                <img src={brand.logoUrl} alt={brand.name} className="h-10 w-auto max-w-[9rem] shrink-0 object-contain" />
+              ) : (
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-display text-[1rem] font-bold text-white" style={{ backgroundColor: "#c8922a" }}>
+                  DT
+                </div>
+              )}
               <p className="m-0 font-display text-[1.2rem]" style={{ color: "#ffffff" }}>{brand.name}</p>
             </div>
             <p className="m-0 mt-5 text-[0.92rem] leading-[1.8]" style={{ color: "rgba(255,255,255,0.65)" }}>
