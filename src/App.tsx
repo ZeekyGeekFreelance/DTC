@@ -1,5 +1,6 @@
-﻿import { useEffect } from "react";
+import { useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
+import { SiteContentProvider } from "./cms/SiteContentProvider";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { AboutPage } from "./pages/AboutPage";
@@ -38,31 +39,28 @@ function NotFoundPage() {
 
 function ScrollManager() {
   const [location] = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location]);
-
+  useEffect(() => { window.scrollTo(0, 0); }, [location]);
   return null;
 }
 
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <ScrollManager />
-      <Header />
-      <main className="flex-1">
-        <Switch>
-          <Route path="/" component={HomePage} />
-          <Route path="/products" component={ProductsPage} />
-          <Route path="/catalogue" component={CataloguePage} />
-          <Route path="/about" component={AboutPage} />
-          <Route path="/contact" component={ContactPage} />
-          <Route component={NotFoundPage} />
-        </Switch>
-      </main>
-      <Footer />
-    </div>
+    <SiteContentProvider>
+      <div className="flex min-h-screen flex-col">
+        <ScrollManager />
+        <Header />
+        <main className="flex-1">
+          <Switch>
+            <Route path="/" component={HomePage} />
+            <Route path="/products" component={ProductsPage} />
+            <Route path="/catalogue" component={CataloguePage} />
+            <Route path="/about" component={AboutPage} />
+            <Route path="/contact" component={ContactPage} />
+            <Route component={NotFoundPage} />
+          </Switch>
+        </main>
+        <Footer />
+      </div>
+    </SiteContentProvider>
   );
 }
-
