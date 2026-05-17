@@ -6,12 +6,20 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sanity:dev": "sanity dev",
+    "sanity:build": "sanity build",
+    "cms:seed": "node scripts/seed-sanity-content.mjs",
+    "cms:pull": "node scripts/pull-sanity-content-to-local.mjs"
   },
   "dependencies": {
+    "@sanity/client": "^7.20.0",
+    "@sanity/image-url": "^2.0.3",
+    "@sanity/vision": "^5.25.1",
     "lucide-react": "^0.545.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "sanity": "^5.14.1",
     "wouter": "^3.9.0"
   },
   "devDependencies": {
