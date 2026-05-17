@@ -45,6 +45,7 @@ const OUTPUT = path.resolve(process.cwd(), "src/cms/synced-content.ts");
 const QUERY = `{
   "siteSettings": *[_type == "siteSettings" && _id == "site-settings-v1"][0]{
     brandName, brandShortName, brandSupportLabel,
+    "brandLogoUrl": brandLogo.asset->url,
     phoneDisplay, phoneRaw, phoneHref,
     email, emailHref, whatsappHref, city, intro,
     catalogueFile, brands,

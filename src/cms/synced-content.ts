@@ -3,7 +3,7 @@
 // Do not edit manually. Re-run `npm run cms:pull` after CMS changes.
 
 export const syncedContentMeta = {
-  "syncedAt": "2026-05-17T12:44:08.280Z",
+  "syncedAt": "2026-05-17T17:52:37.234Z",
   "source": "sanity",
   "projectId": "6oql706x",
   "dataset": "production",
@@ -23,6 +23,7 @@ export const syncedSiteSettings = {
   "aboutModelTitle": "Three supply roles that shape the business.",
   "aboutPrimaryCtaLabel": "Explore products",
   "aboutSecondaryCtaLabel": "Contact the team",
+  "brandLogoUrl": "https://cdn.sanity.io/images/6oql706x/production/c3f67b9aaccb099bcaf7b6e581fde2bc6038bdd5-699x714.jpg",
   "brandName": "Dharamdas Trading Company",
   "brandShortName": "DTC",
   "brandSupportLabel": "Dharamdas Fancy Centre",
@@ -225,8 +226,8 @@ export const syncedSiteSettings = {
   "homeFeaturedProductsEyebrow": "Featured products",
   "homeFeaturedProductsTitle": "Selected stock highlights.",
   "homeFeaturedRangesDescription": "Quick visual access to recliners, leg collections, trims, and workshop essentials.",
-  "homeFeaturedRangesEyebrow": "Featured ranges",
-  "homeFeaturedRangesTitle": "Core ranges buyers check first.",
+  "homeFeaturedRangesEyebrow": "Featured ranges:",
+  "homeFeaturedRangesTitle": "Core ranges buyers check first",
   "homeWhyDescription": "Dharamdas Trading Company supports repeat buying, replacement needs, and project-led sourcing across sofa hardware and upholstery supplies.",
   "homeWhyEyebrow": "Why Dharamdas Trading Company",
   "homeWhyTitle": "A supply partner built around workshop demand.",
@@ -319,28 +320,28 @@ export const syncedSiteSettings = {
   ],
   "ssFeaturedProducts": [
     {
-      "id": "recliners-push-back-frame"
+      "id": "product-recliners-push-back-frame"
     },
     {
-      "id": "recliners-manual-recliner-mechanism"
+      "id": "product-recliners-manual-recliner-mechanism"
     },
     {
-      "id": "recliners-wall-hugger-system"
+      "id": "product-recliners-wall-hugger-system"
     },
     {
-      "id": "recliners-cup-holder-insert"
+      "id": "product-recliners-cup-holder-insert"
     },
     {
-      "id": "recliners-headrest-bracket"
+      "id": "product-recliners-headrest-bracket"
     },
     {
-      "id": "recliners-footrest-assembly"
+      "id": "product-recliners-footrest-assembly"
     },
     {
-      "id": "fancy-legs-chrome-leg-set"
+      "id": "product-fancy-legs-chrome-leg-set"
     },
     {
-      "id": "fancy-legs-gold-finish-leg"
+      "id": "product-fancy-legs-gold-finish-leg"
     }
   ],
   "stats": [
@@ -403,7 +404,7 @@ export const syncedFeaturedRanges = {
   ],
   "description": "Quick visual access to recliners, leg collections, trims, and workshop essentials.",
   "eyebrow": "Featured ranges",
-  "title": "Core ranges buyers check first."
+  "title": "Core ranges buyers check first"
 };
 
 export const syncedFeaturedProducts = {
@@ -411,28 +412,28 @@ export const syncedFeaturedProducts = {
   "eyebrow": "Featured products",
   "productIds": [
     {
-      "id": "recliners-push-back-frame"
+      "id": "product-recliners-push-back-frame"
     },
     {
-      "id": "recliners-manual-recliner-mechanism"
+      "id": "product-recliners-manual-recliner-mechanism"
     },
     {
-      "id": "recliners-wall-hugger-system"
+      "id": "product-recliners-wall-hugger-system"
     },
     {
-      "id": "recliners-cup-holder-insert"
+      "id": "product-recliners-cup-holder-insert"
     },
     {
-      "id": "recliners-headrest-bracket"
+      "id": "product-recliners-headrest-bracket"
     },
     {
-      "id": "recliners-footrest-assembly"
+      "id": "product-recliners-footrest-assembly"
     },
     {
-      "id": "fancy-legs-chrome-leg-set"
+      "id": "product-fancy-legs-chrome-leg-set"
     },
     {
-      "id": "fancy-legs-gold-finish-leg"
+      "id": "product-fancy-legs-gold-finish-leg"
     }
   ],
   "title": "Selected stock highlights."
@@ -764,7 +765,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 02, 03, 04.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliners-push-back-frame",
+    "id": "product-recliners-push-back-frame",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
@@ -776,7 +777,7 @@ export const syncedProducts = [
       "03",
       "04"
     ],
-    "slug": "recliners-push-back-frame",
+    "slug": "product-recliners-push-back-frame",
     "specs": [
       {
         "label": "Range",
@@ -823,7 +824,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 03, 04, 02.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliners-manual-recliner-mechanism",
+    "id": "product-recliners-manual-recliner-mechanism",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
@@ -835,7 +836,7 @@ export const syncedProducts = [
       "04",
       "02"
     ],
-    "slug": "recliners-manual-recliner-mechanism",
+    "slug": "product-recliners-manual-recliner-mechanism",
     "specs": [
       {
         "label": "Range",
@@ -882,7 +883,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 04, 02, 03.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliners-wall-hugger-system",
+    "id": "product-recliners-wall-hugger-system",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
@@ -894,7 +895,7 @@ export const syncedProducts = [
       "02",
       "03"
     ],
-    "slug": "recliners-wall-hugger-system",
+    "slug": "product-recliners-wall-hugger-system",
     "specs": [
       {
         "label": "Range",
@@ -941,7 +942,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 02, 03, 04.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliners-cup-holder-insert",
+    "id": "product-recliners-cup-holder-insert",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
@@ -953,7 +954,7 @@ export const syncedProducts = [
       "03",
       "04"
     ],
-    "slug": "recliners-cup-holder-insert",
+    "slug": "product-recliners-cup-holder-insert",
     "specs": [
       {
         "label": "Range",
@@ -1000,7 +1001,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 03, 04, 02.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliners-headrest-bracket",
+    "id": "product-recliners-headrest-bracket",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
@@ -1012,7 +1013,7 @@ export const syncedProducts = [
       "04",
       "02"
     ],
-    "slug": "recliners-headrest-bracket",
+    "slug": "product-recliners-headrest-bracket",
     "specs": [
       {
         "label": "Range",
@@ -1059,7 +1060,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 04, 02, 03.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliners-footrest-assembly",
+    "id": "product-recliners-footrest-assembly",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
@@ -1071,7 +1072,7 @@ export const syncedProducts = [
       "02",
       "03"
     ],
-    "slug": "recliners-footrest-assembly",
+    "slug": "product-recliners-footrest-assembly",
     "specs": [
       {
         "label": "Range",
@@ -1118,7 +1119,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 03, 04, 18.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliner-accessories-dual-motor-set",
+    "id": "product-recliner-accessories-dual-motor-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
@@ -1130,7 +1131,7 @@ export const syncedProducts = [
       "04",
       "18"
     ],
-    "slug": "recliner-accessories-dual-motor-set",
+    "slug": "product-recliner-accessories-dual-motor-set",
     "specs": [
       {
         "label": "Range",
@@ -1177,7 +1178,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 04, 18, 03.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliner-accessories-hand-control-keypad",
+    "id": "product-recliner-accessories-hand-control-keypad",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
@@ -1189,7 +1190,7 @@ export const syncedProducts = [
       "18",
       "03"
     ],
-    "slug": "recliner-accessories-hand-control-keypad",
+    "slug": "product-recliner-accessories-hand-control-keypad",
     "specs": [
       {
         "label": "Range",
@@ -1236,7 +1237,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 18, 03, 04.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliner-accessories-usb-charging-port",
+    "id": "product-recliner-accessories-usb-charging-port",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
@@ -1248,7 +1249,7 @@ export const syncedProducts = [
       "03",
       "04"
     ],
-    "slug": "recliner-accessories-usb-charging-port",
+    "slug": "product-recliner-accessories-usb-charging-port",
     "specs": [
       {
         "label": "Range",
@@ -1295,7 +1296,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 03, 04, 18.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliner-accessories-control-box-unit",
+    "id": "product-recliner-accessories-control-box-unit",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
@@ -1307,7 +1308,7 @@ export const syncedProducts = [
       "04",
       "18"
     ],
-    "slug": "recliner-accessories-control-box-unit",
+    "slug": "product-recliner-accessories-control-box-unit",
     "specs": [
       {
         "label": "Range",
@@ -1354,7 +1355,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 04, 18, 03.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliner-accessories-wireless-remote-receiver",
+    "id": "product-recliner-accessories-wireless-remote-receiver",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
@@ -1366,7 +1367,7 @@ export const syncedProducts = [
       "18",
       "03"
     ],
-    "slug": "recliner-accessories-wireless-remote-receiver",
+    "slug": "product-recliner-accessories-wireless-remote-receiver",
     "specs": [
       {
         "label": "Range",
@@ -1413,7 +1414,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 18, 03, 04.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "recliner-accessories-led-cup-holder-light",
+    "id": "product-recliner-accessories-led-cup-holder-light",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
@@ -1425,7 +1426,7 @@ export const syncedProducts = [
       "03",
       "04"
     ],
-    "slug": "recliner-accessories-led-cup-holder-light",
+    "slug": "product-recliner-accessories-led-cup-holder-light",
     "specs": [
       {
         "label": "Range",
@@ -1472,7 +1473,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 05, 06, 05.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "chairs-frames-swivel-base-plate",
+    "id": "product-chairs-frames-swivel-base-plate",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
@@ -1484,7 +1485,7 @@ export const syncedProducts = [
       "06",
       "05"
     ],
-    "slug": "chairs-frames-swivel-base-plate",
+    "slug": "product-chairs-frames-swivel-base-plate",
     "specs": [
       {
         "label": "Range",
@@ -1531,7 +1532,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 06, 05, 06.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "chairs-frames-chair-shell-frame",
+    "id": "product-chairs-frames-chair-shell-frame",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
@@ -1543,7 +1544,7 @@ export const syncedProducts = [
       "05",
       "06"
     ],
-    "slug": "chairs-frames-chair-shell-frame",
+    "slug": "product-chairs-frames-chair-shell-frame",
     "specs": [
       {
         "label": "Range",
@@ -1590,7 +1591,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 05, 06, 05.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "chairs-frames-ottoman-base-frame",
+    "id": "product-chairs-frames-ottoman-base-frame",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
@@ -1602,7 +1603,7 @@ export const syncedProducts = [
       "06",
       "05"
     ],
-    "slug": "chairs-frames-ottoman-base-frame",
+    "slug": "product-chairs-frames-ottoman-base-frame",
     "specs": [
       {
         "label": "Range",
@@ -1649,7 +1650,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 06, 05, 06.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "chairs-frames-rotation-disc",
+    "id": "product-chairs-frames-rotation-disc",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
@@ -1661,7 +1662,7 @@ export const syncedProducts = [
       "05",
       "06"
     ],
-    "slug": "chairs-frames-rotation-disc",
+    "slug": "product-chairs-frames-rotation-disc",
     "specs": [
       {
         "label": "Range",
@@ -1708,7 +1709,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 05, 06, 05.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "chairs-frames-frame-connector-set",
+    "id": "product-chairs-frames-frame-connector-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
@@ -1720,7 +1721,7 @@ export const syncedProducts = [
       "06",
       "05"
     ],
-    "slug": "chairs-frames-frame-connector-set",
+    "slug": "product-chairs-frames-frame-connector-set",
     "specs": [
       {
         "label": "Range",
@@ -1767,7 +1768,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 06, 05, 06.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "chairs-frames-back-support-assembly",
+    "id": "product-chairs-frames-back-support-assembly",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
@@ -1779,7 +1780,7 @@ export const syncedProducts = [
       "05",
       "06"
     ],
-    "slug": "chairs-frames-back-support-assembly",
+    "slug": "product-chairs-frames-back-support-assembly",
     "specs": [
       {
         "label": "Range",
@@ -1826,7 +1827,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 09, 10, 11.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-legs-chrome-leg-set",
+    "id": "product-fancy-legs-chrome-leg-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
@@ -1838,7 +1839,7 @@ export const syncedProducts = [
       "10",
       "11"
     ],
-    "slug": "fancy-legs-chrome-leg-set",
+    "slug": "product-fancy-legs-chrome-leg-set",
     "specs": [
       {
         "label": "Range",
@@ -1885,7 +1886,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 10, 11, 09.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-legs-gold-finish-leg",
+    "id": "product-fancy-legs-gold-finish-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
@@ -1897,7 +1898,7 @@ export const syncedProducts = [
       "11",
       "09"
     ],
-    "slug": "fancy-legs-gold-finish-leg",
+    "slug": "product-fancy-legs-gold-finish-leg",
     "specs": [
       {
         "label": "Range",
@@ -1944,7 +1945,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 11, 09, 10.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-legs-matte-black-leg",
+    "id": "product-fancy-legs-matte-black-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg",
@@ -1956,7 +1957,7 @@ export const syncedProducts = [
       "09",
       "10"
     ],
-    "slug": "fancy-legs-matte-black-leg",
+    "slug": "product-fancy-legs-matte-black-leg",
     "specs": [
       {
         "label": "Range",
@@ -2003,7 +2004,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 09, 10, 11.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-legs-rose-gold-corner-leg",
+    "id": "product-fancy-legs-rose-gold-corner-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
@@ -2015,7 +2016,7 @@ export const syncedProducts = [
       "10",
       "11"
     ],
-    "slug": "fancy-legs-rose-gold-corner-leg",
+    "slug": "product-fancy-legs-rose-gold-corner-leg",
     "specs": [
       {
         "label": "Range",
@@ -2062,7 +2063,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 10, 11, 09.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-legs-hairpin-leg",
+    "id": "product-fancy-legs-hairpin-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
@@ -2074,7 +2075,7 @@ export const syncedProducts = [
       "11",
       "09"
     ],
-    "slug": "fancy-legs-hairpin-leg",
+    "slug": "product-fancy-legs-hairpin-leg",
     "specs": [
       {
         "label": "Range",
@@ -2121,7 +2122,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 11, 09, 10.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-legs-sled-base-leg",
+    "id": "product-fancy-legs-sled-base-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg",
@@ -2133,7 +2134,7 @@ export const syncedProducts = [
       "09",
       "10"
     ],
-    "slug": "fancy-legs-sled-base-leg",
+    "slug": "product-fancy-legs-sled-base-leg",
     "specs": [
       {
         "label": "Range",
@@ -2180,7 +2181,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 19, 10, 11.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "sofa-legs-y-shape-sofa-leg",
+    "id": "product-sofa-legs-y-shape-sofa-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
@@ -2192,7 +2193,7 @@ export const syncedProducts = [
       "10",
       "11"
     ],
-    "slug": "sofa-legs-y-shape-sofa-leg",
+    "slug": "product-sofa-legs-y-shape-sofa-leg",
     "specs": [
       {
         "label": "Range",
@@ -2239,7 +2240,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 10, 11, 19.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "sofa-legs-cross-base-leg",
+    "id": "product-sofa-legs-cross-base-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
@@ -2251,7 +2252,7 @@ export const syncedProducts = [
       "11",
       "19"
     ],
-    "slug": "sofa-legs-cross-base-leg",
+    "slug": "product-sofa-legs-cross-base-leg",
     "specs": [
       {
         "label": "Range",
@@ -2298,7 +2299,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 11, 19, 10.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "sofa-legs-tapered-metal-leg",
+    "id": "product-sofa-legs-tapered-metal-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg",
@@ -2310,7 +2311,7 @@ export const syncedProducts = [
       "19",
       "10"
     ],
-    "slug": "sofa-legs-tapered-metal-leg",
+    "slug": "product-sofa-legs-tapered-metal-leg",
     "specs": [
       {
         "label": "Range",
@@ -2357,7 +2358,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 19, 10, 11.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "sofa-legs-trumpet-leg",
+    "id": "product-sofa-legs-trumpet-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
@@ -2369,7 +2370,7 @@ export const syncedProducts = [
       "10",
       "11"
     ],
-    "slug": "sofa-legs-trumpet-leg",
+    "slug": "product-sofa-legs-trumpet-leg",
     "specs": [
       {
         "label": "Range",
@@ -2416,7 +2417,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 10, 11, 19.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "sofa-legs-adjustable-glide-leg",
+    "id": "product-sofa-legs-adjustable-glide-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
@@ -2428,7 +2429,7 @@ export const syncedProducts = [
       "11",
       "19"
     ],
-    "slug": "sofa-legs-adjustable-glide-leg",
+    "slug": "product-sofa-legs-adjustable-glide-leg",
     "specs": [
       {
         "label": "Range",
@@ -2475,7 +2476,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 11, 19, 10.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "sofa-legs-brushed-finish-leg",
+    "id": "product-sofa-legs-brushed-finish-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg",
@@ -2487,7 +2488,7 @@ export const syncedProducts = [
       "19",
       "10"
     ],
-    "slug": "sofa-legs-brushed-finish-leg",
+    "slug": "product-sofa-legs-brushed-finish-leg",
     "specs": [
       {
         "label": "Range",
@@ -2524,7 +2525,7 @@ export const syncedProducts = [
   },
   {
     "badge": "",
-    "brand": "Rapid",
+    "brand": "Rapid Brand",
     "categoryId": "accessories",
     "categoryTitle": "Accessories",
     "description": "Decorative handle from the Accessories range, supplied through Rapid for decorative hardware work.",
@@ -2534,19 +2535,19 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 12, 18.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "accessories-decorative-handle",
+    "id": "product-accessories-decorative-handle",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg"
     ],
-    "name": "Decorative handle",
+    "name": "Decorative Handle",
     "referencePageIds": [
       "07",
       "12",
       "18"
     ],
-    "slug": "accessories-decorative-handle",
+    "slug": "product-accessories-decorative-handle",
     "specs": [
       {
         "label": "Range",
@@ -2593,7 +2594,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 18, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "accessories-metal-rosette",
+    "id": "product-accessories-metal-rosette",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
@@ -2605,7 +2606,7 @@ export const syncedProducts = [
       "18",
       "07"
     ],
-    "slug": "accessories-metal-rosette",
+    "slug": "product-accessories-metal-rosette",
     "specs": [
       {
         "label": "Range",
@@ -2652,7 +2653,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 18, 07, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "accessories-tufting-button",
+    "id": "product-accessories-tufting-button",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -2664,7 +2665,7 @@ export const syncedProducts = [
       "07",
       "12"
     ],
-    "slug": "accessories-tufting-button",
+    "slug": "product-accessories-tufting-button",
     "specs": [
       {
         "label": "Range",
@@ -2711,7 +2712,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 12, 18.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "accessories-lion-head-knocker",
+    "id": "product-accessories-lion-head-knocker",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
@@ -2723,7 +2724,7 @@ export const syncedProducts = [
       "12",
       "18"
     ],
-    "slug": "accessories-lion-head-knocker",
+    "slug": "product-accessories-lion-head-knocker",
     "specs": [
       {
         "label": "Range",
@@ -2770,7 +2771,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 18, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "accessories-trim-clip",
+    "id": "product-accessories-trim-clip",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
@@ -2782,7 +2783,7 @@ export const syncedProducts = [
       "18",
       "07"
     ],
-    "slug": "accessories-trim-clip",
+    "slug": "product-accessories-trim-clip",
     "specs": [
       {
         "label": "Range",
@@ -2829,7 +2830,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 18, 07, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "accessories-stud-strip",
+    "id": "product-accessories-stud-strip",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -2841,7 +2842,7 @@ export const syncedProducts = [
       "07",
       "12"
     ],
-    "slug": "accessories-stud-strip",
+    "slug": "product-accessories-stud-strip",
     "specs": [
       {
         "label": "Range",
@@ -2888,7 +2889,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 08, 07, 08.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-items-decorative-piping",
+    "id": "product-fancy-items-decorative-piping",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -2900,7 +2901,7 @@ export const syncedProducts = [
       "07",
       "08"
     ],
-    "slug": "fancy-items-decorative-piping",
+    "slug": "product-fancy-items-decorative-piping",
     "specs": [
       {
         "label": "Range",
@@ -2947,7 +2948,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 08, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-items-welt-cord-roll",
+    "id": "product-fancy-items-welt-cord-roll",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
@@ -2959,7 +2960,7 @@ export const syncedProducts = [
       "08",
       "07"
     ],
-    "slug": "fancy-items-welt-cord-roll",
+    "slug": "product-fancy-items-welt-cord-roll",
     "specs": [
       {
         "label": "Range",
@@ -3006,7 +3007,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 08, 07, 08.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-items-gimp-braid-trim",
+    "id": "product-fancy-items-gimp-braid-trim",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -3018,7 +3019,7 @@ export const syncedProducts = [
       "07",
       "08"
     ],
-    "slug": "fancy-items-gimp-braid-trim",
+    "slug": "product-fancy-items-gimp-braid-trim",
     "specs": [
       {
         "label": "Range",
@@ -3065,7 +3066,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 08, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-items-metal-trim-strip",
+    "id": "product-fancy-items-metal-trim-strip",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
@@ -3077,7 +3078,7 @@ export const syncedProducts = [
       "08",
       "07"
     ],
-    "slug": "fancy-items-metal-trim-strip",
+    "slug": "product-fancy-items-metal-trim-strip",
     "specs": [
       {
         "label": "Range",
@@ -3124,7 +3125,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 08, 07, 08.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-items-corner-angle-piece",
+    "id": "product-fancy-items-corner-angle-piece",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -3136,7 +3137,7 @@ export const syncedProducts = [
       "07",
       "08"
     ],
-    "slug": "fancy-items-corner-angle-piece",
+    "slug": "product-fancy-items-corner-angle-piece",
     "specs": [
       {
         "label": "Range",
@@ -3183,7 +3184,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 08, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "fancy-items-decorative-nail-set",
+    "id": "product-fancy-items-decorative-nail-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
@@ -3195,7 +3196,7 @@ export const syncedProducts = [
       "08",
       "07"
     ],
-    "slug": "fancy-items-decorative-nail-set",
+    "slug": "product-fancy-items-decorative-nail-set",
     "specs": [
       {
         "label": "Range",
@@ -3242,7 +3243,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 14, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "springs-staples-80-series-staples",
+    "id": "product-springs-staples-80-series-staples",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3254,7 +3255,7 @@ export const syncedProducts = [
       "14",
       "12"
     ],
-    "slug": "springs-staples-80-series-staples",
+    "slug": "product-springs-staples-80-series-staples",
     "specs": [
       {
         "label": "Range",
@@ -3301,7 +3302,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 12, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "springs-staples-100-series-staples",
+    "id": "product-springs-staples-100-series-staples",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
@@ -3313,7 +3314,7 @@ export const syncedProducts = [
       "12",
       "14"
     ],
-    "slug": "springs-staples-100-series-staples",
+    "slug": "product-springs-staples-100-series-staples",
     "specs": [
       {
         "label": "Range",
@@ -3360,7 +3361,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 14, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "springs-staples-pocket-spring-unit",
+    "id": "product-springs-staples-pocket-spring-unit",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3372,7 +3373,7 @@ export const syncedProducts = [
       "14",
       "12"
     ],
-    "slug": "springs-staples-pocket-spring-unit",
+    "slug": "product-springs-staples-pocket-spring-unit",
     "specs": [
       {
         "label": "Range",
@@ -3419,7 +3420,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 12, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "springs-staples-zig-zag-spring",
+    "id": "product-springs-staples-zig-zag-spring",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
@@ -3431,7 +3432,7 @@ export const syncedProducts = [
       "12",
       "14"
     ],
-    "slug": "springs-staples-zig-zag-spring",
+    "slug": "product-springs-staples-zig-zag-spring",
     "specs": [
       {
         "label": "Range",
@@ -3478,7 +3479,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 14, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "springs-staples-c-hog-ring-pack",
+    "id": "product-springs-staples-c-hog-ring-pack",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3490,7 +3491,7 @@ export const syncedProducts = [
       "14",
       "12"
     ],
-    "slug": "springs-staples-c-hog-ring-pack",
+    "slug": "product-springs-staples-c-hog-ring-pack",
     "specs": [
       {
         "label": "Range",
@@ -3537,7 +3538,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 12, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "springs-staples-c24-pin-box",
+    "id": "product-springs-staples-c24-pin-box",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
@@ -3549,7 +3550,7 @@ export const syncedProducts = [
       "12",
       "14"
     ],
-    "slug": "springs-staples-c24-pin-box",
+    "slug": "product-springs-staples-c24-pin-box",
     "specs": [
       {
         "label": "Range",
@@ -3596,7 +3597,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 13, 14, 13.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "tools-pneumatic-stapler",
+    "id": "product-tools-pneumatic-stapler",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3608,7 +3609,7 @@ export const syncedProducts = [
       "14",
       "13"
     ],
-    "slug": "tools-pneumatic-stapler",
+    "slug": "product-tools-pneumatic-stapler",
     "specs": [
       {
         "label": "Range",
@@ -3655,7 +3656,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 13, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "tools-manual-tacker",
+    "id": "product-tools-manual-tacker",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
@@ -3667,7 +3668,7 @@ export const syncedProducts = [
       "13",
       "14"
     ],
-    "slug": "tools-manual-tacker",
+    "slug": "product-tools-manual-tacker",
     "specs": [
       {
         "label": "Range",
@@ -3714,7 +3715,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 13, 14, 13.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "tools-upholstery-scissors",
+    "id": "product-tools-upholstery-scissors",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3726,7 +3727,7 @@ export const syncedProducts = [
       "14",
       "13"
     ],
-    "slug": "tools-upholstery-scissors",
+    "slug": "product-tools-upholstery-scissors",
     "specs": [
       {
         "label": "Range",
@@ -3773,7 +3774,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 13, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "tools-regulator-tool",
+    "id": "product-tools-regulator-tool",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
@@ -3785,7 +3786,7 @@ export const syncedProducts = [
       "13",
       "14"
     ],
-    "slug": "tools-regulator-tool",
+    "slug": "product-tools-regulator-tool",
     "specs": [
       {
         "label": "Range",
@@ -3832,7 +3833,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 13, 14, 13.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "tools-tack-puller",
+    "id": "product-tools-tack-puller",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3844,7 +3845,7 @@ export const syncedProducts = [
       "14",
       "13"
     ],
-    "slug": "tools-tack-puller",
+    "slug": "product-tools-tack-puller",
     "specs": [
       {
         "label": "Range",
@@ -3891,7 +3892,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 13, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "tools-web-stretcher",
+    "id": "product-tools-web-stretcher",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
@@ -3903,7 +3904,7 @@ export const syncedProducts = [
       "13",
       "14"
     ],
-    "slug": "tools-web-stretcher",
+    "slug": "product-tools-web-stretcher",
     "specs": [
       {
         "label": "Range",
@@ -3950,7 +3951,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "elastic-fabric-elastic-webbing-roll",
+    "id": "product-elastic-fabric-elastic-webbing-roll",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -3962,7 +3963,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "elastic-fabric-elastic-webbing-roll",
+    "slug": "product-elastic-fabric-elastic-webbing-roll",
     "specs": [
       {
         "label": "Range",
@@ -4009,7 +4010,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "elastic-fabric-seat-ribbon",
+    "id": "product-elastic-fabric-seat-ribbon",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4021,7 +4022,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "elastic-fabric-seat-ribbon",
+    "slug": "product-elastic-fabric-seat-ribbon",
     "specs": [
       {
         "label": "Range",
@@ -4068,7 +4069,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "elastic-fabric-polygrip-adhesive",
+    "id": "product-elastic-fabric-polygrip-adhesive",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4080,7 +4081,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "elastic-fabric-polygrip-adhesive",
+    "slug": "product-elastic-fabric-polygrip-adhesive",
     "specs": [
       {
         "label": "Range",
@@ -4127,7 +4128,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "elastic-fabric-innfix-adhesive",
+    "id": "product-elastic-fabric-innfix-adhesive",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4139,7 +4140,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "elastic-fabric-innfix-adhesive",
+    "slug": "product-elastic-fabric-innfix-adhesive",
     "specs": [
       {
         "label": "Range",
@@ -4186,7 +4187,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "elastic-fabric-foam-bonding-glue",
+    "id": "product-elastic-fabric-foam-bonding-glue",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4198,7 +4199,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "elastic-fabric-foam-bonding-glue",
+    "slug": "product-elastic-fabric-foam-bonding-glue",
     "specs": [
       {
         "label": "Range",
@@ -4245,7 +4246,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "elastic-fabric-cambric-base-cloth",
+    "id": "product-elastic-fabric-cambric-base-cloth",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4257,7 +4258,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "elastic-fabric-cambric-base-cloth",
+    "slug": "product-elastic-fabric-cambric-base-cloth",
     "specs": [
       {
         "label": "Range",
@@ -4304,7 +4305,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "threads-madura-upholstery-thread",
+    "id": "product-threads-madura-upholstery-thread",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4316,7 +4317,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "threads-madura-upholstery-thread",
+    "slug": "product-threads-madura-upholstery-thread",
     "specs": [
       {
         "label": "Range",
@@ -4363,7 +4364,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "threads-vardhman-a-e-thread",
+    "id": "product-threads-vardhman-a-e-thread",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4375,7 +4376,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "threads-vardhman-a-e-thread",
+    "slug": "product-threads-vardhman-a-e-thread",
     "specs": [
       {
         "label": "Range",
@@ -4422,7 +4423,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "threads-nylon-tkt-20-cone",
+    "id": "product-threads-nylon-tkt-20-cone",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4434,7 +4435,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "threads-nylon-tkt-20-cone",
+    "slug": "product-threads-nylon-tkt-20-cone",
     "specs": [
       {
         "label": "Range",
@@ -4481,7 +4482,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "threads-nylon-tkt-40-cone",
+    "id": "product-threads-nylon-tkt-40-cone",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4493,7 +4494,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "threads-nylon-tkt-40-cone",
+    "slug": "product-threads-nylon-tkt-40-cone",
     "specs": [
       {
         "label": "Range",
@@ -4540,7 +4541,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "threads-upholstery-needle-pack",
+    "id": "product-threads-upholstery-needle-pack",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4552,7 +4553,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "threads-upholstery-needle-pack",
+    "slug": "product-threads-upholstery-needle-pack",
     "specs": [
       {
         "label": "Range",
@@ -4599,7 +4600,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "threads-industrial-bobbin-set",
+    "id": "product-threads-industrial-bobbin-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4611,7 +4612,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "threads-industrial-bobbin-set",
+    "slug": "product-threads-industrial-bobbin-set",
     "specs": [
       {
         "label": "Range",
@@ -4658,7 +4659,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 15, 17, 15.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "zip-runners-industrial-zipper-roll",
+    "id": "product-zip-runners-industrial-zipper-roll",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4670,7 +4671,7 @@ export const syncedProducts = [
       "17",
       "15"
     ],
-    "slug": "zip-runners-industrial-zipper-roll",
+    "slug": "product-zip-runners-industrial-zipper-roll",
     "specs": [
       {
         "label": "Range",
@@ -4717,7 +4718,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 15, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "zip-runners-zip-runner-set",
+    "id": "product-zip-runners-zip-runner-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
@@ -4729,7 +4730,7 @@ export const syncedProducts = [
       "15",
       "17"
     ],
-    "slug": "zip-runners-zip-runner-set",
+    "slug": "product-zip-runners-zip-runner-set",
     "specs": [
       {
         "label": "Range",
@@ -4776,7 +4777,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 15, 17, 15.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "zip-runners-continuous-zip-tape",
+    "id": "product-zip-runners-continuous-zip-tape",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4788,7 +4789,7 @@ export const syncedProducts = [
       "17",
       "15"
     ],
-    "slug": "zip-runners-continuous-zip-tape",
+    "slug": "product-zip-runners-continuous-zip-tape",
     "specs": [
       {
         "label": "Range",
@@ -4835,7 +4836,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 15, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "zip-runners-hook-and-eye-tape",
+    "id": "product-zip-runners-hook-and-eye-tape",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
@@ -4847,7 +4848,7 @@ export const syncedProducts = [
       "15",
       "17"
     ],
-    "slug": "zip-runners-hook-and-eye-tape",
+    "slug": "product-zip-runners-hook-and-eye-tape",
     "specs": [
       {
         "label": "Range",
@@ -4894,7 +4895,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 15, 17, 15.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "zip-runners-zip-plier",
+    "id": "product-zip-runners-zip-plier",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4906,7 +4907,7 @@ export const syncedProducts = [
       "17",
       "15"
     ],
-    "slug": "zip-runners-zip-plier",
+    "slug": "product-zip-runners-zip-plier",
     "specs": [
       {
         "label": "Range",
@@ -4953,7 +4954,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 15, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "zip-runners-end-clip-set",
+    "id": "product-zip-runners-end-clip-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
@@ -4965,7 +4966,7 @@ export const syncedProducts = [
       "15",
       "17"
     ],
-    "slug": "zip-runners-end-clip-set",
+    "slug": "product-zip-runners-end-clip-set",
     "specs": [
       {
         "label": "Range",
