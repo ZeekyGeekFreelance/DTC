@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
+import { Analytics } from "@vercel/analytics/react";
 import { SiteContentProvider } from "./cms/SiteContentProvider";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -47,6 +48,7 @@ export default function App() {
   return (
     <SiteContentProvider>
       <div className="flex min-h-screen flex-col">
+        <Analytics />
         <ScrollManager />
         <Header />
         <main className="flex-1">
