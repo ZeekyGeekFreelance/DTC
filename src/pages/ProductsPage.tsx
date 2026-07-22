@@ -1,4 +1,4 @@
-﻿import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { CustomSelect } from "../components/CustomSelect";
@@ -7,13 +7,11 @@ import { ProductModal } from "../components/ProductModal";
 import { SectionHeading } from "../components/SectionHeading";
 import {
   BRAND,
-  BRAND_FILTERS,
   CATEGORIES,
   FAMILY_FILTERS,
   FAMILY_OVERVIEW,
   PRODUCT_PAGE_SUMMARY,
   PRODUCTS,
-  RANGE_FILTERS,
   type Product,
 } from "../data/site";
 import { usePageTitle } from "../hooks/usePageTitle";
@@ -42,18 +40,10 @@ export function ProductsPage() {
 
   useEffect(() => {
     const hash = decodeURIComponent(window.location.hash.replace("#", ""));
-
-    if (!hash) {
-      return;
-    }
-
-    const categoryMatch = CATEGORIES.find((category) => category.id === hash);
-    if (categoryMatch) {
-      setRange(categoryMatch.id);
-      return;
-    }
-
-    const productMatch = PRODUCTS.find((product) => product.id === hash || product.slug === hash);
+    if (!hash) return;
+    const categoryMatch = CATEGORIES.find((c) => c.id === hash);
+    if (categoryMatch) { setRange(categoryMatch.id); return; }
+    const productMatch = PRODUCTS.find((p) => p.id === hash || p.slug === hash);
     if (productMatch) {
       setSelectedProduct(productMatch);
       setRange(productMatch.categoryId);
@@ -62,13 +52,48 @@ export function ProductsPage() {
     }
   }, []);
 
+  // Cascade: reset child filters when parent changes and child is no longer valid
   useEffect(() => {
-    setPage(0);
-  }, [search, family, range, brand]);
+    if (family === "all") return;
+    const validRanges = new Set(PRODUCTS.filter((p) => p.family === family).map((p) => p.categoryId));
+    if (range !== "all" && !validRanges.has(range)) setRange("all");
+  }, [family]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const base = PRODUCTS.filter((p) =>
+      (family === "all" || p.family === family) && (range === "all" || p.categoryId === range)
+    );
+    const validBrands = new Set(base.map((p) => p.brand));
+    if (brand !== "all" && !validBrands.has(brand)) setBrand("all");
+  }, [family, range]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => { setPage(0); }, [search, family, range, brand]);
+
+  // Derived filter options - each level scoped to what the levels above allow
+  const rangeOptions = useMemo(() => {
+    const validIds = new Set(
+      family === "all" ? PRODUCTS.map((p) => p.categoryId) : PRODUCTS.filter((p) => p.family === family).map((p) => p.categoryId)
+    );
+    return [
+      { id: "all", label: "All ranges" },
+      ...CATEGORIES.filter((c) => validIds.has(c.id)).map((c) => ({ id: c.id, label: c.title })),
+    ];
+  }, [family]);
+
+  const brandOptions = useMemo(() => {
+    const base = PRODUCTS.filter((p) =>
+      (family === "all" || p.family === family) && (range === "all" || p.categoryId === range)
+    );
+    const seen = new Set<string>();
+    const brands: { id: string; label: string }[] = [{ id: "all", label: "All brands" }];
+    for (const p of base) {
+      if (!seen.has(p.brand)) { seen.add(p.brand); brands.push({ id: p.brand, label: p.brand }); }
+    }
+    return brands;
+  }, [family, range]);
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
-
     return PRODUCTS.filter((product) => {
       const matchesFamily = family === "all" || product.family === family;
       const matchesRange = range === "all" || product.categoryId === range;
@@ -80,64 +105,45 @@ export function ProductsPage() {
         product.categoryTitle.toLowerCase().includes(query) ||
         product.type.toLowerCase().includes(query) ||
         product.tags.some((tag) => tag.toLowerCase().includes(query));
-
       return matchesFamily && matchesRange && matchesBrand && matchesQuery;
     });
   }, [brand, family, range, search]);
 
-  const hasResults = filteredProducts.length > 0;
-  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages - 1);
+  const [pageSize, setPageSize] = useState(() => window.innerWidth <= 780 ? 6 : PAGE_SIZE);
 
   useEffect(() => {
-    if (page !== safePage) {
-      setPage(safePage);
-    }
-  }, [page, safePage]);
+    const update = () => setPageSize(window.innerWidth <= 780 ? 6 : PAGE_SIZE);
+    window.addEventListener("resize", update, { passive: true });
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
-  const currentRange = CATEGORIES.find((category) => category.id === range);
+  const hasResults = filteredProducts.length > 0;
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / pageSize));
+  const safePage = Math.min(page, totalPages - 1);
+
+  useEffect(() => { if (page !== safePage) setPage(safePage); }, [page, safePage]);
+
+  const currentRange = CATEGORIES.find((c) => c.id === range);
   const rangeDescription =
-    currentRange
-      ? currentRange.summary
-      : family !== "all"
-        ? FAMILY_OVERVIEW[family]
-        : PRODUCT_PAGE_SUMMARY.description;
+    currentRange ? currentRange.summary
+    : family !== "all" ? FAMILY_OVERVIEW[family]
+    : PRODUCT_PAGE_SUMMARY.description;
 
-  const paginatedProducts = filteredProducts.slice(
-    safePage * PAGE_SIZE,
-    safePage * PAGE_SIZE + PAGE_SIZE,
-  );
+  const paginatedProducts = filteredProducts.slice(safePage * pageSize, safePage * pageSize + pageSize);
 
   const relatedProducts = useMemo(() => {
-    if (!selectedProduct) {
-      return [];
-    }
-
+    if (!selectedProduct) return [];
     return PRODUCTS.filter(
-      (product) =>
-        product.id !== selectedProduct.id &&
-        (product.categoryId === selectedProduct.categoryId || product.brand === selectedProduct.brand),
+      (p) => p.id !== selectedProduct.id &&
+        (p.categoryId === selectedProduct.categoryId || p.brand === selectedProduct.brand),
     ).slice(0, 4);
   }, [selectedProduct]);
 
   const activeFilterLabels = [
-    family !== "all" ? FAMILY_FILTERS.find((option) => option.id === family)?.label : null,
-    range !== "all" ? RANGE_FILTERS.find((option) => option.id === range)?.label : null,
-    brand !== "all" ? BRAND_FILTERS.find((option) => option.id === brand)?.label : null,
+    family !== "all" ? FAMILY_FILTERS.find((o) => o.id === family)?.label : null,
+    range !== "all" ? rangeOptions.find((o) => o.id === range)?.label : null,
+    brand !== "all" ? brandOptions.find((o) => o.id === brand)?.label : null,
   ].filter(Boolean) as string[];
-
-  const renderFilterSelects = () => (
-    <>
-      <CustomSelect
-        label="Family"
-        options={FAMILY_FILTERS}
-        value={family}
-        onChange={(value) => setFamily(value as (typeof FAMILY_FILTERS)[number]["id"])}
-      />
-      <CustomSelect label="Range" options={RANGE_FILTERS} value={range} onChange={setRange} />
-      <CustomSelect label="Brand" options={BRAND_FILTERS} value={brand} onChange={setBrand} />
-    </>
-  );
 
   const openProduct = (product: Product) => {
     setSelectedProduct(product);
@@ -165,8 +171,10 @@ export function ProductsPage() {
     }, 0);
   };
 
+  const hasActiveFilters = family !== "all" || range !== "all" || brand !== "all" || search !== "";
+
   return (
-    <div className={`${ui.pageTop}`}>
+    <div className={ui.pageTop}>
       {selectedProduct ? (
         <ProductModal
           product={selectedProduct}
@@ -176,11 +184,12 @@ export function ProductsPage() {
         />
       ) : null}
 
-      <section className={ui.sectionGapIntro}>
+      {/* Page header */}
+      <section className={ui.sectionGapIntro} style={{ backgroundColor: "#ffffff" }}>
         <div className={ui.containerWide}>
           <Breadcrumbs current="Products" />
           <div className="grid gap-6 min-[1101px]:grid-cols-[minmax(0,1.08fr)_minmax(22rem,0.92fr)]">
-            <div>
+            <div className="max-[1100px]:hidden">
               <SectionHeading
                 eyebrow={PRODUCT_PAGE_SUMMARY.eyebrow}
                 title={PRODUCT_PAGE_SUMMARY.title}
@@ -188,14 +197,16 @@ export function ProductsPage() {
               />
             </div>
             <div
-              className="h-full rounded-[1.6rem] border border-[color:var(--border)] bg-white/80 p-[1.4rem] shadow-[0_24px_70px_rgba(39,24,12,0.08)] max-[780px]:rounded-[1.5rem] max-[780px]:p-4 max-[560px]:rounded-[1.25rem] max-[560px]:p-[0.88rem]"
+              className="h-full rounded-2xl border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] max-[780px]:rounded-xl max-[780px]:p-5"
+              style={{ borderColor: "#e5e7eb", backgroundColor: "#ffffff" }}
               data-reveal="right"
             >
               <span className={ui.chip}>{filteredProducts.length} products</span>
-              <h2 className="m-0 mt-[0.95rem] font-display text-[clamp(2rem,2.8vw,2.55rem)] leading-[1.02] max-[780px]:text-[clamp(1.75rem,7vw,2.35rem)] max-[780px]:leading-[1.05]">
+              <h2 className="m-0 mt-4 font-display text-[clamp(1.9rem,2.8vw,2.5rem)] leading-[1.04] max-[780px]:text-[clamp(1.65rem,7vw,2.2rem)]"
+                style={{ color: "#0f172a" }}>
                 Browse stock by family, range, and brand.
               </h2>
-              <p className="m-0 mt-[0.8rem] leading-[1.8] text-[color:var(--text-soft)]">
+              <p className="m-0 mt-3 text-[0.92rem] leading-[1.8]" style={{ color: "#374151" }}>
                 Review the live Dharamdas Trading Company range, narrow by application, and open
                 any item for photos, features, and enquiry details.
               </p>
@@ -204,104 +215,153 @@ export function ProductsPage() {
         </div>
       </section>
 
-      <section className={ui.sectionGapNoTop}>
+      {/* Products + filter bar */}
+      <section className={ui.sectionGapNoTop} style={{ backgroundColor: "#f9fafb" }}>
         <div className={ui.containerWide}>
-          <div className="relative z-40 mb-[1.8rem] w-full max-[780px]:mb-[1.5rem] min-[781px]:sticky min-[781px]:top-[5.75rem]">
-            <div className={`${ui.surfaceCard} overflow-visible rounded-[1.15rem] bg-[rgba(255,249,243,0.92)] p-[0.88rem] px-[0.96rem] shadow-[0_12px_28px_rgba(39,24,12,0.06)] backdrop-blur-[14px] max-[780px]:rounded-2xl max-[780px]:p-[1.05rem]`}>
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-[0.75rem] max-[1180px]:grid-cols-1 max-[780px]:gap-[0.9rem]">
-                <div className="min-w-0">
-                  <span className="sr-only">Search</span>
-                  <div className="relative">
-                    <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[color:var(--text-faint)]" />
+
+          {/* ── Sticky filter bar ── */}
+          <div className="relative z-40 mb-7 w-full min-[781px]:sticky min-[781px]:top-[5rem]">
+            <div
+              className="rounded-xl border p-4 max-[780px]:rounded-xl"
+              style={{
+                borderColor: "#e5e7eb",
+                backgroundColor: "rgba(255,255,255,0.96)",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.06), 0 8px_24px rgba(0,0,0,0.06)",
+                backdropFilter: "blur(12px)",
+              }}
+            >
+              {/* Desktop: search (fixed width) + 3 selects + reset — all one row */}
+              <div className="flex items-end gap-3 max-[1080px]:hidden">
+                {/* Search — fixed narrow width */}
+                <div className="relative w-[220px] shrink-0">
+                  <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#9ca3af" }} />
+                  <input
+                    className={ui.field}
+                    style={{ paddingLeft: "2.25rem", paddingRight: search ? "2.25rem" : undefined }}
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search…"
+                    aria-label="Search products"
+                  />
+                  {search && (
+                    <button type="button"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full"
+                      style={{ backgroundColor: "#f3f4f6" }}
+                      onClick={() => setSearch("")}
+                      aria-label="Clear search"
+                    >
+                      <X size={13} style={{ color: "#6b7280" }} />
+                    </button>
+                  )}
+                </div>
+
+                {/* 3 filter selects — grow to fill remaining space */}
+                <div className="flex flex-1 items-end gap-3">
+                  <div className="flex-1 min-w-0">
+                    <CustomSelect label="Family" options={FAMILY_FILTERS} value={family} onChange={(v) => setFamily(v as typeof family)} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <CustomSelect label="Range" options={rangeOptions} value={range} onChange={setRange} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <CustomSelect label="Brand" options={brandOptions} value={brand} onChange={setBrand} />
+                  </div>
+                </div>
+
+                {/* Reset — same line, right-aligned */}
+                <button
+                  type="button"
+                  className={`${ui.buttonBase} ${ui.buttonSecondary} shrink-0`}
+                  onClick={resetFilters}
+                  disabled={!hasActiveFilters}
+                >
+                  Reset
+                </button>
+              </div>
+
+              {/* Tablet / Mobile: search full width + toggle + reset row */}
+              <div className="min-[1081px]:hidden">
+                <div className="flex items-center gap-3 max-[560px]:flex-col">
+                  {/* Search */}
+                  <div className="relative flex-1 min-w-0">
+                    <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#9ca3af" }} />
                     <input
-                      className={`${ui.field} min-h-[2.8rem] rounded-full pl-[2.6rem] pr-[2.5rem]`}
+                      className={ui.field}
+                      style={{ paddingLeft: "2.25rem", paddingRight: search ? "2.25rem" : undefined }}
                       value={search}
-                      onChange={(event) => setSearch(event.target.value)}
+                      onChange={(e) => setSearch(e.target.value)}
                       placeholder="Search products, brands, or tags"
-                      aria-label="Search products, brands, or tags"
+                      aria-label="Search products"
                     />
-                    {search ? (
-                      <button
-                        type="button"
-                        className="absolute right-[0.7rem] top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[rgba(191,98,44,0.08)]"
+                    {search && (
+                      <button type="button"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full"
+                        style={{ backgroundColor: "#f3f4f6" }}
                         onClick={() => setSearch("")}
                         aria-label="Clear search"
                       >
-                        <X size={14} />
+                        <X size={13} style={{ color: "#6b7280" }} />
                       </button>
-                    ) : null}
+                    )}
+                  </div>
+
+                  {/* Toggle + Reset */}
+                  <div className="flex shrink-0 items-center gap-2 max-[560px]:w-full">
+                    <button
+                      type="button"
+                      className={`${ui.buttonBase} ${ui.buttonSecondary} flex-1`}
+                      onClick={() => setFiltersOpen((c) => !c)}
+                      aria-expanded={filtersOpen}
+                    >
+                      <SlidersHorizontal size={14} />
+                      {filtersOpen ? "Hide" : "Filters"}
+                    </button>
+                    <button
+                      type="button"
+                      className={`${ui.buttonBase} ${ui.buttonSecondary} flex-1`}
+                      onClick={resetFilters}
+                      disabled={!hasActiveFilters}
+                    >
+                      Reset
+                    </button>
                   </div>
                 </div>
 
-                <div className="hidden grid-cols-[repeat(3,minmax(0,1fr))] gap-[0.72rem] min-[1181px]:grid">
-                  {renderFilterSelects()}
-                </div>
-
-                <div className="hidden min-[1181px]:block">
-                  <button
-                    type="button"
-                    className={`${ui.buttonBase} ${ui.buttonSecondary}`}
-                    onClick={resetFilters}
-                  >
-                    Reset
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-2 gap-[0.9rem] justify-end min-[1181px]:hidden max-[560px]:grid-cols-1">
-                  <button
-                    type="button"
-                    className={`${ui.buttonBase} ${ui.buttonSecondary}`}
-                    onClick={() => setFiltersOpen((current) => !current)}
-                    aria-expanded={filtersOpen}
-                  >
-                    <SlidersHorizontal size={15} />
-                    {filtersOpen ? "Hide filters" : "Show filters"}
-                  </button>
-                  <button
-                    type="button"
-                    className={`${ui.buttonBase} ${ui.buttonSecondary}`}
-                    onClick={resetFilters}
-                  >
-                    Reset
-                  </button>
-                </div>
+                {/* Expandable filter selects */}
+                {filtersOpen && (
+                  <div className="mt-4 grid gap-3 min-[561px]:grid-cols-3 max-[560px]:grid-cols-1">
+                    <CustomSelect label="Family" options={FAMILY_FILTERS} value={family} onChange={(v) => setFamily(v as typeof family)} />
+                    <CustomSelect label="Range" options={rangeOptions} value={range} onChange={setRange} />
+                    <CustomSelect label="Brand" options={brandOptions} value={brand} onChange={setBrand} />
+                  </div>
+                )}
               </div>
 
-              {filtersOpen ? (
-                <div className="mt-[1rem] grid gap-[0.88rem] min-[561px]:grid-cols-2 min-[781px]:min-[1181px]:hidden">
-                  {renderFilterSelects()}
+              {/* Active filter chips */}
+              {activeFilterLabels.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {activeFilterLabels.map((label) => (
+                    <span key={label} className={ui.chip}>{label}</span>
+                  ))}
                 </div>
-              ) : null}
-
-              {activeFilterLabels.length ? (
-                <div className="mt-[1rem] flex items-center gap-[0.8rem] max-[780px]:block">
-                  <div className="flex min-w-0 flex-1 flex-wrap gap-[0.5rem]">
-                    {activeFilterLabels.map((label) => (
-                      <span key={label} className={`${ui.chip} px-[0.58rem] py-[0.32rem] text-[0.68rem]`}>
-                        {label}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
+              )}
             </div>
           </div>
 
+          {/* Results count */}
           <div
             ref={resultsTopRef}
-            className="mb-[1.7rem] flex items-center justify-between gap-4 font-bold text-[color:var(--text-faint)] max-[780px]:mb-[1.55rem] max-[780px]:flex-col max-[780px]:items-start"
+            className="mb-6 flex items-center justify-between gap-4 text-[0.85rem] font-medium max-[780px]:flex-col max-[780px]:items-start max-[780px]:gap-1"
+            style={{ color: "#6b7280" }}
           >
-            <p>
-              Showing <strong>{filteredProducts.length}</strong> matching products
-            </p>
-            <p>
-              Page {String(safePage + 1).padStart(2, "0")} / {String(totalPages).padStart(2, "0")}
-            </p>
+            <p className="m-0">Showing <strong style={{ color: "#111827" }}>{filteredProducts.length}</strong> products</p>
+            <p className="m-0">Page {String(safePage + 1).padStart(2, "0")} / {String(totalPages).padStart(2, "0")}</p>
           </div>
 
+          {/* Product grid */}
           {hasResults ? (
             <>
-              <div className="grid items-stretch gap-7 max-[780px]:gap-[1.35rem] max-[560px]:gap-[1.2rem] md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid items-stretch gap-5 max-[780px]:gap-4 md:grid-cols-2 xl:grid-cols-3" data-reveal-stagger="80">
                 {paginatedProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -312,62 +372,50 @@ export function ProductsPage() {
                 ))}
               </div>
 
-              {totalPages > 1 ? (
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-[0.7rem]" data-reveal>
-                  <button
-                    type="button"
-                    className={ui.iconButton}
-                    onClick={() => goToPage(safePage - 1)}
-                    aria-label="Previous page"
-                    disabled={safePage === 0}
-                  >
+              {totalPages > 1 && (
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-2" data-reveal>
+                  <button type="button" className={ui.iconButton} onClick={() => goToPage(safePage - 1)} aria-label="Previous page" disabled={safePage === 0}>
                     <ChevronLeft size={16} />
                   </button>
-
                   {Array.from({ length: totalPages }).map((_, index) => (
                     <button
                       key={`page-${index}`}
                       type="button"
-                      className={`inline-flex h-[3rem] min-w-[3rem] items-center justify-center rounded-full border px-[0.9rem] text-[0.9rem] font-extrabold tracking-[0.06em] transition-[transform,background-color,color,border-color,box-shadow] duration-200 ${
-                        index === safePage
-                          ? "border-[color:var(--accent)] bg-[color:var(--accent)] text-white shadow-[0_18px_34px_rgba(191,98,44,0.18)]"
-                          : "border-[color:var(--border)] bg-white/85 text-[color:var(--text-soft)] hover:scale-[1.018] hover:border-[rgba(191,98,44,0.28)] hover:bg-white hover:text-[color:var(--accent-dark)] hover:shadow-[0_18px_34px_rgba(39,24,12,0.08)]"
-                      }`.trim()}
+                      className="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-lg border px-3 text-[0.88rem] font-semibold transition-[background-color,border-color,color,box-shadow] duration-150"
+                      style={index === safePage ? {
+                        backgroundColor: "#c8922a",
+                        borderColor: "#c8922a",
+                        color: "#ffffff",
+                        boxShadow: "0 2px 8px rgba(200,146,42,0.35)",
+                      } : {
+                        backgroundColor: "#ffffff",
+                        borderColor: "#e5e7eb",
+                        color: "#374151",
+                      }}
                       onClick={() => goToPage(index)}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </button>
                   ))}
-
-                  <button
-                    type="button"
-                    className={ui.iconButton}
-                    onClick={() => goToPage(safePage + 1)}
-                    aria-label="Next page"
-                    disabled={safePage === totalPages - 1}
-                  >
+                  <button type="button" className={ui.iconButton} onClick={() => goToPage(safePage + 1)} aria-label="Next page" disabled={safePage === totalPages - 1}>
                     <ChevronRight size={16} />
                   </button>
                 </div>
-              ) : null}
+              )}
             </>
           ) : (
-            <div className={`${ui.surfaceCard} text-center`} data-reveal>
-              <p className="mx-auto inline-flex items-center justify-center gap-3 text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-[color:var(--accent)] before:h-px before:w-[1.85rem] before:bg-current before:content-['']">
+            <div className={`${ui.surfaceCard} p-10 text-center max-[780px]:p-7`} data-reveal>
+              <p className="inline-flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.18em]" style={{ color: "#c8922a" }}>
+                <span style={{ display: "inline-block", width: "1.75rem", height: "1px", background: "currentColor" }} />
                 No matches
               </p>
-              <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)]">
+              <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.2rem)]" style={{ color: "#0f172a" }}>
                 Try a broader selection.
               </h2>
-              <p className="mx-auto mt-3 max-w-[38rem] leading-[1.8] text-[color:var(--text-soft)]">
-                No products match this combination yet. Clear one or more filters to return to the
-                wider stocked range.
+              <p className="mx-auto mt-3 max-w-[38rem] text-[0.92rem] leading-[1.8]" style={{ color: "#374151" }}>
+                No products match this combination. Clear one or more filters to return to the wider stocked range.
               </p>
-              <button
-                type="button"
-                className={`${ui.buttonBase} ${ui.buttonPrimary} mt-6`}
-                onClick={resetFilters}
-              >
+              <button type="button" className={`${ui.buttonBase} ${ui.buttonPrimary} mt-6`} onClick={resetFilters}>
                 Reset and view all
               </button>
             </div>
