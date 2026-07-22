@@ -17,6 +17,15 @@ export function ContactPage() {
 
   const [form, setForm] = useState<EnquiryFormState>(initialFormState);
   const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<Partial<EnquiryFormState>>({});
+
+  const validate = () => {
+    const e: Partial<EnquiryFormState> = {};
+    if (form.phone && !/^[+]?[0-9\s\-]{7,15}$/.test(form.phone)) e.phone = "Enter a valid phone number";
+    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email address";
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
 
   usePageTitle(`Contact | ${brand.name}`);
   useReveal();
@@ -28,6 +37,7 @@ export function ContactPage() {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!validate()) return;
     const msg = [
       `Hello, I want to enquire about ${form.category || "your products"}.`,
       "", `Name: ${form.name}`, `Phone: ${form.phone || "-"}`,
@@ -139,17 +149,20 @@ export function ContactPage() {
                 <div className="grid gap-5 md:grid-cols-2">
                   <label className="block">
                     <span className="mb-2 block text-sm font-semibold">Full name *</span>
-                    <input className={ui.field} value={form.name} onChange={(e) => setForm((c) => ({ ...c, name: e.target.value }))} placeholder="Your name" required />
+                    <input className={ui.field} value={form.name} onChange={(e) => { setForm((c) => ({ ...c, name: e.target.value })); setErrors((c) => ({ ...c, name: undefined })); }} onBlur={() => { if (!form.name.trim()) setErrors((c) => ({ ...c, name: "Name is required" })); }} placeholder="Your name" required />
+                    {errors.name && <span className="mt-1 block text-xs text-red-500">{errors.name}</span>}
                   </label>
                   <label className="block">
                     <span className="mb-2 block text-sm font-semibold">Phone</span>
-                    <input className={ui.field} value={form.phone} onChange={(e) => setForm((c) => ({ ...c, phone: e.target.value }))} placeholder="+91 XXXXX XXXXX" />
+                    <input className={ui.field} type="tel" value={form.phone} onChange={(e) => { const raw = e.target.value.replace(/[^0-9+]/g, ""); const max = raw.startsWith("+") ? 13 : 10; const v = raw.slice(0, max); setForm((c) => ({ ...c, phone: v })); setErrors((c) => ({ ...c, phone: undefined })); }} onBlur={() => { if (form.phone && !/^(\+[0-9]{12}|[0-9]{10})$/.test(form.phone)) setErrors((c) => ({ ...c, phone: "Enter a valid phone number" })); }} placeholder="+91 XXXXX XXXXX" />
+                    {errors.phone && <span className="mt-1 block text-xs text-red-500">{errors.phone}</span>}
                   </label>
                 </div>
                 <div className="grid gap-5 md:grid-cols-2">
                   <label className="block">
                     <span className="mb-2 block text-sm font-semibold">Email</span>
-                    <input className={ui.field} type="email" value={form.email} onChange={(e) => setForm((c) => ({ ...c, email: e.target.value }))} placeholder="name@example.com" />
+                    <input className={ui.field} type="email" value={form.email} onChange={(e) => { setForm((c) => ({ ...c, email: e.target.value })); setErrors((c) => ({ ...c, email: undefined })); }} onBlur={() => { if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) setErrors((c) => ({ ...c, email: "Enter a valid email address" })); }} placeholder="name@example.com" />
+                    {errors.email && <span className="mt-1 block text-xs text-red-500">{errors.email}</span>}
                   </label>
                   <div>
                     <CustomSelect label="Category" options={categoryOptions} value={form.category} onChange={(v) => setForm((c) => ({ ...c, category: v }))} />
@@ -157,7 +170,8 @@ export function ContactPage() {
                 </div>
                 <label className="block">
                   <span className="mb-2 block text-sm font-semibold">Message *</span>
-                  <textarea className={ui.fieldArea} value={form.message} onChange={(e) => setForm((c) => ({ ...c, message: e.target.value }))} placeholder="Tell us the range, quantity, finish, delivery location, or any workshop requirement." required />
+                  <textarea className={ui.fieldArea} value={form.message} onChange={(e) => { setForm((c) => ({ ...c, message: e.target.value })); setErrors((c) => ({ ...c, message: undefined })); }} onBlur={() => { if (!form.message.trim()) setErrors((c) => ({ ...c, message: "Message is required" })); }} placeholder="Tell us the range, quantity, finish, delivery location, or any workshop requirement." required />
+                  {errors.message && <span className="mt-1 block text-xs text-red-500">{errors.message}</span>}
                 </label>
                 <button type="submit" className={`${ui.buttonBase} ${ui.buttonPrimary} w-full`}>
                   <Send size={16} /> {copy.contact.enquirySubmitLabel}
