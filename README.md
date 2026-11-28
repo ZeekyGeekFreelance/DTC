@@ -27,3 +27,9 @@ A cleaned single-app React + Vite project for Dharamdas Trading Company.
 ## Notes
 
 The previous AI-generated workspace included unused monorepo packages, API scaffolding, duplicate UI files, and sandbox artifacts. The repo now contains only the website, its shared data, and public assets required by the React app.
+
+
+
+
+
+
