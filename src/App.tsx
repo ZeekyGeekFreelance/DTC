@@ -4,10 +4,12 @@ import { Analytics } from "@vercel/analytics/react";
 import { SiteContentProvider } from "./cms/SiteContentProvider";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { useScrollProgress } from "./hooks/useReveal";
 import { AboutPage } from "./pages/AboutPage";
 import { CataloguePage } from "./pages/CataloguePage";
 import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
+import { ProductDetailPage } from "./pages/ProductDetailPage";
 import { ProductsPage } from "./pages/ProductsPage";
 import { ui } from "./lib/ui";
 
@@ -45,14 +47,17 @@ function ScrollManager() {
 }
 
 export default function App() {
+  useScrollProgress();
   return (
     <SiteContentProvider>
+      <div className="scroll-progress-bar" aria-hidden="true" />
       <div className="flex min-h-screen flex-col">
         <ScrollManager />
         <Header />
         <main className="flex-1">
           <Switch>
             <Route path="/" component={HomePage} />
+            <Route path="/products/:slug" component={ProductDetailPage} />
             <Route path="/products" component={ProductsPage} />
             <Route path="/catalogue" component={CataloguePage} />
             <Route path="/about" component={AboutPage} />

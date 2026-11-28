@@ -6,41 +6,29 @@ import { ui } from "../lib/ui";
 
 export function Footer() {
   const { content } = useSiteContent();
-  const { brand, brands, stores, copy } = content;
+  const { brand, stores, copy } = content;
 
   const navItems = copy.headerNavItems;
 
   return (
-    <footer className="mt-8 max-[780px]:mt-0" style={{ backgroundColor: "#0f172a", color: "#ffffff" }}>
+    <footer className="surface-fluted border-t border-white/15" style={{ backgroundColor: "var(--forest-deep)", color: "var(--cream)" }}>
       <div className={`${ui.containerWide} py-16 max-[780px]:py-12`}>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.87fr))] max-[1100px]:grid-cols-1 max-[1100px]:gap-10">
 
           <div>
             <div className="flex items-center gap-3">
-              {brand.logoUrl ? (
-                <img src={brand.logoUrl} alt={brand.name} className="h-10 w-auto max-w-[9rem] shrink-0 object-contain" />
-              ) : (
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-display text-[1rem] font-bold text-white" style={{ backgroundColor: "#c8922a" }}>
-                  DT
-                </div>
-              )}
-              <p className="m-0 font-display text-[1.2rem]" style={{ color: "#ffffff" }}>{brand.name}</p>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-display text-[1rem] font-bold" style={{ backgroundColor: "var(--gold)", color: "var(--forest-deep)" }}>
+                DT
+              </div>
+              <p className="m-0 font-display text-[1.2rem]" style={{ color: "var(--cream)" }}>{brand.name}</p>
             </div>
-            <p className="m-0 mt-5 text-[0.92rem] leading-[1.8]" style={{ color: "rgba(255,255,255,0.65)" }}>
+            <p className="m-0 mt-5 text-[0.92rem] leading-[1.8]" style={{ color: "rgba(255,251,230,0.72)" }}>
               {brand.intro}
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {brands.slice(0, 6).map((b) => (
-                <span key={b} className="inline-flex items-center rounded-md px-3 py-[0.35rem] text-[0.72rem] font-medium"
-                  style={{ border: "1px solid rgba(255,255,255,0.15)", backgroundColor: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.65)" }}>
-                  {b}
-                </span>
-              ))}
-            </div>
           </div>
 
           <div>
-            <h3 className="m-0 text-[0.7rem] font-bold uppercase tracking-[0.15em]" style={{ color: "rgba(255,255,255,0.5)" }}>
+            <h3 className="m-0 text-[0.7rem] font-bold uppercase tracking-[0.15em]" style={{ color: "var(--gold)" }}>
               {copy.footer.navigateTitle}
             </h3>
             <div className="mt-4 flex flex-col gap-1">

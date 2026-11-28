@@ -1,100 +1,151 @@
-import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation } from "wouter";
+import { useSiteContent } from "../cms/SiteContentProvider";
 import { Breadcrumbs } from "../components/Breadcrumbs";
-import { CustomSelect } from "../components/CustomSelect";
 import { ProductCard } from "../components/ProductCard";
-import { ProductModal } from "../components/ProductModal";
-import { SectionHeading } from "../components/SectionHeading";
 import {
-  BRAND,
-  CATEGORIES,
   FAMILY_FILTERS,
-  FAMILY_OVERVIEW,
-  PRODUCT_PAGE_SUMMARY,
-  PRODUCTS,
   type Product,
 } from "../data/site";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { useReveal } from "../hooks/useReveal";
 import { ui } from "../lib/ui";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 
-function buildWhatsappUrl(product: Product) {
+function buildWhatsappUrl(product: Product, phoneRaw: string) {
   const message = `Hello, I want to enquire about ${product.name} from the ${product.categoryTitle} range.`;
-  return `https://wa.me/${BRAND.phoneRaw}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(message)}`;
+}
+
+type FilterAccordionProps = {
+  title: string;
+  options: { id: string; label: string }[];
+  value: string;
+  onChange: (value: string) => void;
+  defaultOpen?: boolean;
+};
+
+function FilterAccordion({ title, options, value, onChange, defaultOpen = true }: FilterAccordionProps) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  return (
+    <div className="border-b border-[var(--border)] py-3.5 first:pt-0 last:border-b-0">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between bg-transparent p-0 border-0 text-left text-[0.74rem] font-bold uppercase tracking-[0.14em] text-[var(--forest-deep)]"
+      >
+        <span>{title}</span>
+        <ChevronDown
+          size={14}
+          className={`text-[var(--text-faint)] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div className="mt-2.5 flex flex-col gap-1">
+          {options.map((opt) => {
+            const active = opt.id === value;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onChange(opt.id)}
+                className={`flex items-center justify-between rounded-md border-0 px-2.5 py-1.5 text-left text-[0.82rem] transition-colors ${
+                  active
+                    ? "bg-[rgba(220,174,79,0.2)] font-semibold text-[var(--forest-deep)]"
+                    : "bg-transparent font-normal text-[var(--text-soft)] hover:bg-[rgba(47,90,50,0.05)] hover:text-[var(--forest)]"
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {active && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--forest)]" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function ProductsPage() {
+  const { content } = useSiteContent();
+  const { brand: siteBrand, categories, products } = content;
+  const [, setLocation] = useLocation();
   const resultsTopRef = useRef<HTMLDivElement | null>(null);
   const [search, setSearch] = useState("");
   const [family, setFamily] = useState<(typeof FAMILY_FILTERS)[number]["id"]>("all");
   const [range, setRange] = useState("all");
   const [brand, setBrand] = useState("all");
   const [page, setPage] = useState(0);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  usePageTitle("Products | Dharamdas Trading Company");
-  useReveal();
+  usePageTitle(`Products | ${siteBrand.name}`);
 
   useEffect(() => {
     const hash = decodeURIComponent(window.location.hash.replace("#", ""));
     if (!hash) return;
-    const categoryMatch = CATEGORIES.find((c) => c.id === hash);
-    if (categoryMatch) { setRange(categoryMatch.id); return; }
-    const productMatch = PRODUCTS.find((p) => p.id === hash || p.slug === hash);
-    if (productMatch) {
-      setSelectedProduct(productMatch);
-      setRange(productMatch.categoryId);
-      setBrand(productMatch.brand);
-      setFamily(productMatch.family);
+    const categoryMatch = categories.find((c) => c.id === hash);
+    if (categoryMatch) {
+      setRange(categoryMatch.id);
+      return;
     }
-  }, []);
+    const productMatch = products.find((p) => p.id === hash || p.slug === hash);
+    if (productMatch) {
+      setLocation(`/products/${productMatch.slug}`);
+    }
+  }, [categories, products, setLocation]);
 
-  // Cascade: reset child filters when parent changes and child is no longer valid
   useEffect(() => {
     if (family === "all") return;
-    const validRanges = new Set(PRODUCTS.filter((p) => p.family === family).map((p) => p.categoryId));
+    const validRanges = new Set(products.filter((p) => p.family === family).map((p) => p.categoryId));
     if (range !== "all" && !validRanges.has(range)) setRange("all");
-  }, [family]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [family, products]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    const base = PRODUCTS.filter((p) =>
-      (family === "all" || p.family === family) && (range === "all" || p.categoryId === range)
+    const base = products.filter(
+      (p) => (family === "all" || p.family === family) && (range === "all" || p.categoryId === range),
     );
     const validBrands = new Set(base.map((p) => p.brand));
     if (brand !== "all" && !validBrands.has(brand)) setBrand("all");
-  }, [family, range]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [family, range, products]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => { setPage(0); }, [search, family, range, brand]);
+  useEffect(() => {
+    setPage(0);
+  }, [search, family, range, brand]);
 
-  // Derived filter options - each level scoped to what the levels above allow
   const rangeOptions = useMemo(() => {
     const validIds = new Set(
-      family === "all" ? PRODUCTS.map((p) => p.categoryId) : PRODUCTS.filter((p) => p.family === family).map((p) => p.categoryId)
+      family === "all"
+        ? products.map((p) => p.categoryId)
+        : products.filter((p) => p.family === family).map((p) => p.categoryId),
     );
     return [
       { id: "all", label: "All ranges" },
-      ...CATEGORIES.filter((c) => validIds.has(c.id)).map((c) => ({ id: c.id, label: c.title })),
+      ...categories.filter((c) => validIds.has(c.id)).map((c) => ({ id: c.id, label: c.title })),
     ];
-  }, [family]);
+  }, [family, categories, products]);
 
   const brandOptions = useMemo(() => {
-    const base = PRODUCTS.filter((p) =>
-      (family === "all" || p.family === family) && (range === "all" || p.categoryId === range)
+    const base = products.filter(
+      (p) => (family === "all" || p.family === family) && (range === "all" || p.categoryId === range),
     );
     const seen = new Set<string>();
     const brands: { id: string; label: string }[] = [{ id: "all", label: "All brands" }];
     for (const p of base) {
-      if (!seen.has(p.brand)) { seen.add(p.brand); brands.push({ id: p.brand, label: p.brand }); }
+      if (!seen.has(p.brand)) {
+        seen.add(p.brand);
+        brands.push({ id: p.brand, label: p.brand });
+      }
     }
     return brands;
-  }, [family, range]);
+  }, [family, range, products]);
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       const matchesFamily = family === "all" || product.family === family;
       const matchesRange = range === "all" || product.categoryId === range;
       const matchesBrand = brand === "all" || product.brand === brand;
@@ -107,12 +158,12 @@ export function ProductsPage() {
         product.tags.some((tag) => tag.toLowerCase().includes(query));
       return matchesFamily && matchesRange && matchesBrand && matchesQuery;
     });
-  }, [brand, family, range, search]);
+  }, [brand, family, range, search, products]);
 
-  const [pageSize, setPageSize] = useState(() => window.innerWidth <= 780 ? 6 : PAGE_SIZE);
+  const [pageSize, setPageSize] = useState(() => (window.innerWidth <= 780 ? 8 : PAGE_SIZE));
 
   useEffect(() => {
-    const update = () => setPageSize(window.innerWidth <= 780 ? 6 : PAGE_SIZE);
+    const update = () => setPageSize(window.innerWidth <= 780 ? 8 : PAGE_SIZE);
     window.addEventListener("resize", update, { passive: true });
     return () => window.removeEventListener("resize", update);
   }, []);
@@ -121,39 +172,35 @@ export function ProductsPage() {
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / pageSize));
   const safePage = Math.min(page, totalPages - 1);
 
-  useEffect(() => { if (page !== safePage) setPage(safePage); }, [page, safePage]);
-
-  const currentRange = CATEGORIES.find((c) => c.id === range);
-  const rangeDescription =
-    currentRange ? currentRange.summary
-    : family !== "all" ? FAMILY_OVERVIEW[family]
-    : PRODUCT_PAGE_SUMMARY.description;
+  useEffect(() => {
+    if (page !== safePage) setPage(safePage);
+  }, [page, safePage]);
 
   const paginatedProducts = filteredProducts.slice(safePage * pageSize, safePage * pageSize + pageSize);
 
-  const relatedProducts = useMemo(() => {
-    if (!selectedProduct) return [];
-    return PRODUCTS.filter(
-      (p) => p.id !== selectedProduct.id &&
-        (p.categoryId === selectedProduct.categoryId || p.brand === selectedProduct.brand),
-    ).slice(0, 4);
-  }, [selectedProduct]);
-
-  const activeFilterLabels = [
-    family !== "all" ? FAMILY_FILTERS.find((o) => o.id === family)?.label : null,
-    range !== "all" ? rangeOptions.find((o) => o.id === range)?.label : null,
-    brand !== "all" ? brandOptions.find((o) => o.id === brand)?.label : null,
-  ].filter(Boolean) as string[];
-
-  const openProduct = (product: Product) => {
-    setSelectedProduct(product);
-    window.history.replaceState(null, "", `#${product.id}`);
-  };
-
-  const closeProduct = () => {
-    setSelectedProduct(null);
-    window.history.replaceState(null, "", window.location.pathname);
-  };
+  const activeFilterChips = [
+    family !== "all"
+      ? {
+          key: "family",
+          label: FAMILY_FILTERS.find((o) => o.id === family)?.label ?? family,
+          clear: () => setFamily("all"),
+        }
+      : null,
+    range !== "all"
+      ? {
+          key: "range",
+          label: rangeOptions.find((o) => o.id === range)?.label ?? range,
+          clear: () => setRange("all"),
+        }
+      : null,
+    brand !== "all"
+      ? {
+          key: "brand",
+          label: brandOptions.find((o) => o.id === brand)?.label ?? brand,
+          clear: () => setBrand("all"),
+        }
+      : null,
+  ].filter(Boolean) as { key: string; label: string; clear: () => void }[];
 
   const resetFilters = () => {
     setSearch("");
@@ -174,252 +221,211 @@ export function ProductsPage() {
   const hasActiveFilters = family !== "all" || range !== "all" || brand !== "all" || search !== "";
 
   return (
-    <div className={ui.pageTop}>
-      {selectedProduct ? (
-        <ProductModal
-          product={selectedProduct}
-          relatedProducts={relatedProducts}
-          onClose={closeProduct}
-          onOpenProduct={openProduct}
-        />
-      ) : null}
-
-      {/* Page header */}
-      <section className={ui.sectionGapIntro} style={{ backgroundColor: "#ffffff" }}>
+    <div className="pt-[5.5rem] pb-16">
+      {/* ─── COMPACT EDITORIAL HEADER + SEARCH BAR ─── */}
+      <section className="border-b border-[var(--border)] pb-6 pt-4">
         <div className={ui.containerWide}>
-          <Breadcrumbs current="Products" />
-          <div className="grid gap-6 min-[1101px]:grid-cols-[minmax(0,1.08fr)_minmax(22rem,0.92fr)]">
-            <div className="max-[1100px]:hidden">
-              <SectionHeading
-                eyebrow={PRODUCT_PAGE_SUMMARY.eyebrow}
-                title={PRODUCT_PAGE_SUMMARY.title}
-                description={rangeDescription}
-              />
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Breadcrumbs current="Products" />
+              <div className="mt-2 flex items-baseline gap-3">
+                <h1 className="m-0 text-[clamp(1.6rem,2.8vw,2.2rem)] tracking-tight text-[var(--forest-deep)]">
+                  Product Catalogue
+                </h1>
+                <span className="text-[0.82rem] font-medium text-[var(--text-faint)]">
+                  {filteredProducts.length} items
+                </span>
+              </div>
             </div>
-            <div
-              className="h-full rounded-2xl border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] max-[780px]:rounded-xl max-[780px]:p-5"
-              style={{ borderColor: "#e5e7eb", backgroundColor: "#ffffff" }}
-              data-reveal="right"
-            >
-              <span className={ui.chip}>{filteredProducts.length} products</span>
-              <h2 className="m-0 mt-4 font-display text-[clamp(1.9rem,2.8vw,2.5rem)] leading-[1.04] max-[780px]:text-[clamp(1.65rem,7vw,2.2rem)]"
-                style={{ color: "#0f172a" }}>
-                Browse stock by family, range, and brand.
-              </h2>
-              <p className="m-0 mt-3 text-[0.92rem] leading-[1.8]" style={{ color: "#374151" }}>
-                Review the live Dharamdas Trading Company range, narrow by application, and open
-                any item for photos, features, and enquiry details.
-              </p>
+
+            {/* Clean full-pill / hairline search */}
+            <div className="relative w-full min-[720px]:w-[22rem]">
+              <Search
+                size={15}
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-faint)]"
+              />
+              <input
+                className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] py-2.5 pl-10 pr-9 text-[0.86rem] text-[var(--forest-deep)] placeholder:text-[var(--text-faint)] focus:border-[var(--forest)] focus:outline-none"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search name, range, brand, or SKU..."
+                aria-label="Search products"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full border-0 bg-transparent p-1 text-[var(--text-faint)] hover:text-[var(--forest)]"
+                >
+                  <X size={14} />
+                </button>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Products + filter bar */}
-      <section className={ui.sectionGapNoTop} style={{ backgroundColor: "#f9fafb" }}>
+      {/* ─── NMPL-INSPIRED SIDEBAR + CLEAN GRID ─── */}
+      <section className="pt-8" ref={resultsTopRef}>
         <div className={ui.containerWide}>
-
-          {/* ── Sticky filter bar ── */}
-          <div className="relative z-40 mb-7 w-full min-[781px]:sticky min-[781px]:top-[5rem]">
-            <div
-              className="rounded-xl border p-4 max-[780px]:rounded-xl"
-              style={{
-                borderColor: "#e5e7eb",
-                backgroundColor: "rgba(255,255,255,0.96)",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.06), 0 8px_24px rgba(0,0,0,0.06)",
-                backdropFilter: "blur(12px)",
-              }}
+          {/* Mobile filter toggle */}
+          <div className="mb-5 flex items-center justify-between gap-3 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((o) => !o)}
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-[0.82rem] font-semibold text-[var(--forest-deep)]"
             >
-              {/* Desktop: search (fixed width) + 3 selects + reset — all one row */}
-              <div className="flex items-end gap-3 max-[1080px]:hidden">
-                {/* Search — fixed narrow width */}
-                <div className="relative w-[220px] shrink-0">
-                  <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#9ca3af" }} />
-                  <input
-                    className={ui.field}
-                    style={{ paddingLeft: "2.25rem", paddingRight: search ? "2.25rem" : undefined }}
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search…"
-                    aria-label="Search products"
-                  />
-                  {search && (
-                    <button type="button"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full"
-                      style={{ backgroundColor: "#f3f4f6" }}
-                      onClick={() => setSearch("")}
-                      aria-label="Clear search"
-                    >
-                      <X size={13} style={{ color: "#6b7280" }} />
-                    </button>
-                  )}
-                </div>
+              <SlidersHorizontal size={14} />
+              {filtersOpen ? "Hide filters" : "Filters"}
+            </button>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="border-0 bg-transparent text-[0.8rem] font-semibold text-[var(--accent-dark)] underline underline-offset-2"
+              >
+                Reset all
+              </button>
+            )}
+          </div>
 
-                {/* 3 filter selects — grow to fill remaining space */}
-                <div className="flex flex-1 items-end gap-3">
-                  <div className="flex-1 min-w-0">
-                    <CustomSelect label="Family" options={FAMILY_FILTERS} value={family} onChange={(v) => setFamily(v as typeof family)} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <CustomSelect label="Range" options={rangeOptions} value={range} onChange={setRange} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <CustomSelect label="Brand" options={brandOptions} value={brand} onChange={setBrand} />
-                  </div>
-                </div>
-
-                {/* Reset — same line, right-aligned */}
-                <button
-                  type="button"
-                  className={`${ui.buttonBase} ${ui.buttonSecondary} shrink-0`}
-                  onClick={resetFilters}
-                  disabled={!hasActiveFilters}
-                >
-                  Reset
-                </button>
-              </div>
-
-              {/* Tablet / Mobile: search full width + toggle + reset row */}
-              <div className="min-[1081px]:hidden">
-                <div className="flex items-center gap-3 max-[560px]:flex-col">
-                  {/* Search */}
-                  <div className="relative flex-1 min-w-0">
-                    <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#9ca3af" }} />
-                    <input
-                      className={ui.field}
-                      style={{ paddingLeft: "2.25rem", paddingRight: search ? "2.25rem" : undefined }}
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      placeholder="Search products, brands, or tags"
-                      aria-label="Search products"
-                    />
-                    {search && (
-                      <button type="button"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full"
-                        style={{ backgroundColor: "#f3f4f6" }}
-                        onClick={() => setSearch("")}
-                        aria-label="Clear search"
-                      >
-                        <X size={13} style={{ color: "#6b7280" }} />
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Toggle + Reset */}
-                  <div className="flex shrink-0 items-center gap-2 max-[560px]:w-full">
-                    <button
-                      type="button"
-                      className={`${ui.buttonBase} ${ui.buttonSecondary} flex-1`}
-                      onClick={() => setFiltersOpen((c) => !c)}
-                      aria-expanded={filtersOpen}
-                    >
-                      <SlidersHorizontal size={14} />
-                      {filtersOpen ? "Hide" : "Filters"}
-                    </button>
-                    <button
-                      type="button"
-                      className={`${ui.buttonBase} ${ui.buttonSecondary} flex-1`}
-                      onClick={resetFilters}
-                      disabled={!hasActiveFilters}
-                    >
-                      Reset
-                    </button>
-                  </div>
-                </div>
-
-                {/* Expandable filter selects */}
-                {filtersOpen && (
-                  <div className="mt-4 grid gap-3 min-[561px]:grid-cols-3 max-[560px]:grid-cols-1">
-                    <CustomSelect label="Family" options={FAMILY_FILTERS} value={family} onChange={(v) => setFamily(v as typeof family)} />
-                    <CustomSelect label="Range" options={rangeOptions} value={range} onChange={setRange} />
-                    <CustomSelect label="Brand" options={brandOptions} value={brand} onChange={setBrand} />
-                  </div>
+          <div className="grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
+            {/* Left Sidebar Filters */}
+            <aside
+              className={`${
+                filtersOpen ? "block" : "hidden"
+              } lg:sticky lg:top-24 lg:block rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5`}
+            >
+              <div className="mb-3 flex items-center justify-between border-b border-[var(--border)] pb-3">
+                <span className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[var(--text-faint)]">
+                  Filters
+                </span>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="border-0 bg-transparent p-0 text-[0.74rem] font-semibold text-[var(--accent-dark)] hover:text-[var(--forest)]"
+                  >
+                    Clear all
+                  </button>
                 )}
               </div>
 
-              {/* Active filter chips */}
-              {activeFilterLabels.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {activeFilterLabels.map((label) => (
-                    <span key={label} className={ui.chip}>{label}</span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+              <FilterAccordion
+                title="Family"
+                options={[...FAMILY_FILTERS]}
+                value={family}
+                onChange={(v) => setFamily(v as typeof family)}
+              />
+              <FilterAccordion
+                title="Range"
+                options={rangeOptions}
+                value={range}
+                onChange={setRange}
+              />
+              <FilterAccordion
+                title="Brand"
+                options={brandOptions}
+                value={brand}
+                onChange={setBrand}
+                defaultOpen={false}
+              />
+            </aside>
 
-          {/* Results count */}
-          <div
-            ref={resultsTopRef}
-            className="mb-6 flex items-center justify-between gap-4 text-[0.85rem] font-medium max-[780px]:flex-col max-[780px]:items-start max-[780px]:gap-1"
-            style={{ color: "#6b7280" }}
-          >
-            <p className="m-0">Showing <strong style={{ color: "#111827" }}>{filteredProducts.length}</strong> products</p>
-            <p className="m-0">Page {String(safePage + 1).padStart(2, "0")} / {String(totalPages).padStart(2, "0")}</p>
-          </div>
-
-          {/* Product grid */}
-          {hasResults ? (
-            <>
-              <div className="grid items-stretch gap-5 max-[780px]:gap-4 md:grid-cols-2 xl:grid-cols-3" data-reveal-stagger="80">
-                {paginatedProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onOpen={openProduct}
-                    whatsappUrl={buildWhatsappUrl(product)}
-                  />
-                ))}
-              </div>
-
-              {totalPages > 1 && (
-                <div className="mt-10 flex flex-wrap items-center justify-center gap-2" data-reveal>
-                  <button type="button" className={ui.iconButton} onClick={() => goToPage(safePage - 1)} aria-label="Previous page" disabled={safePage === 0}>
-                    <ChevronLeft size={16} />
-                  </button>
-                  {Array.from({ length: totalPages }).map((_, index) => (
+            {/* Main Product Grid */}
+            <div className="min-w-0">
+              {/* Active chips + page count */}
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeFilterChips.map((chip) => (
                     <button
-                      key={`page-${index}`}
+                      key={chip.key}
                       type="button"
-                      className="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-lg border px-3 text-[0.88rem] font-semibold transition-[background-color,border-color,color,box-shadow] duration-150"
-                      style={index === safePage ? {
-                        backgroundColor: "#c8922a",
-                        borderColor: "#c8922a",
-                        color: "#ffffff",
-                        boxShadow: "0 2px 8px rgba(200,146,42,0.35)",
-                      } : {
-                        backgroundColor: "#ffffff",
-                        borderColor: "#e5e7eb",
-                        color: "#374151",
-                      }}
-                      onClick={() => goToPage(index)}
+                      onClick={chip.clear}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-[0.74rem] font-semibold text-[var(--forest)] hover:border-[var(--forest)]"
                     >
-                      {String(index + 1).padStart(2, "0")}
+                      {chip.label} <X size={12} />
                     </button>
                   ))}
-                  <button type="button" className={ui.iconButton} onClick={() => goToPage(safePage + 1)} aria-label="Next page" disabled={safePage === totalPages - 1}>
-                    <ChevronRight size={16} />
+                  {activeFilterChips.length === 0 && (
+                    <span className="text-[0.82rem] text-[var(--text-faint)]">
+                      Showing all stocked hardware
+                    </span>
+                  )}
+                </div>
+                <span className="text-[0.78rem] font-medium text-[var(--text-faint)]">
+                  Page {String(safePage + 1).padStart(2, "0")} / {String(totalPages).padStart(2, "0")}
+                </span>
+              </div>
+
+              {hasResults ? (
+                <>
+                  <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                    {paginatedProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        whatsappUrl={buildWhatsappUrl(product, siteBrand.phoneRaw)}
+                      />
+                    ))}
+                  </div>
+
+                  {totalPages > 1 && (
+                    <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--forest)] disabled:opacity-40"
+                        onClick={() => goToPage(safePage - 1)}
+                        aria-label="Previous page"
+                        disabled={safePage === 0}
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+
+                      {Array.from({ length: totalPages }).map((_, index) => {
+                        const active = index === safePage;
+                        return (
+                          <button
+                            key={`page-${index}`}
+                            type="button"
+                            onClick={() => goToPage(index)}
+                            className={`inline-flex h-10 min-w-[2.5rem] items-center justify-center rounded-lg border px-3 text-[0.82rem] font-semibold transition-colors ${
+                              active
+                                ? "border-[var(--forest)] bg-[var(--forest)] text-[var(--cream)]"
+                                : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-soft)] hover:border-[var(--forest)]"
+                            }`}
+                          >
+                            {String(index + 1).padStart(2, "0")}
+                          </button>
+                        );
+                      })}
+
+                      <button
+                        type="button"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--forest)] disabled:opacity-40"
+                        onClick={() => goToPage(safePage + 1)}
+                        aria-label="Next page"
+                        disabled={safePage === totalPages - 1}
+                      >
+                        <ChevronRight size={16} />
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-12 text-center">
+                  <h2 className="m-0 text-[1.4rem] text-[var(--forest-deep)]">No matching hardware</h2>
+                  <p className="mx-auto mt-2 max-w-md text-[0.88rem] text-[var(--text-soft)]">
+                    Clear one or more filters or try a different keyword.
+                  </p>
+                  <button type="button" className="btn-gold mt-5" onClick={resetFilters}>
+                    Reset filters
                   </button>
                 </div>
               )}
-            </>
-          ) : (
-            <div className={`${ui.surfaceCard} p-10 text-center max-[780px]:p-7`} data-reveal>
-              <p className="inline-flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.18em]" style={{ color: "#c8922a" }}>
-                <span style={{ display: "inline-block", width: "1.75rem", height: "1px", background: "currentColor" }} />
-                No matches
-              </p>
-              <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.2rem)]" style={{ color: "#0f172a" }}>
-                Try a broader selection.
-              </h2>
-              <p className="mx-auto mt-3 max-w-[38rem] text-[0.92rem] leading-[1.8]" style={{ color: "#374151" }}>
-                No products match this combination. Clear one or more filters to return to the wider stocked range.
-              </p>
-              <button type="button" className={`${ui.buttonBase} ${ui.buttonPrimary} mt-6`} onClick={resetFilters}>
-                Reset and view all
-              </button>
             </div>
-          )}
+          </div>
         </div>
       </section>
     </div>

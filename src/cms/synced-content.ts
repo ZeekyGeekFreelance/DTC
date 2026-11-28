@@ -3,7 +3,7 @@
 // Do not edit manually. Re-run `npm run cms:pull` after CMS changes.
 
 export const syncedContentMeta = {
-  "syncedAt": "2026-05-17T17:52:37.234Z",
+  "syncedAt": "2026-11-28T07:02:30.347Z",
   "source": "sanity",
   "projectId": "6oql706x",
   "dataset": "production",
@@ -767,9 +767,10 @@ export const syncedProducts = [
     ],
     "id": "product-recliners-push-back-frame",
     "images": [
-      "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg"
+      "https://cdn.sanity.io/images/6oql706x/production/50e522962573a9010675ceac7bc8ccc0ad2cc01c-771x514.png",
+      "https://cdn.sanity.io/images/6oql706x/production/b90155f1a5a581b229dda4f7f5a303479a90e4a7-771x514.png",
+      "https://cdn.sanity.io/images/6oql706x/production/2fda707f570393b6b37398d90a01418fdfbc232d-763x511.png",
+      "https://cdn.sanity.io/images/6oql706x/production/54d709c2c9d5478d765bbf117a1a5a3d35342d4b-767x514.png"
     ],
     "name": "Push-back frame",
     "referencePageIds": [

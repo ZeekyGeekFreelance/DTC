@@ -79,8 +79,8 @@ export function CataloguePage() {
                   <p className="inline-flex items-center gap-3 text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-[color:var(--accent)] before:h-px before:w-[1.85rem] before:bg-current before:content-['']">
                     {copy.catalogue.focusEyebrow}
                   </p>
-                  <h2 className="m-0 mt-[0.8rem] font-display text-[clamp(2.3rem,4vw,3.8rem)] leading-[0.96]">{selectedPage.title}</h2>
-                  <p className="m-0 mt-[0.8rem] text-[color:var(--text-soft)] leading-[1.8]">{selectedPage.section}</p>
+                  <h2 className="m-0 mt-2 font-display text-[1.45rem] font-semibold leading-[1.2] text-[var(--forest-deep)]">{selectedPage.title}</h2>
+                  <p className="m-0 mt-1 text-[0.86rem] text-[color:var(--text-soft)] leading-[1.6]">{selectedPage.section}</p>
                 </div>
                 <span className={ui.chip}>Page {selectedPage.id}</span>
               </div>
@@ -118,7 +118,7 @@ export function CataloguePage() {
                 <p className="inline-flex items-center gap-3 text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-[color:var(--accent)] before:h-px before:w-[1.85rem] before:bg-current before:content-['']">
                   {copy.catalogue.browseEyebrow}
                 </p>
-                <h2 className="m-0 mt-[0.95rem] font-display text-[clamp(1.8rem,3vw,2.8rem)] leading-[1.02] max-[780px]:text-[clamp(1.75rem,7vw,2.35rem)] max-[780px]:leading-[1.05]">
+                <h2 className="m-0 mt-2 font-display text-[1.35rem] font-semibold leading-[1.25] text-[var(--forest-deep)]">
                   {cataloguePages.length} pages in the product catalogue
                 </h2>
               </div>

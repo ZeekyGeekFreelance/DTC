@@ -1,93 +1,81 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { Link } from "wouter";
 import type { Product } from "../data/site";
-import { ui } from "../lib/ui";
-import { MediaCarousel } from "./MediaCarousel";
 
 type ProductCardProps = {
   product: Product;
-  onOpen: (product: Product) => void;
   whatsappUrl: string;
   className?: string;
 };
 
 export function ProductCard({
   product,
-  onOpen,
   whatsappUrl,
   className = "",
 }: ProductCardProps) {
+  const coverImage = product.images[0] ?? "/catalogue/page-000.jpg";
+  const detailHref = `/products/${product.slug}`;
+
   return (
     <article
-      className={`card-lift shimmer group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] max-[780px]:rounded-xl ${className}`.trim()}
-      data-reveal
+      className={`group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[0_16px_36px_rgba(36,74,39,0.08)] ${className}`.trim()}
     >
-      <div className="relative">
-        <MediaCarousel
-          images={product.images}
+      <Link
+        href={detailHref}
+        className="relative aspect-[4/3] w-full overflow-hidden border-b border-[var(--border)] bg-white p-4"
+      >
+        <img
+          src={coverImage}
           alt={product.name}
-          aspect="landscape"
-          autoPlay
-          showArrows
-          showDots
-          showCount={false}
-          className="aspect-[16/9] w-full"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-x-3 top-3 z-[2] flex justify-between gap-2">
-          <span className="rounded-md bg-[var(--navy)]/80 px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-sm">
-            {product.brand}
+        {product.badge ? (
+          <span className="absolute left-3 top-3 z-[2] rounded-sm bg-[var(--forest-deep)] px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-[var(--gold)]">
+            {product.badge}
           </span>
-          {product.badge ? (
-            <span className="rounded-md bg-[var(--accent)] px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-white">
-              {product.badge}
-            </span>
-          ) : null}
-        </div>
-      </div>
+        ) : null}
+        {product.images.length > 1 && (
+          <span className="absolute bottom-2.5 right-2.5 rounded border border-[var(--border)] bg-[rgba(255,251,230,0.92)] px-2 py-0.5 text-[0.64rem] font-semibold text-[var(--forest-deep)]">
+            {product.images.length} views
+          </span>
+        )}
+      </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-5 max-[780px]:p-4">
-        <p className="block text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[var(--text-faint)]">
-          {product.categoryTitle}
-        </p>
-        <h3 className="m-0 line-clamp-2 font-display text-[clamp(1.45rem,2vw,1.75rem)] leading-[1.04] tracking-[-0.02em] max-[780px]:text-[clamp(1.35rem,7vw,1.85rem)]">
-          {product.name}
-        </h3>
-        <p className="m-0 line-clamp-2 text-[0.88rem] leading-[1.75] text-[var(--text-soft)]">
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[var(--text-faint)]">
+          <span className="truncate text-[var(--accent-dark)]">{product.brand}</span>
+          <span className="truncate">{product.categoryTitle}</span>
+        </div>
+
+        <Link href={detailHref} className="mt-2 block">
+          <h3 className="m-0 line-clamp-1 font-sans text-[1.02rem] font-semibold tracking-normal normal-case text-[var(--forest-deep)] transition-colors group-hover:text-[var(--accent-dark)]">
+            {product.name}
+          </h3>
+        </Link>
+
+        <p className="m-0 mt-1.5 line-clamp-2 text-[0.82rem] leading-[1.6] text-[var(--text-soft)]">
           {product.summary}
         </p>
 
-        <div className="flex min-w-0 items-center justify-between gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-[var(--text-faint)]">
-          <span className="truncate">{product.type}</span>
-          <span className="truncate">Ref {product.referencePageIds.join(" / ")}</span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {product.tags.slice(0, 3).map((tag) => (
-            <span
-              key={`${product.id}-${tag}`}
-              className="inline-flex items-center whitespace-nowrap rounded-md border border-[var(--border)] bg-[#f3f4f6] px-[0.6rem] py-[0.22rem] text-[0.7rem] font-semibold text-[var(--text-soft)]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-4 max-[780px]:flex max-[780px]:flex-col-reverse max-[780px]:gap-2">
-          <button
-            type="button"
-            className={`${ui.buttonBase} ${ui.buttonPrimary} min-w-0`}
-            onClick={() => onOpen(product)}
+        <div className="mt-auto flex items-center justify-between border-t border-[var(--border)] pt-3.5 mt-4">
+          <Link
+            href={detailHref}
+            className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[var(--forest)] transition-colors hover:text-[var(--accent-dark)]"
           >
-            View details
-            <ArrowUpRight size={15} />
-          </button>
+            Inspect specs <ArrowUpRight size={14} />
+          </Link>
+
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className={`${ui.buttonBase} ${ui.buttonSecondary} min-w-0`}
+            className="inline-flex items-center gap-1.5 text-[0.74rem] font-semibold text-[var(--text-soft)] transition-colors hover:text-[var(--forest)]"
+            aria-label={`Enquire about ${product.name} on WhatsApp`}
           >
-            <MessageCircle size={14} />
-            WhatsApp
+            <MessageCircle size={14} className="text-[var(--accent-dark)]" />
+            Enquire
           </a>
         </div>
       </div>

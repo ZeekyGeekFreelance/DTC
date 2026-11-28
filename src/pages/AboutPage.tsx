@@ -40,7 +40,7 @@ export function AboutPage() {
             <div className="mt-9 grid grid-cols-2 gap-5 max-[780px]:mt-8 max-[780px]:gap-[1.25rem] max-[560px]:gap-[1.1rem]" data-reveal="right">
               {stats.map((stat) => (
                 <article key={stat.label} className="transform-gpu rounded-3xl border border-[color:var(--border)] bg-white/60 p-[1.3rem] px-[1.35rem] [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,border-color,background-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(39,24,12,0.08)] max-[780px]:p-4 max-[780px]:px-[1.05rem]">
-                  <strong className="block font-display text-[clamp(3.35rem,5.05vw,5.8rem)] leading-[0.9] max-[780px]:text-[clamp(2.92rem,10.2vw,4.12rem)]">
+                  <strong className="block font-display text-[clamp(2.1rem,3.2vw,2.9rem)] font-semibold leading-[1.0] text-[var(--forest-deep)]">
                     <AnimatedCount value={stat.value} />
                   </strong>
                   <span className="mt-[0.35rem] block text-[clamp(0.96rem,1.2vw,1.18rem)] leading-[1.6] text-[color:var(--text-faint)] max-[780px]:text-[0.95rem]">

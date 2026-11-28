@@ -1,228 +1,373 @@
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, MapPin, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { useSiteContent } from "../cms/SiteContentProvider";
+import { BrandMarquee } from "../components/BrandMarquee";
 import { Hero } from "../components/Hero";
-import { MediaCarousel } from "../components/MediaCarousel";
-import { ProductCard } from "../components/ProductCard";
-import { SectionHeading } from "../components/SectionHeading";
-import { useSwipe } from "../hooks/useSwipe";
+import { PartIcon, kindFor } from "../components/PartIcon";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { useReveal } from "../hooks/useReveal";
+import { useReveal, useScrollCenterSpotlight } from "../hooks/useReveal";
+import { partPhoto } from "../lib/media";
 import { ui } from "../lib/ui";
 
-const RANGE_PAGE_SIZE = 3;
-const PRODUCT_PAGE_SIZE = 3;
+const star = Array.from({ length: 32 }, (_, i) => {
+  const r = i % 2 ? 38 : 48;
+  const a = (i * Math.PI) / 16;
+  return `${50 + r * Math.cos(a)},${50 + r * Math.sin(a)}`;
+}).join(" ");
 
-function buildWhatsappUrl(phoneRaw: string, productName: string) {
-  return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(`Hello, I want to enquire about ${productName}.`)}`;
-}
-
-function getLoopedPageItems<T>(items: T[], page: number, pageSize: number) {
-  if (!items.length) return [];
-  return Array.from({ length: pageSize }, (_, offset) => {
-    const index = (page * pageSize + offset) % items.length;
-    return items[index];
-  });
-}
+const PROMO_SPECS = [
+  {
+    title: "Finishes & Materials",
+    detail: "Brushed gold, matte black, antique brass, chrome, and heavy cast-iron hardware stocked across workshop grades.",
+  },
+  {
+    title: "Workshop Mounting & Load",
+    detail: "Engineered for 3-seater frames, sectionals, recliner mechanisms, and heavy daily upholstery production.",
+  },
+  {
+    title: "Bulk Carton & Same-Day Pickup",
+    detail: "Available in workshop packs and full cartons at both VV Puram and Ullal Main Road counters.",
+  },
+];
 
 export function HomePage() {
   const { content } = useSiteContent();
-  const { brand, categories, products, featuredCategoryIds, featuredProductIds, stores, brands, specializations, copy } = content;
-  const [, navigate] = useLocation();
-  const [rangePage, setRangePage] = useState(0);
-  const [productPage, setProductPage] = useState(0);
-
-  usePageTitle(`${brand.name} | Sofa Hardware Specialists`);
+  const { brand, categories, products, featuredCategoryIds, featuredProductIds, stores, brands, stats, specializations } = content;
+  usePageTitle(`${brand.name} | Furniture Hardware & Parts`);
   useReveal();
 
-  const featuredRanges = categories.filter((c) => featuredCategoryIds.includes(c.id));
-  const featuredProducts = products.filter((p) => featuredProductIds.includes(p.id));
-  const rangePageCount = Math.max(1, Math.ceil(featuredRanges.length / RANGE_PAGE_SIZE));
-  const productPageCount = Math.max(1, Math.ceil(featuredProducts.length / PRODUCT_PAGE_SIZE));
+  const ranges = categories.filter((c) => featuredCategoryIds.includes(c.id));
+  const spotlightRanges = ranges.slice(0, 6);
+  const [activeSpotlight, setActiveSpotlight] = useScrollCenterSpotlight(spotlightRanges.length);
+
+  // Featured Range Carousel slides — only include ranges with real studio photos (never doodles)
+  const photoRanges = ranges.filter((c) => Boolean(partPhoto(c.id)));
+  const promoSlides = [
+    ...photoRanges.filter((c) => c.id === "fancy-legs"),
+    ...photoRanges.filter((c) => c.id !== "fancy-legs"),
+  ];
+  const [promoIndex, setPromoIndex] = useState(0);
+  const [promoPaused, setPromoPaused] = useState(false);
+  const [openSpec, setOpenSpec] = useState<number | null>(0);
 
   useEffect(() => {
-    if (rangePageCount <= 1) return;
-    const timer = window.setInterval(() => setRangePage((c) => (c + 1) % rangePageCount), 4600);
+    if (promoSlides.length <= 1 || promoPaused) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+    const timer = window.setInterval(() => {
+      setPromoIndex((curr) => (curr + 1) % promoSlides.length);
+    }, 5000);
     return () => window.clearInterval(timer);
-  }, [rangePageCount]);
+  }, [promoSlides.length, promoPaused]);
 
-  useEffect(() => {
-    if (productPageCount <= 1) return;
-    const timer = window.setInterval(() => setProductPage((c) => (c + 1) % productPageCount), 5200);
-    return () => window.clearInterval(timer);
-  }, [productPageCount]);
+  const activePromo = promoSlides[promoIndex] ?? categories[0];
+  const promoPhoto = activePromo ? partPhoto(activePromo.id) : undefined;
 
-  const rangeItems = getLoopedPageItems(featuredRanges, rangePage, RANGE_PAGE_SIZE);
-  const productItems = getLoopedPageItems(featuredProducts, productPage, PRODUCT_PAGE_SIZE);
-
-  const rangeSwipe = useSwipe(
-    () => setRangePage((c) => (c + 1) % rangePageCount),
-    () => setRangePage((c) => (c - 1 + rangePageCount) % rangePageCount),
-  );
-  const productSwipe = useSwipe(
-    () => setProductPage((c) => (c + 1) % productPageCount),
-    () => setProductPage((c) => (c - 1 + productPageCount) % productPageCount),
-  );
+  const matchedPicks = products.filter((p) => featuredProductIds.includes(p.id));
+  const picks = (matchedPicks.length > 0 ? matchedPicks : products).slice(0, 6);
+  const wa = (name: string) =>
+    `https://wa.me/${brand.phoneRaw}?text=${encodeURIComponent(`Hello, I want to enquire about ${name}.`)}`;
 
   return (
-    <div className="[--home-range-card-height:36rem] [--home-product-card-height:38.5rem] max-[780px]:[--home-product-card-height:34rem]">
+    <div>
       <Hero />
 
-      {/* Featured Ranges */}
-      <section className={ui.sectionGap} style={{ backgroundColor: "#ffffff" }}>
+      {/* ─── LINE-ART RAIL + SCROLL-DRIVEN SPOTLIGHT ─── */}
+      <section className="band-cream">
         <div className={ui.containerWide}>
-          <SectionHeading
-            eyebrow={copy.home.featuredRangesEyebrow}
-            title={copy.home.featuredRangesTitle}
-            description={copy.home.featuredRangesDescription}
-          />
-          <div className="grid items-stretch gap-5 lg:grid-cols-3 max-[780px]:gap-4" data-reveal-stagger="100" {...rangeSwipe}>
-            {rangeItems.map((category, index) => (
-              <article
-                key={`range-slot-${index}`}
-                className="card-lift shimmer grid h-[var(--home-range-card-height)] min-h-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] grid-rows-[minmax(0,48%)_minmax(0,52%)] max-[780px]:rounded-xl"
-                data-reveal style={{ transitionDelay: `${index * 90}ms` }}
-              >
-                <div className="min-h-0 border-b border-[var(--border)]">
-                  <MediaCarousel images={category.images} alt={category.title} autoPlay showArrows showDots showCount={false} className="h-full aspect-auto" />
+          <h2 className="sec-title">Products</h2>
+
+          <div className="rail">
+            {ranges.map((c) => (
+              <Link key={c.id} href={`/products#${c.id}`} className="rail-item group">
+                <div className="mx-auto mb-3 grid h-20 w-20 place-items-center rounded-full border border-[rgba(47,90,50,0.18)] bg-[rgba(220,174,79,0.16)] transition-transform duration-300 group-hover:-translate-y-1.5">
+                  <PartIcon kind={kindFor(c.id)} className="static h-11 w-11 text-[var(--forest)]" />
                 </div>
-                <div className="grid min-h-0 grid-rows-[auto_auto_minmax(0,1fr)_auto_auto] gap-3 overflow-hidden p-5 max-[780px]:p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className={ui.chip}>{category.code}</span>
-                    <span className="truncate whitespace-nowrap text-right text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-faint)]">{category.subtitle}</span>
-                  </div>
-                  <h3 className="m-0 line-clamp-2 font-display text-[clamp(1.55rem,2vw,1.95rem)] leading-[1.04] tracking-[-0.02em] max-[780px]:text-[clamp(1.4rem,7vw,1.9rem)]">{category.title}</h3>
-                  <p className="m-0 line-clamp-3 min-h-0 text-[0.9rem] leading-[1.75] text-[var(--text-soft)] max-[780px]:text-[0.88rem]">{category.summary}</p>
-                  <div className="flex min-w-0 flex-wrap items-center gap-2 overflow-hidden max-h-[1.9rem]">
-                    {category.items.slice(0, 3).map((item) => (
-                      <span key={`${category.id}-${item}`} className="inline-flex items-center whitespace-nowrap rounded-md border border-[var(--border)] bg-[#f3f4f6] px-[0.6rem] py-[0.22rem] text-[0.7rem] font-semibold text-[var(--text-soft)]">{item}</span>
-                    ))}
-                  </div>
-                  <Link href={`/products#${category.id}`} className={`${ui.buttonBase} ${ui.buttonSecondary} min-w-0 self-end`}>
-                    Open this range <ArrowRight size={14} />
-                  </Link>
-                </div>
-              </article>
+                <h3>{c.title}</h3>
+                <p>{c.subtitle}</p>
+              </Link>
             ))}
           </div>
-          <div className={`${ui.sectionIndex} ${ui.sectionIndexWithArrows}`} data-reveal>
-            <div className={ui.sectionIndexPager}>
-              <button type="button" className={ui.iconButton} onPointerDown={(e) => e.stopPropagation()} aria-label="Previous featured ranges" onClick={() => setRangePage((c) => (c - 1 + rangePageCount) % rangePageCount)}><ChevronLeft size={17} /></button>
-              <div className={ui.sectionIndexDots}>
-                {Array.from({ length: rangePageCount }).map((_, index) => (
-                  <button key={`rp-${index}`} type="button" className={`${ui.sectionIndexDot} ${index === rangePage ? "scale-110" : ""}`.trim()} style={{ backgroundColor: index === rangePage ? "var(--accent)" : "#d1d5db" }} onClick={() => setRangePage(index)} aria-label={`Range page ${index + 1}`} />
-                ))}
-              </div>
-              <button type="button" className={ui.iconButton} onPointerDown={(e) => e.stopPropagation()} aria-label="Next featured ranges" onClick={() => setRangePage((c) => (c + 1) % rangePageCount)}><ChevronRight size={17} /></button>
+
+          <div className="mt-16">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <h3 className="m-0 text-[1.25rem] text-[var(--forest)]">Core Workshop Categories</h3>
+              <Link href="/products" className="btn-gold">
+                All ranges <ArrowRight size={14} />
+              </Link>
             </div>
-            <span>{String(rangePage + 1).padStart(2, "0")} / {String(rangePageCount).padStart(2, "0")}</span>
-          </div>
-        </div>
-      </section>
 
-      {/* Featured Products */}
-      <section className={ui.sectionGap} style={{ backgroundColor: "#f3f4f6" }}>
-        <div className={ui.containerWide}>
-          <SectionHeading
-            eyebrow={copy.home.featuredProductsEyebrow}
-            title={copy.home.featuredProductsTitle}
-            description={copy.home.featuredProductsDescription}
-          />
-          <div className="grid items-stretch gap-5 max-[780px]:gap-4 lg:grid-cols-3" data-reveal-stagger="100" {...productSwipe}>
-            {productItems.map((product, index) => (
-              <div key={`product-slot-${index}`} className="flex min-w-0" style={{ transitionDelay: `${index * 80}ms` }}>
-                <ProductCard
-                  product={product}
-                  onOpen={() => navigate(`/products#${product.id}`)}
-                  whatsappUrl={buildWhatsappUrl(brand.phoneRaw, product.name)}
-                  className="h-[var(--home-product-card-height)] w-full"
-                />
-              </div>
-            ))}
-          </div>
-          <div className={`${ui.sectionIndex} ${ui.sectionIndexWithArrows}`} data-reveal>
-            <div className={ui.sectionIndexPager}>
-              <button type="button" className={ui.iconButton} onPointerDown={(e) => e.stopPropagation()} aria-label="Previous featured products" onClick={() => setProductPage((c) => (c - 1 + productPageCount) % productPageCount)}><ChevronLeft size={17} /></button>
-              <div className={ui.sectionIndexDots}>
-                {Array.from({ length: productPageCount }).map((_, index) => (
-                  <button key={`pp-${index}`} type="button" className={`${ui.sectionIndexDot} ${index === productPage ? "scale-110" : ""}`.trim()} style={{ backgroundColor: index === productPage ? "var(--accent)" : "#d1d5db" }} onClick={() => setProductPage(index)} aria-label={`Product page ${index + 1}`} />
-                ))}
-              </div>
-              <button type="button" className={ui.iconButton} onPointerDown={(e) => e.stopPropagation()} aria-label="Next featured products" onClick={() => setProductPage((c) => (c + 1) % productPageCount)}><ChevronRight size={17} /></button>
-            </div>
-            <span>{String(productPage + 1).padStart(2, "0")} / {String(productPageCount).padStart(2, "0")}</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Why DTC */}
-      <section className={ui.sectionGap} style={{ backgroundColor: "#0f172a" }}>
-        <div className={ui.containerWide}>
-          <SectionHeading
-            eyebrow={copy.home.whyEyebrow}
-            title={copy.home.whyTitle}
-            description={copy.home.whyDescription}
-            inverted
-          />
-          <div className="flex items-stretch overflow-hidden rounded-xl max-[780px]:flex-col max-[780px]:rounded-xl" style={{ border: "1px solid rgba(255,255,255,0.15)" }}>
-            {specializations.map((spec, index) => (
-              <div key={spec.title} className="flex flex-1 items-stretch">
-                {index > 0 && <div className="w-px shrink-0 self-stretch max-[780px]:hidden" style={{ backgroundColor: "rgba(255,255,255,0.15)" }} />}
-                <article className="flex flex-1 flex-col gap-4 p-7 max-[780px]:p-5" style={{ backgroundColor: "rgba(255,255,255,0.05)" }} data-reveal>
-                  <p className="m-0 text-[0.68rem] font-bold uppercase tracking-[0.16em]" style={{ color: "rgba(255,255,255,0.55)" }}>Supply role</p>
-                  <h3 className="m-0 font-display text-[clamp(1.45rem,1.8vw,1.75rem)] leading-[1.06]" style={{ color: "#ffffff" }}>{spec.title}</h3>
-                  <p className="m-0 text-[0.9rem] leading-[1.7] max-[780px]:text-[0.88rem]" style={{ color: "rgba(255,255,255,0.75)" }}>{spec.summary}</p>
-                  <ul className="mt-auto grid gap-2">
-                    {spec.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-[0.88rem]" style={{ color: "rgba(255,255,255,0.75)" }}>
-                        <span aria-hidden="true" className="mt-[0.45rem] h-[0.32rem] w-[0.32rem] shrink-0 rounded-full" style={{ backgroundColor: "#c8922a" }} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Brands & Locations */}
-      <section className={ui.sectionGap} style={{ backgroundColor: "#ffffff" }}>
-        <div className={ui.containerWide}>
-          <div className="grid gap-10 xl:grid-cols-[0.88fr_1.12fr] xl:items-start">
             <div>
-              <SectionHeading
-                eyebrow={copy.home.brandsEyebrow}
-                title={copy.home.brandsTitle}
-                description={copy.home.brandsDescription}
-              />
-              <div className="flex flex-wrap gap-2" data-reveal>
-                {brands.map((b) => <span key={b} className={ui.chip}>{b}</span>)}
+              {spotlightRanges.map((c, idx) => {
+                const isActive = activeSpotlight === idx;
+                return (
+                  <Link
+                    key={c.id}
+                    href={`/products#${c.id}`}
+                    data-spotlight-index={idx}
+                    onMouseEnter={() => setActiveSpotlight(idx)}
+                    className={`spotlight-row ${isActive ? "is-active" : ""}`}
+                  >
+                    <span className="font-mono text-[0.78rem] font-bold tracking-[0.14em] text-[var(--accent-dark)]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[rgba(47,90,50,0.14)] bg-[rgba(255,251,230,0.8)]">
+                        <PartIcon kind={kindFor(c.id)} className="static h-6 w-6 text-[var(--forest)]" />
+                      </span>
+                      <div className="min-w-0">
+                        <strong className="block truncate text-[0.95rem] uppercase tracking-[0.04em] text-[var(--forest-deep)]">
+                          {c.title}
+                        </strong>
+                        <span className="block truncate text-[0.76rem] text-[var(--text-faint)]">{c.subtitle}</span>
+                      </div>
+                    </div>
+
+                    <p className="spotlight-desc m-0 text-[0.82rem] leading-[1.55] text-[var(--text-soft)] line-clamp-2">
+                      {c.summary}
+                    </p>
+
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.74rem] font-bold uppercase tracking-[0.1em] text-[var(--forest)]">
+                      {c.items.length} items <ArrowRight size={13} />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── AUTO-SCROLLING FEATURED RANGE CAROUSEL ─── */}
+      {activePromo && (
+        <section
+          className={`${ui.containerWide} promo-wrap`}
+          onMouseEnter={() => setPromoPaused(true)}
+          onMouseLeave={() => setPromoPaused(false)}
+          onFocusCapture={() => setPromoPaused(true)}
+          onBlurCapture={() => setPromoPaused(false)}
+        >
+          <div className="promo surface-fluted">
+            <div className="promo-img surface-fluted">
+              {promoPhoto ? (
+                <img
+                  key={activePromo.id}
+                  src={promoPhoto}
+                  alt={activePromo.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="animate-[fade-in_400ms_ease]"
+                />
+              ) : (
+                <PartIcon kind={kindFor(activePromo.id)} className="static promo-ico" />
+              )}
+            </div>
+
+            <svg className="promo-star" viewBox="0 0 100 100" aria-hidden="true">
+              <polygon points={star} />
+              <text x="50" y="57" textAnchor="middle">
+                NEW
+              </text>
+            </svg>
+
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[0.72rem] font-semibold tracking-[0.14em] text-[var(--gold)]">
+                  {String(promoIndex + 1).padStart(2, "0")} / {String(promoSlides.length).padStart(2, "0")}
+                </span>
+              </div>
+
+              <h2 className="mt-3">Elevate every build with {activePromo.title.toLowerCase()}</h2>
+              <p>{activePromo.summary}</p>
+
+              <div className="mt-6 border-t border-white/15">
+                {PROMO_SPECS.map((item, i) => {
+                  const isOpen = openSpec === i;
+                  return (
+                    <div key={item.title} className="accordion-item border-b border-white/15" data-open={isOpen}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenSpec(isOpen ? null : i)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between py-3 text-left text-[0.82rem] font-semibold uppercase tracking-[0.06em] text-[var(--cream)]"
+                      >
+                        <span>{item.title}</span>
+                        <ChevronDown
+                          size={15}
+                          className={`text-[var(--gold)] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      <div className="accordion-body">
+                        <div className="accordion-inner">
+                          <p className="m-0 pb-3 text-[0.8rem] leading-[1.6] text-[rgba(255,251,230,0.78)]">
+                            {item.detail}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <Link href={`/products#${activePromo.id}`} className="btn-gold">
+                  Browse {activePromo.title} <ArrowRight size={14} />
+                </Link>
+
+                {promoSlides.length > 1 && (
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2" role="tablist" aria-label="Featured range slides">
+                      {promoSlides.map((slide, idx) => {
+                        const active = idx === promoIndex;
+                        return (
+                          <button
+                            key={slide.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={active}
+                            aria-label={`Show ${slide.title}`}
+                            onClick={() => setPromoIndex(idx)}
+                            className={`h-2 rounded-full border-0 transition-all duration-300 ${
+                              active ? "w-6 bg-[var(--gold)]" : "w-2 bg-white/30 hover:bg-white/55"
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setPromoIndex((curr) => (curr - 1 + promoSlides.length) % promoSlides.length)}
+                        aria-label="Previous featured range"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[var(--cream)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)]"
+                      >
+                        <ChevronLeft size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPromoIndex((curr) => (curr + 1) % promoSlides.length)}
+                        aria-label="Next featured range"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[var(--cream)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)]"
+                      >
+                        <ChevronRight size={15} />
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
-            <div className="grid gap-5 max-[780px]:gap-4">
-              {stores.map((store, index) => (
-                <article key={store.name}
-                  className="card-lift shimmer flex h-full min-h-[16rem] flex-col gap-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-white p-6 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] max-[780px]:min-h-0 max-[780px]:rounded-xl max-[780px]:p-5"
-                  data-reveal="right" style={{ transitionDelay: `${index * 80}ms` }}>
-                  <span className={ui.chip}>{store.type}</span>
-                  <h3 className="m-0 font-display text-[clamp(1.5rem,2vw,1.85rem)] leading-[1.04]" style={{ color: "#0f172a" }}>{store.name}</h3>
-                  <p className="grid gap-1 text-[0.9rem] leading-[1.75] text-[var(--text-soft)]">
-                    <span>{store.address}</span>
-                    <span>{store.city}</span>
-                  </p>
-                  <a href={store.mapsUrl} target="_blank" rel="noreferrer"
-                    className="mt-auto inline-flex items-center gap-2 text-[0.88rem] font-semibold transition-colors duration-150"
-                    style={{ color: "#c8922a" }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#a0721e")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#c8922a")}>
-                    <MapPin size={14} /> Open in Maps
+          </div>
+        </section>
+      )}
+
+      {/* ─── IN STOCK NOW ─── */}
+      <section className="band-cream dot-grid-cream">
+        <div className={ui.containerWide}>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="m-0 text-[clamp(1.8rem,3vw,2.5rem)] text-[var(--forest)]">In stock now</h2>
+            <Link href="/products" className="link-quiet">
+              View full catalogue <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="parts">
+            {picks.map((p) => {
+              const photo = p.images?.[0] ?? partPhoto(p.id) ?? partPhoto(p.categoryId) ?? "/parts/hero-recliner.jpg";
+              return (
+                <article key={p.id} className="part card-lift rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-5">
+                  <Link href={`/products/${p.slug}`} className="part-img bg-white p-3">
+                    <img src={photo} alt={p.name} loading="lazy" decoding="async" className="!object-contain" />
+                  </Link>
+                  <span className="chip-gold">{p.brand}</span>
+                  <Link href={`/products/${p.slug}`} className="block">
+                    <h3>{p.name}</h3>
+                  </Link>
+                  <p>{p.categoryTitle}</p>
+                  <a href={wa(p.name)} target="_blank" rel="noreferrer" className="link-quiet">
+                    <MessageCircle size={14} /> Enquire
                   </a>
                 </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FOREST GREEN SUPPLY BACKBONE + STORES ─── */}
+      <section className="band-green dot-grid-forest">
+        <div className={ui.containerWide}>
+          <div className="mb-12 grid grid-cols-2 gap-6 border-b border-white/15 pb-10 min-[800px]:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <strong className="block font-display text-[clamp(2.2rem,4vw,3.6rem)] leading-none text-[var(--gold)]">
+                  {s.value}
+                </strong>
+                <span className="mt-1 block text-[0.82rem] opacity-85">{s.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mb-12">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="m-0 text-[clamp(1.5rem,2.6vw,2.2rem)] text-[var(--cream)]">
+                Manufacturer &middot; Stockist &middot; Dealer
+              </h2>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {specializations.map((spec, idx) => (
+                <div
+                  key={spec.title}
+                  className="flex flex-col justify-between rounded-lg border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm"
+                >
+                  <div>
+                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                      <span className="text-[0.78rem] font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
+                        {spec.title}
+                      </span>
+                      <span className="font-mono text-[0.72rem] text-white/45">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <p className="m-0 mt-4 text-[0.86rem] leading-[1.65] text-[rgba(255,251,230,0.88)]">
+                      {spec.summary}
+                    </p>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {spec.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[0.7rem] text-[rgba(255,251,230,0.85)]"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
+          </div>
+
+          <BrandMarquee
+            items={brands}
+            itemClassName="whitespace-nowrap rounded-md border border-[rgba(220,174,79,0.35)] bg-white/5 px-3.5 py-1.5 text-[0.8rem] text-[var(--cream)]"
+          />
+
+          <div className="mt-12 grid gap-5 min-[800px]:grid-cols-2">
+            {stores.map((s) => (
+              <article key={s.name} className="store border border-white/15">
+                <span className="chip-gold">{s.type}</span>
+                <h3>{s.name}</h3>
+                <p>
+                  {s.address}, {s.city}
+                </p>
+                <a href={s.mapsUrl} target="_blank" rel="noreferrer" className="link-quiet">
+                  <MapPin size={14} /> Open in Maps
+                </a>
+              </article>
+            ))}
           </div>
         </div>
       </section>
