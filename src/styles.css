@@ -1075,9 +1075,13 @@ a:active {
 }
 @media (max-width: 820px) {
   .spotlight-row {
-    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    padding: 1rem 1rem;
   }
-  .spotlight-desc {
+  .spotlight-num,
+  .spotlight-desc,
+  .spotlight-count {
     display: none;
   }
 }

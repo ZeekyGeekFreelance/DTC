@@ -7,6 +7,7 @@ import { Hero } from "../components/Hero";
 import { PartIcon, kindFor } from "../components/PartIcon";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useReveal, useScrollCenterSpotlight } from "../hooks/useReveal";
+import { useSwipe } from "../hooks/useSwipe";
 import { partPhoto } from "../lib/media";
 import { ui } from "../lib/ui";
 
@@ -63,6 +64,10 @@ export function HomePage() {
 
   const activePromo = promoSlides[promoIndex] ?? categories[0];
   const promoPhoto = activePromo ? partPhoto(activePromo.id) : undefined;
+  const promoSwipe = useSwipe(
+    () => setPromoIndex((curr) => (curr + 1) % promoSlides.length),
+    () => setPromoIndex((curr) => (curr - 1 + promoSlides.length) % promoSlides.length),
+  );
 
   const matchedPicks = products.filter((p) => featuredProductIds.includes(p.id));
   const picks = (matchedPicks.length > 0 ? matchedPicks : products).slice(0, 6);
@@ -109,7 +114,7 @@ export function HomePage() {
                     onMouseEnter={() => setActiveSpotlight(idx)}
                     className={`spotlight-row ${isActive ? "is-active" : ""}`}
                   >
-                    <span className="font-mono text-[0.78rem] font-bold tracking-[0.14em] text-[var(--accent-dark)]">
+                    <span className="spotlight-num font-mono text-[0.78rem] font-bold tracking-[0.14em] text-[var(--accent-dark)]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
 
@@ -118,10 +123,16 @@ export function HomePage() {
                         <PartIcon kind={kindFor(c.id)} className="static h-6 w-6 text-[var(--forest)]" />
                       </span>
                       <div className="min-w-0">
-                        <strong className="block truncate text-[0.95rem] uppercase tracking-[0.04em] text-[var(--forest-deep)]">
+                        <strong className="block text-[0.95rem] uppercase tracking-[0.04em] text-[var(--forest-deep)]">
+                          <span className="mr-1.5 font-mono text-[0.75rem] text-[var(--accent-dark)] min-[821px]:hidden">
+                            {String(idx + 1).padStart(2, "0")} ·
+                          </span>
                           {c.title}
                         </strong>
-                        <span className="block truncate text-[0.76rem] text-[var(--text-faint)]">{c.subtitle}</span>
+                        <span className="block text-[0.76rem] text-[var(--text-faint)]">
+                          {c.subtitle}
+                          <span className="min-[821px]:hidden"> &middot; {c.items.length} items</span>
+                        </span>
                       </div>
                     </div>
 
@@ -130,7 +141,7 @@ export function HomePage() {
                     </p>
 
                     <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.74rem] font-bold uppercase tracking-[0.1em] text-[var(--forest)]">
-                      {c.items.length} items <ArrowRight size={13} />
+                      <span className="spotlight-count">{c.items.length} items</span> <ArrowRight size={14} />
                     </span>
                   </Link>
                 );
@@ -149,7 +160,7 @@ export function HomePage() {
           onFocusCapture={() => setPromoPaused(true)}
           onBlurCapture={() => setPromoPaused(false)}
         >
-          <div className="promo surface-fluted">
+          <div className="promo surface-fluted [touch-action:pan-y]" {...promoSwipe}>
             <div className="promo-img surface-fluted">
               {promoPhoto ? (
                 <img
@@ -211,13 +222,22 @@ export function HomePage() {
                 })}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-6 flex flex-col items-start gap-5">
                 <Link href={`/products#${activePromo.id}`} className="btn-gold">
                   Browse {activePromo.title} <ArrowRight size={14} />
                 </Link>
 
                 {promoSlides.length > 1 && (
-                  <div className="flex items-center gap-3">
+                  <div className="mx-auto flex w-full items-center justify-center gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setPromoIndex((curr) => (curr - 1 + promoSlides.length) % promoSlides.length)}
+                      aria-label="Previous featured range"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[var(--cream)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)]"
+                    >
+                      <ChevronLeft size={15} />
+                    </button>
+
                     <div className="flex items-center gap-2" role="tablist" aria-label="Featured range slides">
                       {promoSlides.map((slide, idx) => {
                         const active = idx === promoIndex;
@@ -236,24 +256,15 @@ export function HomePage() {
                         );
                       })}
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setPromoIndex((curr) => (curr - 1 + promoSlides.length) % promoSlides.length)}
-                        aria-label="Previous featured range"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[var(--cream)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)]"
-                      >
-                        <ChevronLeft size={15} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPromoIndex((curr) => (curr + 1) % promoSlides.length)}
-                        aria-label="Next featured range"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[var(--cream)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)]"
-                      >
-                        <ChevronRight size={15} />
-                      </button>
-                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setPromoIndex((curr) => (curr + 1) % promoSlides.length)}
+                      aria-label="Next featured range"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[var(--cream)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold)]"
+                    >
+                      <ChevronRight size={15} />
+                    </button>
                   </div>
                 )}
               </div>

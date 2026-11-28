@@ -17,10 +17,25 @@ export function Footer() {
 
           <div>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-display text-[1rem] font-bold" style={{ backgroundColor: "var(--gold)", color: "var(--forest-deep)" }}>
-                DT
+              {brand.logoUrl ? (
+                <div className="shrink-0 rounded-lg bg-[var(--cream)] px-2 py-1">
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="h-9 w-auto max-w-[7.5rem] object-contain mix-blend-multiply"
+                  />
+                </div>
+              ) : (
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-display text-[1rem] font-bold" style={{ backgroundColor: "var(--gold)", color: "var(--forest-deep)" }}>
+                  DT
+                </div>
+              )}
+              <div className="leading-none">
+                <b className="block font-display text-[1.1rem] tracking-[0.04em]" style={{ color: "var(--cream)" }}>DTC</b>
+                <small className="mt-1 block text-[0.62rem] uppercase tracking-[0.15em]" style={{ color: "rgba(255,251,230,0.72)" }}>
+                  {brand.name}
+                </small>
               </div>
-              <p className="m-0 font-display text-[1.2rem]" style={{ color: "var(--cream)" }}>{brand.name}</p>
             </div>
             <p className="m-0 mt-5 text-[0.92rem] leading-[1.8]" style={{ color: "rgba(255,251,230,0.72)" }}>
               {brand.intro}
