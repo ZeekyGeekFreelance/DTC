@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { ProductImagesInput } from "../components/ProductImagesInput";
 
 export default defineType({
   name: "product",
@@ -50,8 +51,11 @@ export default defineType({
     defineField({
       name: "images",
       title: "Images",
-      description: "Shown in the card carousel and the modal image viewer. First image is the cover. Upload catalogue page scans or product photos.",
+      description: "Shown in the card and product detail gallery. First image is the cover. Supports multi-upload (select multiple files or drag-drop a batch).",
       type: "array",
+      components: {
+        input: ProductImagesInput,
+      },
       of: [
         defineArrayMember({
           type: "image",

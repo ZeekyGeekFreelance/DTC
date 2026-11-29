@@ -3,7 +3,7 @@
 // Do not edit manually. Re-run `npm run cms:pull` after CMS changes.
 
 export const syncedContentMeta = {
-  "syncedAt": "2026-11-28T07:02:30.347Z",
+  "syncedAt": "2026-11-29T05:59:42.997Z",
   "source": "sanity",
   "projectId": "6oql706x",
   "dataset": "production",
@@ -1889,9 +1889,10 @@ export const syncedProducts = [
     ],
     "id": "product-fancy-legs-gold-finish-leg",
     "images": [
-      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg"
+      "https://cdn.sanity.io/images/6oql706x/production/0929af5d6b768339e1bc5cf80b8d608ffa991fa7-1254x1254.png",
+      "https://cdn.sanity.io/images/6oql706x/production/cc2c2f7dbc261294a175e3350a9188a7b4dc17ea-1536x1024.png",
+      "https://cdn.sanity.io/images/6oql706x/production/77a7e76ddc75bed111d70e3c622b65404fd178be-1536x1024.png",
+      "https://cdn.sanity.io/images/6oql706x/production/ccd0d737dcf6bd46547762122a87b431554f316a-1536x1024.png"
     ],
     "name": "Gold finish leg",
     "referencePageIds": [
