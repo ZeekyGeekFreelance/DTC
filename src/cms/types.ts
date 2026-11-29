@@ -10,6 +10,14 @@ export type ProductSpec = {
   value: string;
 };
 
+export type ProductVariant = {
+  label: string;
+  finish?: string;
+  size?: string;
+  sku?: string;
+  imageIndex?: number;
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -24,6 +32,7 @@ export type Product = {
   description: string;
   features: string[];
   specs: ProductSpec[];
+  variants?: ProductVariant[];
   tags: string[];
   images: string[];
   referencePageIds: string[];

@@ -3,12 +3,12 @@
 // Do not edit manually. Re-run `npm run cms:pull` after CMS changes.
 
 export const syncedContentMeta = {
-  "syncedAt": "2026-11-29T05:59:42.997Z",
+  "syncedAt": "2026-11-29T08:12:12.413Z",
   "source": "sanity",
   "projectId": "6oql706x",
   "dataset": "production",
   "categoriesCount": 12,
-  "productsCount": 72
+  "productsCount": 74
 };
 
 export const syncedSiteSettings = {
@@ -1887,6 +1887,66 @@ export const syncedProducts = [
       "Referenced across catalogue pages 10, 11, 09.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
+    "id": "drafts.product-fancy-legs-gold-finish-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/0929af5d6b768339e1bc5cf80b8d608ffa991fa7-1254x1254.png",
+      "https://cdn.sanity.io/images/6oql706x/production/cc2c2f7dbc261294a175e3350a9188a7b4dc17ea-1536x1024.png",
+      "https://cdn.sanity.io/images/6oql706x/production/77a7e76ddc75bed111d70e3c622b65404fd178be-1536x1024.png",
+      "https://cdn.sanity.io/images/6oql706x/production/ccd0d737dcf6bd46547762122a87b431554f316a-1536x1024.png"
+    ],
+    "name": "Gold finish leg",
+    "referencePageIds": [
+      "10",
+      "11",
+      "09"
+    ],
+    "slug": "drafts.product-fancy-legs-gold-finish-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Fancy Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Rapid"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "10, 11, 09"
+      },
+      {
+        "label": "Application",
+        "value": "Decorative furniture legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Gold finish leg for fancy legs work, stocked for repeat workshop demand.",
+    "tags": [
+      "Rapid",
+      "Fancy Legs",
+      "leg"
+    ],
+    "type": "Decorative furniture legs"
+  },
+  {
+    "badge": "",
+    "brand": "Rapid",
+    "categoryId": "fancy-legs",
+    "categoryTitle": "Fancy Legs",
+    "description": "Gold finish leg from the Fancy Legs range, supplied through Rapid for decorative furniture legs work.",
+    "family": "hardware",
+    "features": [
+      "Gold finish leg suited to decorative furniture legs work.",
+      "Referenced across catalogue pages 10, 11, 09.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
     "id": "product-fancy-legs-gold-finish-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/0929af5d6b768339e1bc5cf80b8d608ffa991fa7-1254x1254.png",
@@ -1930,6 +1990,65 @@ export const syncedProducts = [
     "summary": "Gold finish leg for fancy legs work, stocked for repeat workshop demand.",
     "tags": [
       "Rapid",
+      "Fancy Legs",
+      "leg"
+    ],
+    "type": "Decorative furniture legs"
+  },
+  {
+    "badge": "",
+    "brand": "Miles",
+    "categoryId": "fancy-legs",
+    "categoryTitle": "Fancy Legs",
+    "description": "Matte black leg from the Fancy Legs range, supplied through Miles for decorative furniture legs work.",
+    "family": "hardware",
+    "features": [
+      "Matte black leg suited to decorative furniture legs work.",
+      "Referenced across catalogue pages 11, 09, 10.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "drafts.product-fancy-legs-matte-black-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/ce3ca629971513efe2786c5c4c0d97b38122c031-1254x1254.png",
+      "https://cdn.sanity.io/images/6oql706x/production/7ddd7a257e6c1af65b82a278c5b8e17e42c25fda-1254x1254.png",
+      "https://cdn.sanity.io/images/6oql706x/production/c8d2f4bf5dfe778ec80ce4e531ca04cb0bca2d97-1254x1254.png"
+    ],
+    "name": "Matte black leg",
+    "referencePageIds": [
+      "11",
+      "09",
+      "10"
+    ],
+    "slug": "drafts.product-fancy-legs-matte-black-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Fancy Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Miles"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "11, 09, 10"
+      },
+      {
+        "label": "Application",
+        "value": "Decorative furniture legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Matte black leg for fancy legs work, stocked for repeat workshop demand.",
+    "tags": [
+      "Miles",
       "Fancy Legs",
       "leg"
     ],

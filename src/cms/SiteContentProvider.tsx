@@ -40,7 +40,14 @@ export function SiteContentProvider({ children }: SiteContentProviderProps) {
     queryOptions,
   );
 
+  const isLocalPreview = useMemo(() => {
+    if (!import.meta.env.DEV || typeof window === "undefined") return false;
+    window.sessionStorage.removeItem("dtc_preview_local");
+    return new URLSearchParams(window.location.search).get("preview") === "local";
+  }, []);
+
   const content = useMemo(() => {
+    if (isLocalPreview) return fallbackSiteContent;
     // Priority: live Sanity data > committed snapshot > hardcoded fallback
     if (data && (data.categories?.length || data.products?.length)) return mapSiteContent(data);
     if (syncedCategories.length || syncedProducts.length || syncedSiteSettings) {
@@ -53,7 +60,7 @@ export function SiteContentProvider({ children }: SiteContentProviderProps) {
       });
     }
     return fallbackSiteContent;
-  }, [data]);
+  }, [data, isLocalPreview]);
 
   const value = useMemo(
     () => ({

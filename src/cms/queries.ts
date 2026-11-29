@@ -41,6 +41,7 @@ export const SITE_CONTENT_QUERY = `
       "family": coalesce(category->family, family),
       type, summary, description, features,
       specs[]{ label, value },
+      variants[]{ label, finish, size, sku, imageIndex },
       tags,
       "images": images[].asset->url,
       referencePageIds

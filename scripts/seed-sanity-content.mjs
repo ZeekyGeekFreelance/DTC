@@ -131,8 +131,8 @@ const CATEGORIES = [
   { id: "recliners", code: "RC", title: "Recliners", subtitle: "Mechanisms and frames", summary: "Complete recliner frames, push-back systems, wall-hugger mechanisms, and structural recliner hardware.", badge: "Best seller", accent: "#bf622c", tone: "#f9ece3", family: "hardware", cataloguePageIds: ["02","03","04"], items: ["Push-back frame","Manual recliner mechanism","Wall hugger system","Cup holder insert","Headrest bracket","Footrest assembly"] },
   { id: "recliner-accessories", code: "EL", title: "Recliner Accessories", subtitle: "Power and electronics", summary: "Electric motors, hand controls, power units, chargers, wireless remotes, and control modules.", badge: "", accent: "#2563eb", tone: "#e9f1ff", family: "electrical", cataloguePageIds: ["03","04","18"], items: ["Dual motor set","Hand control keypad","USB charging port","Control box unit","Wireless remote receiver","LED cup holder light"] },
   { id: "chairs-frames", code: "FR", title: "Chairs and Frames", subtitle: "Structural components", summary: "Swivel bases, chair frames, ottoman frames, back assemblies, and connector hardware.", badge: "", accent: "#7c3aed", tone: "#f1eaff", family: "structure", cataloguePageIds: ["05","06"], items: ["Swivel base plate","Chair shell frame","Ottoman base frame","Rotation disc","Frame connector set","Back support assembly"] },
-  { id: "fancy-legs", code: "FL", title: "Fancy Legs", subtitle: "Decorative furniture legs", summary: "Decorative sofa and furniture legs from 3 inch to 7 inch in chrome, gold, black, and brushed finishes.", badge: "New arrivals", accent: "#ce6a2c", tone: "#fdf0e6", family: "hardware", cataloguePageIds: ["09","10","11"], items: ["Chrome leg set","Gold finish leg","Matte black leg","Rose gold corner leg","Hairpin leg","Sled base leg"] },
-  { id: "sofa-legs", code: "SL", title: "Sofa Legs", subtitle: "Premium metal legs", summary: "Polished and brushed metal legs in multiple sizes, including Y-shape, tapered, and trumpet designs.", badge: "", accent: "#1f8f56", tone: "#eaf7ef", family: "hardware", cataloguePageIds: ["19","10","11"], items: ["Y-shape sofa leg","Cross base leg","Tapered metal leg","Trumpet leg","Adjustable glide leg","Brushed finish leg"] },
+  { id: "fancy-legs", code: "FL", title: "Fancy Legs", subtitle: "Decorative furniture legs", summary: "Design-led sofa and furniture legs from 2 inch to 7 inch in brushed gold, matte black, rose gold, and chrome finishes.", badge: "New arrivals", accent: "#ce6a2c", tone: "#fdf0e6", family: "hardware", cataloguePageIds: ["09","10","11"], items: ["Y-shape corner leg","L-shape box corner leg","Wire fan corner leg","Cylindrical drum pillar leg","Ball sphere sofa leg","Tulip goblet and cabriole leg"] },
+  { id: "sofa-legs", code: "SL", title: "Sofa Legs", subtitle: "Premium metal & wood legs", summary: "Load-rated metal and solid-wood sofa legs from 4 inch to 14 inch, including tapered angled, V-shape, trumpet, and brass-tip designs.", badge: "", accent: "#1f8f56", tone: "#eaf7ef", family: "hardware", cataloguePageIds: ["19","10","11"], items: ["Tapered angled metal leg","Wooden cone leg with brass tip","V-shape and hairpin sofa leg","Trumpet pedestal leg","X-cross metal sofa leg","Adjustable glide leg"] },
   { id: "accessories", code: "AX", title: "Accessories", subtitle: "Decorative hardware", summary: "Handles, knobs, rosettes, knockers, tufting buttons, trim clips, and decorative details.", badge: "", accent: "#d62e63", tone: "#ffe8f0", family: "accessories", cataloguePageIds: ["07","12","18"], items: ["Decorative handle","Metal rosette","Tufting button","Lion head knocker","Trim clip","Stud strip"] },
   { id: "fancy-items", code: "FI", title: "Fancy Items", subtitle: "Trim and piping", summary: "Decorative piping, welt cord, corner pieces, metal trims, and finishing details for upholstery work.", badge: "", accent: "#1186a0", tone: "#e7f8fb", family: "accessories", cataloguePageIds: ["08","07"], items: ["Decorative piping","Welt cord roll","Gimp braid trim","Metal trim strip","Corner angle piece","Decorative nail set"] },
   { id: "springs-staples", code: "SS", title: "Springs and Staples", subtitle: "Structural support", summary: "Staple pins, zig-zag springs, pocket springs, and hog rings for upholstery and furniture production.", badge: "Manufactured", accent: "#a65b24", tone: "#f7e9de", family: "structure", cataloguePageIds: ["12","14"], items: ["80 series staples","100 series staples","Pocket spring unit","Zig-zag spring","C hog ring pack","C24 pin box"] },
@@ -165,25 +165,87 @@ function imageForPage(pageId) {
   return `/catalogue/page-${String(i < 0 ? 0 : i).padStart(3, "0")}.jpg`;
 }
 
+const STUDIO_IMAGES = {
+  "recliners-manual-recliner-mechanism": [
+    "/products/recliners-manual-recliner-mechanism/1.jpg",
+    "/products/recliners-manual-recliner-mechanism/2.jpg",
+    "/products/recliners-manual-recliner-mechanism/3.jpg",
+    "/products/recliners-manual-recliner-mechanism/4.jpg",
+  ],
+  "chairs-frames-swivel-base-plate": [
+    "/products/chairs-frames-swivel-base-plate/1.jpg",
+    "/products/chairs-frames-swivel-base-plate/2.jpg",
+    "/products/chairs-frames-swivel-base-plate/3.jpg",
+    "/products/chairs-frames-swivel-base-plate/4.jpg",
+  ],
+  "fancy-legs-y-shape-corner-leg": [
+    "/products/sofa-legs-y-shape-corner-leg/1.jpg",
+    "/products/sofa-legs-y-shape-corner-leg/2.jpg",
+    "/products/sofa-legs-y-shape-corner-leg/3.jpg",
+    "/products/sofa-legs-y-shape-corner-leg/4.jpg",
+  ],
+};
+
+const PRODUCT_VARIANTS = {
+  "recliners-push-back-frame": [{ label: "Standard Manual", finish: "Matte Black Steel", size: "Single Seater", sku: "DTC-RC-PB01" }],
+  "recliners-manual-recliner-mechanism": [
+    { label: "Handle Release", finish: "Powder-Coated Black", size: "Standard", sku: "DTC-RC-MN01", imageIndex: 0 },
+    { label: "Cable Release", finish: "Powder-Coated Black", size: "Standard", sku: "DTC-RC-MN02", imageIndex: 1 },
+  ],
+  "recliners-wall-hugger-system": [
+    { label: "Single Seater", finish: "Black Steel", size: "Zero-Clearance", sku: "DTC-RC-WH01" },
+    { label: "3-Seater Pair", finish: "Black Steel", size: "Zero-Clearance", sku: "DTC-RC-WH03" },
+  ],
+  "chairs-frames-swivel-base-plate": [
+    { label: "Matte Black Ring", finish: "Matte Black", size: "22 inch", sku: "DTC-FR-SW01", imageIndex: 0 },
+    { label: "Brushed Gold Ring", finish: "Brushed Gold", size: "22 inch", sku: "DTC-FR-SW02" },
+    { label: "Rose Gold Ring", finish: "Rose Gold", size: "22 inch", sku: "DTC-FR-SW03" },
+  ],
+  "fancy-legs-y-shape-corner-leg": [
+    { label: "Brushed Gold · 5\"", finish: "Brushed Gold", size: "5 inch", sku: "DTC-FL-Y05-GLD", imageIndex: 0 },
+    { label: "Matte Black · 5\"", finish: "Matte Black", size: "5 inch", sku: "DTC-FL-Y05-BLK" },
+    { label: "Rose Gold · 6\"", finish: "Rose Gold", size: "6 inch", sku: "DTC-FL-Y06-RGD" },
+    { label: "Chrome · 6\"", finish: "Chrome", size: "6 inch", sku: "DTC-FL-Y06-CRM" },
+  ],
+  "fancy-legs-l-shape-box-corner-leg": [
+    { label: "Gold · 2\"", finish: "Gold", size: "2 inch", sku: "DTC-FL-L02-GLD" },
+    { label: "Gold · 3\"", finish: "Gold", size: "3 inch", sku: "DTC-FL-L03-GLD" },
+    { label: "Matte Black · 3\"", finish: "Matte Black", size: "3 inch", sku: "DTC-FL-L03-BLK" },
+  ],
+  "sofa-legs-tapered-angled-metal-leg": [
+    { label: "Gold · 6\"", finish: "Gold", size: "6 inch", sku: "DTC-SL-TP06-GLD" },
+    { label: "Black & Gold Tip · 8\"", finish: "Black / Gold", size: "8 inch", sku: "DTC-SL-TP08-BGD" },
+    { label: "Rose Gold · 6\"", finish: "Rose Gold", size: "6 inch", sku: "DTC-SL-TP06-RGD" },
+  ],
+  "springs-staples-80-series-staples": [
+    { label: "80/9 mm Box", finish: "Galvanized", size: "9 mm", sku: "DTC-SS-8009" },
+    { label: "80/12 mm Box", finish: "Galvanized", size: "12 mm", sku: "DTC-SS-8012" },
+    { label: "100/45 Heavy", finish: "Galvanized", size: "45 mm", sku: "DTC-SS-10045" },
+  ],
+};
+
 const PRODUCTS = CATEGORIES.flatMap((cat) => {
   const brands = CATEGORY_BRANDS[cat.id] || [BRANDS[0]];
   return cat.items.map((item, idx) => {
+    const id = `${cat.id}-${slugify(item)}`;
     const brand = brands[idx % brands.length];
     const pageIds = cat.cataloguePageIds.length > 2
       ? [cat.cataloguePageIds[idx % cat.cataloguePageIds.length], cat.cataloguePageIds[(idx+1) % cat.cataloguePageIds.length], cat.cataloguePageIds[(idx+2) % cat.cataloguePageIds.length]]
       : [cat.cataloguePageIds[idx % cat.cataloguePageIds.length], cat.cataloguePageIds[(idx+1) % cat.cataloguePageIds.length], cat.cataloguePageIds[idx % cat.cataloguePageIds.length]];
+    const variants = PRODUCT_VARIANTS[id] || [];
     return {
-      id: `${cat.id}-${slugify(item)}`,
+      id,
       slug: slugify(`${cat.id}-${item}`),
       name: item, brand,
       badge: idx === 0 ? (cat.badge || "") : "",
       categoryId: cat.id, categoryTitle: cat.title, family: cat.family, type: cat.subtitle,
-      summary: `${item} for ${cat.title.toLowerCase()} work, stocked for repeat workshop demand.`,
+      summary: `${item} for ${cat.title.toLowerCase()} builds.${variants.length ? ` Available in ${variants.map((v) => v.label).slice(0, 3).join(", ")}.` : ""}`,
       description: `${item} from the ${cat.title} range, supplied through ${brand} for ${cat.subtitle.toLowerCase()} work.`,
       features: [`${item} suited to ${cat.subtitle.toLowerCase()} work.`, `Referenced across catalogue pages ${pageIds.join(", ")}.`, `Available for walk-in purchase and bulk requirement planning.`],
       specs: [{ label: "Range", value: cat.title }, { label: "Family", value: cat.family }, { label: "Brand line", value: brand }, { label: "Catalogue ref", value: pageIds.join(", ") }, { label: "Application", value: cat.subtitle }, { label: "Supply mode", value: "Retail, repeat orders, and project enquiries" }],
+      variants,
       tags: [brand, cat.title, item.split(" ").slice(-1)[0] || cat.code],
-      images: pageIds.map(imageForPage),
+      images: STUDIO_IMAGES[id] || pageIds.map(imageForPage),
       referencePageIds: pageIds,
     };
   });
@@ -383,6 +445,7 @@ async function seedProducts() {
       type: p.type, summary: p.summary, description: p.description,
       features: p.features,
       specs: p.specs.map((s, si) => ({ _key: `spec-${si}`, label: s.label, value: s.value })),
+      variants: (p.variants || []).map((v, vi) => ({ _key: `var-${vi}`, ...v })),
       tags: p.tags,
       images: p.images.map((img, ii) => sanityImageRef(img, `img-${ii}`)).filter(Boolean),
       referencePageIds: p.referencePageIds,

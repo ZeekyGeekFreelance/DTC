@@ -8,9 +8,10 @@ import { ui } from "../lib/ui";
 
 const SWIPE_THRESHOLD = 36;
 
-function buildWhatsappUrl(product: Product, phoneRaw: string, qty: number) {
+function buildWhatsappUrl(product: Product, phoneRaw: string, qty: number, variantLabel?: string) {
+  const variantNote = variantLabel ? ` Variant: ${variantLabel}.` : "";
   const qtyNote = qty > 1 ? ` Quantity needed: ${qty}.` : "";
-  const message = `Hello, I want details about ${product.name} (${product.brand}) from the ${product.categoryTitle} range.${qtyNote} Catalogue ref: ${product.referencePageIds.join(", ")}.`;
+  const message = `Hello, I want details about ${product.name} (${product.brand}) from the ${product.categoryTitle} range.${variantNote}${qtyNote} Catalogue ref: ${product.referencePageIds.join(", ")}.`;
   return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(message)}`;
 }
 
@@ -20,10 +21,13 @@ export function ProductDetailPage() {
   const { content } = useSiteContent();
   const { brand: siteBrand, products } = content;
 
-  const product = useMemo(
-    () => products.find((p) => p.slug === slug || p.id === slug),
-    [products, slug],
-  );
+  const product = useMemo(() => {
+    const clean = slug.replace(/^product-/, "");
+    const aliased = clean === "sofa-legs-y-shape-sofa-leg" ? "fancy-legs-y-shape-corner-leg" : clean;
+    return products.find(
+      (p) => p.slug === slug || p.id === slug || p.slug === aliased || p.id === aliased,
+    );
+  }, [products, slug]);
 
   const relatedProducts = useMemo(() => {
     if (!product) return [];
@@ -45,15 +49,20 @@ export function ProductDetailPage() {
   const [activeImage, setActiveImage] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [quantity, setQuantity] = useState(1);
+  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [isZooming, setIsZooming] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const swipeStartX = useRef<number | null>(null);
   const swipeDeltaX = useRef(0);
 
+  const variants = product?.variants ?? [];
+  const activeVariant = variants[selectedVariantIdx];
+
   useEffect(() => {
     setActiveImage(0);
     setFullscreen(false);
     setQuantity(1);
+    setSelectedVariantIdx(0);
     setIsZooming(false);
   }, [slug]);
 
@@ -336,6 +345,14 @@ export function ProductDetailPage() {
 
               <div className="mt-5 rounded-xl border border-[var(--border)] bg-[rgba(255,251,230,0.7)] p-4">
                 <div className="grid gap-2.5 text-[0.82rem]">
+                  {activeVariant?.sku && (
+                    <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-2">
+                      <span className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-faint)]">
+                        Variant SKU
+                      </span>
+                      <span className="font-mono font-bold text-[var(--forest-deep)]">{activeVariant.sku}</span>
+                    </div>
+                  )}
                   {product.specs.slice(0, 4).map((s) => (
                     <div key={s.label} className="flex items-center justify-between gap-3">
                       <span className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-faint)]">
@@ -346,6 +363,38 @@ export function ProductDetailPage() {
                   ))}
                 </div>
               </div>
+
+              {variants.length > 0 && (
+                <div className="mt-5">
+                  <span className="block text-[0.78rem] font-semibold text-[var(--forest-deep)]">
+                    Select Variant / Finish
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {variants.map((v, idx) => {
+                      const selected = idx === selectedVariantIdx;
+                      return (
+                        <button
+                          key={`${v.label}-${idx}`}
+                          type="button"
+                          onClick={() => {
+                            setSelectedVariantIdx(idx);
+                            if (typeof v.imageIndex === "number" && v.imageIndex >= 0 && v.imageIndex < media.length) {
+                              setActiveImage(v.imageIndex);
+                            }
+                          }}
+                          className={`rounded-full border px-3.5 py-1.5 text-[0.78rem] font-semibold transition-all ${
+                            selected
+                              ? "border-[var(--forest-deep)] bg-[var(--forest-deep)] text-[var(--cream)] shadow-sm"
+                              : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-soft)] hover:border-[var(--forest)]"
+                          }`}
+                        >
+                          {v.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               <div className="mt-5">
                 <span className="block text-[0.78rem] font-semibold text-[var(--forest-deep)]">
@@ -376,7 +425,7 @@ export function ProductDetailPage() {
 
               <div className="mt-6 grid gap-3">
                 <a
-                  href={buildWhatsappUrl(product, siteBrand.phoneRaw, quantity)}
+                  href={buildWhatsappUrl(product, siteBrand.phoneRaw, quantity, activeVariant?.label)}
                   target="_blank"
                   rel="noreferrer"
                   className="btn-gold w-full justify-center py-3"

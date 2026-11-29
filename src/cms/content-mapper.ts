@@ -78,10 +78,26 @@ function mapProducts(rawProducts: Array<Record<string, unknown>>, fallbackProduc
           .filter((item) => item.label && item.value)
       : fallback.specs;
 
-    // images: GROQ returns string[] (asset->url), fall back to local paths
     const rawImages = Array.isArray(entry.images)
       ? (entry.images as unknown[]).map((img) => asString(img)).filter(Boolean)
       : [];
+
+    const variants = Array.isArray(entry.variants)
+      ? entry.variants
+          .map((item) => {
+            const row = asRecord(item);
+            const label = asString(row.label);
+            if (!label) return null;
+            return {
+              label,
+              finish: asString(row.finish) || undefined,
+              size: asString(row.size) || undefined,
+              sku: asString(row.sku) || undefined,
+              imageIndex: typeof row.imageIndex === "number" ? row.imageIndex : undefined,
+            };
+          })
+          .filter((item): item is NonNullable<typeof item> => item !== null)
+      : fallback.variants;
 
     return {
       id: asString(entry.id, fallback.id),
@@ -97,6 +113,7 @@ function mapProducts(rawProducts: Array<Record<string, unknown>>, fallbackProduc
       description: asString(entry.description, fallback.description),
       features: asStringArray(entry.features, fallback.features),
       specs,
+      variants,
       tags: asStringArray(entry.tags, fallback.tags),
       images: rawImages.length > 0 ? rawImages : fallback.images,
       referencePageIds: asStringArray(entry.referencePageIds, fallback.referencePageIds),

@@ -10,6 +10,14 @@ export type ProductSpec = {
   value: string;
 };
 
+export type ProductVariant = {
+  label: string;
+  finish?: string;
+  size?: string;
+  sku?: string;
+  imageIndex?: number;
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -24,6 +32,7 @@ export type Product = {
   description: string;
   features: string[];
   specs: ProductSpec[];
+  variants?: ProductVariant[];
   tags: string[];
   images: string[];
   referencePageIds: string[];
@@ -271,19 +280,19 @@ const rawCategories = [
     title: "Fancy Legs",
     subtitle: "Decorative furniture legs",
     summary:
-      "Decorative sofa and furniture legs from 3 inch to 7 inch in chrome, gold, black, and brushed finishes.",
+      "Design-led sofa and furniture legs from 2 inch to 7 inch in brushed gold, matte black, rose gold, and chrome finishes.",
     badge: "New arrivals",
     accent: "#ce6a2c",
     tone: "#fdf0e6",
     family: "hardware" as const,
     cataloguePageIds: ["09", "10", "11"],
     items: [
-      "Chrome leg set",
-      "Gold finish leg",
-      "Matte black leg",
-      "Rose gold corner leg",
-      "Hairpin leg",
-      "Sled base leg",
+      "Y-shape corner leg",
+      "L-shape box corner leg",
+      "Wire fan corner leg",
+      "Cylindrical drum pillar leg",
+      "Ball sphere sofa leg",
+      "Tulip goblet and cabriole leg",
     ],
   },
   {
@@ -291,20 +300,20 @@ const rawCategories = [
     slug: "sofa-legs",
     code: "SL",
     title: "Sofa Legs",
-    subtitle: "Premium metal legs",
+    subtitle: "Premium metal & wood legs",
     summary:
-      "Polished and brushed metal legs in multiple sizes, including Y-shape, tapered, and trumpet designs.",
+      "Load-rated metal and solid-wood sofa legs from 4 inch to 14 inch, including tapered angled, V-shape, trumpet, and brass-tip designs.",
     accent: "#1f8f56",
     tone: "#eaf7ef",
     family: "hardware" as const,
     cataloguePageIds: ["19", "10", "11"],
     items: [
-      "Y-shape sofa leg",
-      "Cross base leg",
-      "Tapered metal leg",
-      "Trumpet leg",
+      "Tapered angled metal leg",
+      "Wooden cone leg with brass tip",
+      "V-shape and hairpin sofa leg",
+      "Trumpet pedestal leg",
+      "X-cross metal sofa leg",
       "Adjustable glide leg",
-      "Brushed finish leg",
     ],
   },
   {
@@ -512,10 +521,112 @@ function buildProductTags(category: Category, brand: string, item: string) {
   return [brand, category.title, item.split(" ").slice(-1)[0] ?? category.code];
 }
 
+const STUDIO_IMAGES: Record<string, string[]> = {
+  "recliners-push-back-frame": [
+    "/products/recliners-push-back-frame/1.jpg",
+    "/products/recliners-push-back-frame/2.jpg",
+    "/products/recliners-push-back-frame/3.jpg",
+    "/products/recliners-push-back-frame/4.jpg",
+  ],
+  "recliners-manual-recliner-mechanism": [
+    "/products/recliners-manual-recliner-mechanism/1.jpg",
+    "/products/recliners-manual-recliner-mechanism/2.jpg",
+    "/products/recliners-manual-recliner-mechanism/3.jpg",
+    "/products/recliners-manual-recliner-mechanism/4.jpg",
+  ],
+  "chairs-frames-swivel-base-plate": [
+    "/products/chairs-frames-swivel-base-plate/1.jpg",
+    "/products/chairs-frames-swivel-base-plate/2.jpg",
+    "/products/chairs-frames-swivel-base-plate/3.jpg",
+    "/products/chairs-frames-swivel-base-plate/4.jpg",
+  ],
+  "fancy-legs-y-shape-corner-leg": [
+    "/products/sofa-legs-y-shape-corner-leg/1.jpg",
+    "/products/sofa-legs-y-shape-corner-leg/2.jpg",
+    "/products/sofa-legs-y-shape-corner-leg/3.jpg",
+    "/products/sofa-legs-y-shape-corner-leg/4.jpg",
+  ],
+};
+
+const PRODUCT_VARIANTS: Record<string, ProductVariant[]> = {
+  "recliners-push-back-frame": [
+    { label: "Standard Manual", finish: "Matte Black Steel", size: "Single Seater", sku: "DTC-RC-PB01" },
+  ],
+  "recliners-manual-recliner-mechanism": [
+    { label: "Handle Release", finish: "Powder-Coated Black", size: "Standard", sku: "DTC-RC-MN01", imageIndex: 0 },
+    { label: "Cable Release", finish: "Powder-Coated Black", size: "Standard", sku: "DTC-RC-MN02", imageIndex: 1 },
+  ],
+  "recliners-wall-hugger-system": [
+    { label: "Single Seater", finish: "Black Steel", size: "Zero-Clearance", sku: "DTC-RC-WH01" },
+    { label: "3-Seater Pair", finish: "Black Steel", size: "Zero-Clearance", sku: "DTC-RC-WH03" },
+  ],
+  "recliner-accessories-dual-motor-set": [
+    { label: "Single Motor", finish: "Black Actuator", size: "24V DC", sku: "DTC-EL-MT01" },
+    { label: "Dual Motor Set", finish: "Black Actuator", size: "24V DC", sku: "DTC-EL-MT02" },
+  ],
+  "recliner-accessories-hand-control-keypad": [
+    { label: "2-Button Oval", finish: "Chrome / Black", size: "Wired", sku: "DTC-EL-KP02" },
+    { label: "5-Button + USB", finish: "Brushed Steel", size: "Wired", sku: "DTC-EL-KP05" },
+  ],
+  "chairs-frames-swivel-base-plate": [
+    { label: "Matte Black Ring", finish: "Matte Black", size: "22 inch", sku: "DTC-FR-SW01", imageIndex: 0 },
+    { label: "Brushed Gold Ring", finish: "Brushed Gold", size: "22 inch", sku: "DTC-FR-SW02" },
+    { label: "Rose Gold Ring", finish: "Rose Gold", size: "22 inch", sku: "DTC-FR-SW03" },
+  ],
+  "fancy-legs-y-shape-corner-leg": [
+    { label: "Brushed Gold · 5\"", finish: "Brushed Gold", size: "5 inch", sku: "DTC-FL-Y05-GLD", imageIndex: 0 },
+    { label: "Matte Black · 5\"", finish: "Matte Black", size: "5 inch", sku: "DTC-FL-Y05-BLK" },
+    { label: "Rose Gold · 6\"", finish: "Rose Gold", size: "6 inch", sku: "DTC-FL-Y06-RGD" },
+    { label: "Chrome · 6\"", finish: "Chrome", size: "6 inch", sku: "DTC-FL-Y06-CRM" },
+  ],
+  "fancy-legs-l-shape-box-corner-leg": [
+    { label: "Gold · 2\"", finish: "Gold", size: "2 inch", sku: "DTC-FL-L02-GLD" },
+    { label: "Gold · 3\"", finish: "Gold", size: "3 inch", sku: "DTC-FL-L03-GLD" },
+    { label: "Matte Black · 3\"", finish: "Matte Black", size: "3 inch", sku: "DTC-FL-L03-BLK" },
+    { label: "Rose Gold · 3\"", finish: "Rose Gold", size: "3 inch", sku: "DTC-FL-L03-RGD" },
+  ],
+  "fancy-legs-wire-fan-corner-leg": [
+    { label: "Matte Black · 5\"", finish: "Matte Black", size: "5 inch", sku: "DTC-FL-WF05-BLK" },
+    { label: "Gold · 6\"", finish: "Gold", size: "6 inch", sku: "DTC-FL-WF06-GLD" },
+    { label: "Rose Gold · 6\"", finish: "Rose Gold", size: "6 inch", sku: "DTC-FL-WF06-RGD" },
+  ],
+  "fancy-legs-cylindrical-drum-pillar-leg": [
+    { label: "Chrome · Model 211", finish: "Chrome", size: "Model 211", sku: "DTC-FL-DR211" },
+    { label: "Fluted Chrome · Model 239", finish: "Chrome", size: "Model 239", sku: "DTC-FL-DR239" },
+    { label: "Rose Gold · Model 281", finish: "Rose Gold", size: "Model 281", sku: "DTC-FL-DR281" },
+  ],
+  "fancy-legs-ball-sphere-sofa-leg": [
+    { label: "Matte Black · 3\"", finish: "Matte Black", size: "3 inch", sku: "DTC-FL-BL03-BLK" },
+    { label: "Polished Gold · 3\"", finish: "Gold", size: "3 inch", sku: "DTC-FL-BL03-GLD" },
+    { label: "Rose Gold · 3\"", finish: "Rose Gold", size: "3 inch", sku: "DTC-FL-BL03-RGD" },
+  ],
+  "sofa-legs-tapered-angled-metal-leg": [
+    { label: "Gold · 6\"", finish: "Gold", size: "6 inch", sku: "DTC-SL-TP06-GLD" },
+    { label: "Black & Gold Tip · 8\"", finish: "Black / Gold", size: "8 inch", sku: "DTC-SL-TP08-BGD" },
+    { label: "Rose Gold · 6\"", finish: "Rose Gold", size: "6 inch", sku: "DTC-SL-TP06-RGD" },
+    { label: "Tall · 10\"–14\"", finish: "Matte Black", size: "10-14 inch", sku: "DTC-SL-TP12-BLK" },
+  ],
+  "sofa-legs-wooden-cone-leg-with-brass-tip": [
+    { label: "Walnut · 4\"", finish: "Walnut / Brass", size: "4 inch", sku: "DTC-SL-WD04-WAL" },
+    { label: "Teak · 6\"", finish: "Teak / Brass", size: "6 inch", sku: "DTC-SL-WD06-TEK" },
+    { label: "Natural Ash · 6\"", finish: "Natural Wood", size: "6 inch", sku: "DTC-SL-WD06-NAT" },
+  ],
+  "springs-staples-80-series-staples": [
+    { label: "80/9 mm Box", finish: "Galvanized", size: "9 mm", sku: "DTC-SS-8009" },
+    { label: "80/12 mm Box", finish: "Galvanized", size: "12 mm", sku: "DTC-SS-8012" },
+    { label: "100/45 Heavy", finish: "Galvanized", size: "45 mm", sku: "DTC-SS-10045" },
+  ],
+  "springs-staples-zig-zag-spring": [
+    { label: "Black · 9 Gauge Roll", finish: "Black Coated", size: "9 Gauge", sku: "DTC-SS-ZZ09B" },
+    { label: "Gold · 9 Gauge Roll", finish: "Gold Coated", size: "9 Gauge", sku: "DTC-SS-ZZ09G" },
+  ],
+};
+
 export const PRODUCTS: Product[] = CATEGORIES.flatMap((category) => {
   const brands = CATEGORY_BRANDS[category.id] ?? [BRANDS[0]];
 
   return category.items.map((item, index) => {
+    const id = `${category.id}-${slugify(item)}`;
     const brand = brands[index % brands.length];
     const referencePageIds = category.cataloguePageIds.length > 2
       ? [
@@ -529,8 +640,13 @@ export const PRODUCTS: Product[] = CATEGORIES.flatMap((category) => {
           category.cataloguePageIds[index % category.cataloguePageIds.length],
         ];
 
+    const variants = PRODUCT_VARIANTS[id];
+    const variantSummary = variants?.length
+      ? ` Available in ${variants.map((v) => v.label).slice(0, 3).join(", ")}.`
+      : "";
+
     return {
-      id: `${category.id}-${slugify(item)}`,
+      id,
       slug: slugify(`${category.id}-${item}`),
       name: item,
       brand,
@@ -539,12 +655,13 @@ export const PRODUCTS: Product[] = CATEGORIES.flatMap((category) => {
       categoryTitle: category.title,
       family: category.family,
       type: category.subtitle,
-      summary: `${item} for ${category.title.toLowerCase()} work, stocked for repeat workshop demand and active replacement cycles.`,
+      summary: `${item} for ${category.title.toLowerCase()} builds.${variantSummary}`,
       description: buildProductDescription(category, item, brand),
       features: buildProductFeatures(category, item, referencePageIds),
       specs: buildProductSpecs(category, brand, referencePageIds),
+      variants,
       tags: buildProductTags(category, brand, item),
-      images: rotateImages(referencePageIds, index),
+      images: STUDIO_IMAGES[id] ?? rotateImages(referencePageIds, index),
       referencePageIds,
     };
   });

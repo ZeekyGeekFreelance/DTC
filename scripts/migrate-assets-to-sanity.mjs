@@ -46,6 +46,7 @@ const client = createClient({ projectId, dataset, apiVersion, token, useCdn: fal
 
 const MANIFEST_PATH  = path.resolve(process.cwd(), "src/cms/asset-manifest.json");
 const CATALOGUE_DIR  = path.resolve(process.cwd(), "public/catalogue");
+const PRODUCTS_DIR   = path.resolve(process.cwd(), "public/products");
 const PUBLIC_DIR     = path.resolve(process.cwd(), "public");
 
 // ── Read existing manifest ────────────────────────────────────────────────────
@@ -74,6 +75,23 @@ async function collectAssets() {
     const publicPath   = `/catalogue/${file}`;
     assets.push({ absolutePath, publicPath });
   }
+
+  // Per-product 4-angle studio images under public/products/<slug>/1..4.jpg
+  try {
+    const entries = await fs.readdir(PRODUCTS_DIR, { withFileTypes: true });
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      if (!entry.isDirectory()) continue;
+      const subDir = path.join(PRODUCTS_DIR, entry.name);
+      const files = await fs.readdir(subDir);
+      for (const file of files.sort()) {
+        if (!/\.(jpg|jpeg|png|webp)$/i.test(file)) continue;
+        assets.push({
+          absolutePath: path.join(subDir, file),
+          publicPath: `/products/${entry.name}/${file}`,
+        });
+      }
+    }
+  } catch { /* ignore if missing */ }
 
   return assets;
 }

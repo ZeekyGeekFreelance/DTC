@@ -141,6 +141,28 @@ export default defineType({
       group: "content",
       validation: (R) => R.required().min(1),
     }),
+    defineField({
+      name: "variants",
+      title: "Variants (Finish / Size)",
+      description: "Optional finishes, heights, or specs selectable on the product page (e.g. Gold · 6 inch).",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({ name: "label", title: "Variant Label", type: "string", validation: (R) => R.required() }),
+            defineField({ name: "finish", title: "Finish / Color", type: "string" }),
+            defineField({ name: "size", title: "Size / Spec", type: "string" }),
+            defineField({ name: "sku", title: "Variant SKU", type: "string" }),
+            defineField({ name: "imageIndex", title: "Gallery Image Index (0-based)", type: "number" }),
+          ],
+          preview: {
+            select: { title: "label", subtitle: "sku" },
+          },
+        }),
+      ],
+      group: "inventory",
+    }),
 
     // ── Settings ──────────────────────────────────────────────────────────
     defineField({
