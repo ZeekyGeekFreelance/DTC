@@ -138,5 +138,145 @@
     "sanityAssetId": "image-64547298c76ff387763341204614b37deb0d4024-992x1403-jpg",
     "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/64547298c76ff387763341204614b37deb0d4024-992x1403.jpg",
     "filename": "page-019.jpg"
+  },
+  "/products/chairs-frames-swivel-base-plate/1.jpg": {
+    "publicPath": "/products/chairs-frames-swivel-base-plate/1.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/chairs-frames-swivel-base-plate/1.jpg",
+    "sanityAssetId": "image-867ec0d885a72e38b630c3fee92639e6fbbb2ba1-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/867ec0d885a72e38b630c3fee92639e6fbbb2ba1-768x512.jpg",
+    "filename": "1.jpg"
+  },
+  "/products/chairs-frames-swivel-base-plate/2.jpg": {
+    "publicPath": "/products/chairs-frames-swivel-base-plate/2.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/chairs-frames-swivel-base-plate/2.jpg",
+    "sanityAssetId": "image-35549f935cfefbf6b6a3d03ae8375eedbb54b657-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/35549f935cfefbf6b6a3d03ae8375eedbb54b657-768x512.jpg",
+    "filename": "2.jpg"
+  },
+  "/products/chairs-frames-swivel-base-plate/3.jpg": {
+    "publicPath": "/products/chairs-frames-swivel-base-plate/3.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/chairs-frames-swivel-base-plate/3.jpg",
+    "sanityAssetId": "image-046969dc59d48ebaa4f7f0749c70cbc4a5b8298c-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/046969dc59d48ebaa4f7f0749c70cbc4a5b8298c-768x512.jpg",
+    "filename": "3.jpg"
+  },
+  "/products/chairs-frames-swivel-base-plate/4.jpg": {
+    "publicPath": "/products/chairs-frames-swivel-base-plate/4.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/chairs-frames-swivel-base-plate/4.jpg",
+    "sanityAssetId": "image-98ed6e5928b868d8f563ed486ecf596f3ab95637-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/98ed6e5928b868d8f563ed486ecf596f3ab95637-768x512.jpg",
+    "filename": "4.jpg"
+  },
+  "/products/recliners-manual-recliner-mechanism/1.jpg": {
+    "publicPath": "/products/recliners-manual-recliner-mechanism/1.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-manual-recliner-mechanism/1.jpg",
+    "sanityAssetId": "image-623a98cefb342d773a9721fce9e9c80b656383b0-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/623a98cefb342d773a9721fce9e9c80b656383b0-768x512.jpg",
+    "filename": "1.jpg"
+  },
+  "/products/recliners-manual-recliner-mechanism/2.jpg": {
+    "publicPath": "/products/recliners-manual-recliner-mechanism/2.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-manual-recliner-mechanism/2.jpg",
+    "sanityAssetId": "image-468748b64a6dfbc791149070509d173bee30fa10-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/468748b64a6dfbc791149070509d173bee30fa10-768x512.jpg",
+    "filename": "2.jpg"
+  },
+  "/products/recliners-manual-recliner-mechanism/3.jpg": {
+    "publicPath": "/products/recliners-manual-recliner-mechanism/3.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-manual-recliner-mechanism/3.jpg",
+    "sanityAssetId": "image-4f3c28b22b1ef9a1bcefb2ed533eaee60ef58a00-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/4f3c28b22b1ef9a1bcefb2ed533eaee60ef58a00-768x512.jpg",
+    "filename": "3.jpg"
+  },
+  "/products/recliners-manual-recliner-mechanism/4.jpg": {
+    "publicPath": "/products/recliners-manual-recliner-mechanism/4.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-manual-recliner-mechanism/4.jpg",
+    "sanityAssetId": "image-f3a766533e40affb7128a2593981a7263e00bcf5-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/f3a766533e40affb7128a2593981a7263e00bcf5-768x512.jpg",
+    "filename": "4.jpg"
+  },
+  "/products/recliners-push-back-frame/1.jpg": {
+    "publicPath": "/products/recliners-push-back-frame/1.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-push-back-frame/1.jpg",
+    "sanityAssetId": "image-f13bfa5948a70ae73e118bb097fc05741f03f275-771x514-png",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/f13bfa5948a70ae73e118bb097fc05741f03f275-771x514.png",
+    "filename": "1.jpg"
+  },
+  "/products/recliners-push-back-frame/2.jpg": {
+    "publicPath": "/products/recliners-push-back-frame/2.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-push-back-frame/2.jpg",
+    "sanityAssetId": "image-435d63a29c40d3f9c0ad4712944f051fb9df5790-771x514-png",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/435d63a29c40d3f9c0ad4712944f051fb9df5790-771x514.png",
+    "filename": "2.jpg"
+  },
+  "/products/recliners-push-back-frame/3.jpg": {
+    "publicPath": "/products/recliners-push-back-frame/3.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-push-back-frame/3.jpg",
+    "sanityAssetId": "image-b620f9d56f46fb514fcd12a6f65cfcc46a247516-763x511-png",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/b620f9d56f46fb514fcd12a6f65cfcc46a247516-763x511.png",
+    "filename": "3.jpg"
+  },
+  "/products/recliners-push-back-frame/4.jpg": {
+    "publicPath": "/products/recliners-push-back-frame/4.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-push-back-frame/4.jpg",
+    "sanityAssetId": "image-ed5b7714704c4cb569622a32834092d052849703-767x514-png",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/ed5b7714704c4cb569622a32834092d052849703-767x514.png",
+    "filename": "4.jpg"
+  },
+  "/products/recliners-wall-hugger-system/1.jpg": {
+    "publicPath": "/products/recliners-wall-hugger-system/1.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-wall-hugger-system/1.jpg",
+    "sanityAssetId": "image-7ecdad15ee23c0b2a5c6af36a07dd4265916588f-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/7ecdad15ee23c0b2a5c6af36a07dd4265916588f-768x512.jpg",
+    "filename": "1.jpg"
+  },
+  "/products/recliners-wall-hugger-system/2.jpg": {
+    "publicPath": "/products/recliners-wall-hugger-system/2.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-wall-hugger-system/2.jpg",
+    "sanityAssetId": "image-4d49ca2562d7d74ce7b8939ef46acbb33280687b-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/4d49ca2562d7d74ce7b8939ef46acbb33280687b-768x512.jpg",
+    "filename": "2.jpg"
+  },
+  "/products/recliners-wall-hugger-system/3.jpg": {
+    "publicPath": "/products/recliners-wall-hugger-system/3.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-wall-hugger-system/3.jpg",
+    "sanityAssetId": "image-fa48af8e159b5059424707b10e8ac58ddd15cfff-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/fa48af8e159b5059424707b10e8ac58ddd15cfff-768x512.jpg",
+    "filename": "3.jpg"
+  },
+  "/products/recliners-wall-hugger-system/4.jpg": {
+    "publicPath": "/products/recliners-wall-hugger-system/4.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/recliners-wall-hugger-system/4.jpg",
+    "sanityAssetId": "image-1e0c4a565001e9545eef8e7d3ed9cc550564db1c-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/1e0c4a565001e9545eef8e7d3ed9cc550564db1c-768x512.jpg",
+    "filename": "4.jpg"
+  },
+  "/products/sofa-legs-y-shape-corner-leg/1.jpg": {
+    "publicPath": "/products/sofa-legs-y-shape-corner-leg/1.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/sofa-legs-y-shape-corner-leg/1.jpg",
+    "sanityAssetId": "image-8bb16cf18046f74455089120e7dae8e3bf5d1453-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/8bb16cf18046f74455089120e7dae8e3bf5d1453-768x512.jpg",
+    "filename": "1.jpg"
+  },
+  "/products/sofa-legs-y-shape-corner-leg/2.jpg": {
+    "publicPath": "/products/sofa-legs-y-shape-corner-leg/2.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/sofa-legs-y-shape-corner-leg/2.jpg",
+    "sanityAssetId": "image-253ee2f4efec2bc826d0e68d9c028bcbf5f23e33-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/253ee2f4efec2bc826d0e68d9c028bcbf5f23e33-768x512.jpg",
+    "filename": "2.jpg"
+  },
+  "/products/sofa-legs-y-shape-corner-leg/3.jpg": {
+    "publicPath": "/products/sofa-legs-y-shape-corner-leg/3.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/sofa-legs-y-shape-corner-leg/3.jpg",
+    "sanityAssetId": "image-3bbb360739a4c5f9defba6a637258705a34fe4d0-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/3bbb360739a4c5f9defba6a637258705a34fe4d0-768x512.jpg",
+    "filename": "3.jpg"
+  },
+  "/products/sofa-legs-y-shape-corner-leg/4.jpg": {
+    "publicPath": "/products/sofa-legs-y-shape-corner-leg/4.jpg",
+    "absolutePath": "Z:/SHOP_CLI/CLIENTS PROJ/DharamdasTrading/public/products/sofa-legs-y-shape-corner-leg/4.jpg",
+    "sanityAssetId": "image-f089e063ff4fcf4512b901e37ba21c9a127d4b58-768x512-jpg",
+    "sanityAssetUrl": "https://cdn.sanity.io/images/6oql706x/production/f089e063ff4fcf4512b901e37ba21c9a127d4b58-768x512.jpg",
+    "filename": "4.jpg"
   }
 }

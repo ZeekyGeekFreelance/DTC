@@ -3,12 +3,12 @@
 // Do not edit manually. Re-run `npm run cms:pull` after CMS changes.
 
 export const syncedContentMeta = {
-  "syncedAt": "2026-11-29T08:12:12.413Z",
+  "syncedAt": "2026-11-30T13:41:21.620Z",
   "source": "sanity",
   "projectId": "6oql706x",
   "dataset": "production",
   "categoriesCount": 12,
-  "productsCount": 74
+  "productsCount": 85
 };
 
 export const syncedSiteSettings = {
@@ -23,7 +23,7 @@ export const syncedSiteSettings = {
   "aboutModelTitle": "Three supply roles that shape the business.",
   "aboutPrimaryCtaLabel": "Explore products",
   "aboutSecondaryCtaLabel": "Contact the team",
-  "brandLogoUrl": "https://cdn.sanity.io/images/6oql706x/production/c3f67b9aaccb099bcaf7b6e581fde2bc6038bdd5-699x714.jpg",
+  "brandLogoUrl": null,
   "brandName": "Dharamdas Trading Company",
   "brandShortName": "DTC",
   "brandSupportLabel": "Dharamdas Fancy Centre",
@@ -226,8 +226,8 @@ export const syncedSiteSettings = {
   "homeFeaturedProductsEyebrow": "Featured products",
   "homeFeaturedProductsTitle": "Selected stock highlights.",
   "homeFeaturedRangesDescription": "Quick visual access to recliners, leg collections, trims, and workshop essentials.",
-  "homeFeaturedRangesEyebrow": "Featured ranges:",
-  "homeFeaturedRangesTitle": "Core ranges buyers check first",
+  "homeFeaturedRangesEyebrow": "Featured ranges",
+  "homeFeaturedRangesTitle": "Core ranges buyers check first.",
   "homeWhyDescription": "Dharamdas Trading Company supports repeat buying, replacement needs, and project-led sourcing across sofa hardware and upholstery supplies.",
   "homeWhyEyebrow": "Why Dharamdas Trading Company",
   "homeWhyTitle": "A supply partner built around workshop demand.",
@@ -320,28 +320,28 @@ export const syncedSiteSettings = {
   ],
   "ssFeaturedProducts": [
     {
-      "id": "product-recliners-push-back-frame"
+      "id": "recliners-push-back-frame"
     },
     {
-      "id": "product-recliners-manual-recliner-mechanism"
+      "id": "recliners-manual-recliner-mechanism"
     },
     {
-      "id": "product-recliners-wall-hugger-system"
+      "id": "recliners-wall-hugger-system"
     },
     {
-      "id": "product-recliners-cup-holder-insert"
+      "id": "recliners-cup-holder-insert"
     },
     {
-      "id": "product-recliners-headrest-bracket"
+      "id": "recliners-headrest-bracket"
     },
     {
-      "id": "product-recliners-footrest-assembly"
+      "id": "recliners-footrest-assembly"
     },
     {
-      "id": "product-fancy-legs-chrome-leg-set"
+      "id": "fancy-legs-y-shape-corner-leg"
     },
     {
-      "id": "product-fancy-legs-gold-finish-leg"
+      "id": "fancy-legs-l-shape-box-corner-leg"
     }
   ],
   "stats": [
@@ -404,7 +404,7 @@ export const syncedFeaturedRanges = {
   ],
   "description": "Quick visual access to recliners, leg collections, trims, and workshop essentials.",
   "eyebrow": "Featured ranges",
-  "title": "Core ranges buyers check first"
+  "title": "Core ranges buyers check first."
 };
 
 export const syncedFeaturedProducts = {
@@ -412,28 +412,28 @@ export const syncedFeaturedProducts = {
   "eyebrow": "Featured products",
   "productIds": [
     {
-      "id": "product-recliners-push-back-frame"
+      "id": "recliners-push-back-frame"
     },
     {
-      "id": "product-recliners-manual-recliner-mechanism"
+      "id": "recliners-manual-recliner-mechanism"
     },
     {
-      "id": "product-recliners-wall-hugger-system"
+      "id": "recliners-wall-hugger-system"
     },
     {
-      "id": "product-recliners-cup-holder-insert"
+      "id": "recliners-cup-holder-insert"
     },
     {
-      "id": "product-recliners-headrest-bracket"
+      "id": "recliners-headrest-bracket"
     },
     {
-      "id": "product-recliners-footrest-assembly"
+      "id": "recliners-footrest-assembly"
     },
     {
-      "id": "product-fancy-legs-chrome-leg-set"
+      "id": "fancy-legs-y-shape-corner-leg"
     },
     {
-      "id": "product-fancy-legs-gold-finish-leg"
+      "id": "fancy-legs-l-shape-box-corner-leg"
     }
   ],
   "title": "Selected stock highlights."
@@ -543,16 +543,16 @@ export const syncedCategories = [
     "family": "hardware",
     "id": "fancy-legs",
     "items": [
-      "Chrome leg set",
-      "Gold finish leg",
-      "Matte black leg",
-      "Rose gold corner leg",
-      "Hairpin leg",
-      "Sled base leg"
+      "Y-shape corner leg",
+      "L-shape box corner leg",
+      "Wire fan corner leg",
+      "Cylindrical drum pillar leg",
+      "Ball sphere sofa leg",
+      "Tulip goblet and cabriole leg"
     ],
     "slug": "fancy-legs",
     "subtitle": "Decorative furniture legs",
-    "summary": "Decorative sofa and furniture legs from 3 inch to 7 inch in chrome, gold, black, and brushed finishes.",
+    "summary": "Design-led sofa and furniture legs from 2 inch to 7 inch in brushed gold, matte black, rose gold, and chrome finishes.",
     "title": "Fancy Legs",
     "tone": "#fdf0e6"
   },
@@ -568,16 +568,16 @@ export const syncedCategories = [
     "family": "hardware",
     "id": "sofa-legs",
     "items": [
-      "Y-shape sofa leg",
-      "Cross base leg",
-      "Tapered metal leg",
-      "Trumpet leg",
-      "Adjustable glide leg",
-      "Brushed finish leg"
+      "Tapered angled metal leg",
+      "Wooden cone leg with brass tip",
+      "V-shape and hairpin sofa leg",
+      "Trumpet pedestal leg",
+      "X-cross metal sofa leg",
+      "Adjustable glide leg"
     ],
     "slug": "sofa-legs",
-    "subtitle": "Premium metal legs",
-    "summary": "Polished and brushed metal legs in multiple sizes, including Y-shape, tapered, and trumpet designs.",
+    "subtitle": "Premium metal & wood legs",
+    "summary": "Load-rated metal and solid-wood sofa legs from 4 inch to 14 inch, including tapered angled, V-shape, trumpet, and brass-tip designs.",
     "title": "Sofa Legs",
     "tone": "#eaf7ef"
   },
@@ -765,12 +765,11 @@ export const syncedProducts = [
       "Referenced across catalogue pages 02, 03, 04.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliners-push-back-frame",
+    "id": "recliners-push-back-frame",
     "images": [
-      "https://cdn.sanity.io/images/6oql706x/production/50e522962573a9010675ceac7bc8ccc0ad2cc01c-771x514.png",
-      "https://cdn.sanity.io/images/6oql706x/production/b90155f1a5a581b229dda4f7f5a303479a90e4a7-771x514.png",
-      "https://cdn.sanity.io/images/6oql706x/production/2fda707f570393b6b37398d90a01418fdfbc232d-763x511.png",
-      "https://cdn.sanity.io/images/6oql706x/production/54d709c2c9d5478d765bbf117a1a5a3d35342d4b-767x514.png"
+      "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg"
     ],
     "name": "Push-back frame",
     "referencePageIds": [
@@ -778,7 +777,7 @@ export const syncedProducts = [
       "03",
       "04"
     ],
-    "slug": "product-recliners-push-back-frame",
+    "slug": "recliners-push-back-frame",
     "specs": [
       {
         "label": "Range",
@@ -805,7 +804,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Push-back frame for recliners work, stocked for repeat workshop demand.",
+    "summary": "Push-back frame for recliners builds. Available in Standard Manual.",
     "tags": [
       "Miles",
       "Recliners",
@@ -825,11 +824,12 @@ export const syncedProducts = [
       "Referenced across catalogue pages 03, 04, 02.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliners-manual-recliner-mechanism",
+    "id": "recliners-manual-recliner-mechanism",
     "images": [
-      "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg"
+      "https://cdn.sanity.io/images/6oql706x/production/623a98cefb342d773a9721fce9e9c80b656383b0-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/468748b64a6dfbc791149070509d173bee30fa10-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/4f3c28b22b1ef9a1bcefb2ed533eaee60ef58a00-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/f3a766533e40affb7128a2593981a7263e00bcf5-768x512.jpg"
     ],
     "name": "Manual recliner mechanism",
     "referencePageIds": [
@@ -837,7 +837,7 @@ export const syncedProducts = [
       "04",
       "02"
     ],
-    "slug": "product-recliners-manual-recliner-mechanism",
+    "slug": "recliners-manual-recliner-mechanism",
     "specs": [
       {
         "label": "Range",
@@ -864,7 +864,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Manual recliner mechanism for recliners work, stocked for repeat workshop demand.",
+    "summary": "Manual recliner mechanism for recliners builds. Available in Handle Release, Cable Release.",
     "tags": [
       "Veer",
       "Recliners",
@@ -884,11 +884,12 @@ export const syncedProducts = [
       "Referenced across catalogue pages 04, 02, 03.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliners-wall-hugger-system",
+    "id": "recliners-wall-hugger-system",
     "images": [
-      "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg"
+      "https://cdn.sanity.io/images/6oql706x/production/7ecdad15ee23c0b2a5c6af36a07dd4265916588f-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/4d49ca2562d7d74ce7b8939ef46acbb33280687b-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/fa48af8e159b5059424707b10e8ac58ddd15cfff-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/1e0c4a565001e9545eef8e7d3ed9cc550564db1c-768x512.jpg"
     ],
     "name": "Wall hugger system",
     "referencePageIds": [
@@ -896,7 +897,7 @@ export const syncedProducts = [
       "02",
       "03"
     ],
-    "slug": "product-recliners-wall-hugger-system",
+    "slug": "recliners-wall-hugger-system",
     "specs": [
       {
         "label": "Range",
@@ -923,7 +924,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Wall hugger system for recliners work, stocked for repeat workshop demand.",
+    "summary": "Wall hugger system for recliners builds. Available in Single Seater, 3-Seater Pair.",
     "tags": [
       "Rapid",
       "Recliners",
@@ -943,7 +944,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 02, 03, 04.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliners-cup-holder-insert",
+    "id": "recliners-cup-holder-insert",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
@@ -955,7 +956,7 @@ export const syncedProducts = [
       "03",
       "04"
     ],
-    "slug": "product-recliners-cup-holder-insert",
+    "slug": "recliners-cup-holder-insert",
     "specs": [
       {
         "label": "Range",
@@ -982,7 +983,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Cup holder insert for recliners work, stocked for repeat workshop demand.",
+    "summary": "Cup holder insert for recliners builds.",
     "tags": [
       "Miles",
       "Recliners",
@@ -1002,7 +1003,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 03, 04, 02.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliners-headrest-bracket",
+    "id": "recliners-headrest-bracket",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
@@ -1014,7 +1015,7 @@ export const syncedProducts = [
       "04",
       "02"
     ],
-    "slug": "product-recliners-headrest-bracket",
+    "slug": "recliners-headrest-bracket",
     "specs": [
       {
         "label": "Range",
@@ -1041,7 +1042,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Headrest bracket for recliners work, stocked for repeat workshop demand.",
+    "summary": "Headrest bracket for recliners builds.",
     "tags": [
       "Veer",
       "Recliners",
@@ -1061,7 +1062,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 04, 02, 03.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliners-footrest-assembly",
+    "id": "recliners-footrest-assembly",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/09ac0cb53238317c7fd4c23689d640926e81253a-992x1403.jpg",
@@ -1073,7 +1074,7 @@ export const syncedProducts = [
       "02",
       "03"
     ],
-    "slug": "product-recliners-footrest-assembly",
+    "slug": "recliners-footrest-assembly",
     "specs": [
       {
         "label": "Range",
@@ -1100,7 +1101,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Footrest assembly for recliners work, stocked for repeat workshop demand.",
+    "summary": "Footrest assembly for recliners builds.",
     "tags": [
       "Rapid",
       "Recliners",
@@ -1120,7 +1121,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 03, 04, 18.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliner-accessories-dual-motor-set",
+    "id": "recliner-accessories-dual-motor-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
@@ -1132,7 +1133,7 @@ export const syncedProducts = [
       "04",
       "18"
     ],
-    "slug": "product-recliner-accessories-dual-motor-set",
+    "slug": "recliner-accessories-dual-motor-set",
     "specs": [
       {
         "label": "Range",
@@ -1159,7 +1160,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Dual motor set for recliner accessories work, stocked for repeat workshop demand.",
+    "summary": "Dual motor set for recliner accessories builds.",
     "tags": [
       "Miles",
       "Recliner Accessories",
@@ -1179,7 +1180,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 04, 18, 03.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliner-accessories-hand-control-keypad",
+    "id": "recliner-accessories-hand-control-keypad",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
@@ -1191,7 +1192,7 @@ export const syncedProducts = [
       "18",
       "03"
     ],
-    "slug": "product-recliner-accessories-hand-control-keypad",
+    "slug": "recliner-accessories-hand-control-keypad",
     "specs": [
       {
         "label": "Range",
@@ -1218,7 +1219,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Hand control keypad for recliner accessories work, stocked for repeat workshop demand.",
+    "summary": "Hand control keypad for recliner accessories builds.",
     "tags": [
       "Rapid",
       "Recliner Accessories",
@@ -1238,7 +1239,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 18, 03, 04.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliner-accessories-usb-charging-port",
+    "id": "recliner-accessories-usb-charging-port",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
@@ -1250,7 +1251,7 @@ export const syncedProducts = [
       "03",
       "04"
     ],
-    "slug": "product-recliner-accessories-usb-charging-port",
+    "slug": "recliner-accessories-usb-charging-port",
     "specs": [
       {
         "label": "Range",
@@ -1277,7 +1278,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "USB charging port for recliner accessories work, stocked for repeat workshop demand.",
+    "summary": "USB charging port for recliner accessories builds.",
     "tags": [
       "Veer",
       "Recliner Accessories",
@@ -1297,7 +1298,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 03, 04, 18.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliner-accessories-control-box-unit",
+    "id": "recliner-accessories-control-box-unit",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
@@ -1309,7 +1310,7 @@ export const syncedProducts = [
       "04",
       "18"
     ],
-    "slug": "product-recliner-accessories-control-box-unit",
+    "slug": "recliner-accessories-control-box-unit",
     "specs": [
       {
         "label": "Range",
@@ -1336,7 +1337,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Control box unit for recliner accessories work, stocked for repeat workshop demand.",
+    "summary": "Control box unit for recliner accessories builds.",
     "tags": [
       "Miles",
       "Recliner Accessories",
@@ -1356,7 +1357,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 04, 18, 03.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliner-accessories-wireless-remote-receiver",
+    "id": "recliner-accessories-wireless-remote-receiver",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e9c55a98444fce6fbf958efd4cec3ede443b439b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
@@ -1368,7 +1369,7 @@ export const syncedProducts = [
       "18",
       "03"
     ],
-    "slug": "product-recliner-accessories-wireless-remote-receiver",
+    "slug": "recliner-accessories-wireless-remote-receiver",
     "specs": [
       {
         "label": "Range",
@@ -1395,7 +1396,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Wireless remote receiver for recliner accessories work, stocked for repeat workshop demand.",
+    "summary": "Wireless remote receiver for recliner accessories builds.",
     "tags": [
       "Rapid",
       "Recliner Accessories",
@@ -1415,7 +1416,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 18, 03, 04.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-recliner-accessories-led-cup-holder-light",
+    "id": "recliner-accessories-led-cup-holder-light",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/9b45504ed6be5a4c9ded0b23013d66b9cd9ee259-992x1403.jpg",
@@ -1427,7 +1428,7 @@ export const syncedProducts = [
       "03",
       "04"
     ],
-    "slug": "product-recliner-accessories-led-cup-holder-light",
+    "slug": "recliner-accessories-led-cup-holder-light",
     "specs": [
       {
         "label": "Range",
@@ -1454,7 +1455,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "LED cup holder light for recliner accessories work, stocked for repeat workshop demand.",
+    "summary": "LED cup holder light for recliner accessories builds.",
     "tags": [
       "Veer",
       "Recliner Accessories",
@@ -1474,11 +1475,12 @@ export const syncedProducts = [
       "Referenced across catalogue pages 05, 06, 05.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-chairs-frames-swivel-base-plate",
+    "id": "chairs-frames-swivel-base-plate",
     "images": [
-      "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
-      "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg"
+      "https://cdn.sanity.io/images/6oql706x/production/867ec0d885a72e38b630c3fee92639e6fbbb2ba1-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/35549f935cfefbf6b6a3d03ae8375eedbb54b657-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/046969dc59d48ebaa4f7f0749c70cbc4a5b8298c-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/98ed6e5928b868d8f563ed486ecf596f3ab95637-768x512.jpg"
     ],
     "name": "Swivel base plate",
     "referencePageIds": [
@@ -1486,7 +1488,7 @@ export const syncedProducts = [
       "06",
       "05"
     ],
-    "slug": "product-chairs-frames-swivel-base-plate",
+    "slug": "chairs-frames-swivel-base-plate",
     "specs": [
       {
         "label": "Range",
@@ -1513,7 +1515,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Swivel base plate for chairs and frames work, stocked for repeat workshop demand.",
+    "summary": "Swivel base plate for chairs and frames builds. Available in Matte Black Ring, Brushed Gold Ring, Rose Gold Ring.",
     "tags": [
       "Miles",
       "Chairs and Frames",
@@ -1533,7 +1535,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 06, 05, 06.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-chairs-frames-chair-shell-frame",
+    "id": "chairs-frames-chair-shell-frame",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
@@ -1545,7 +1547,7 @@ export const syncedProducts = [
       "05",
       "06"
     ],
-    "slug": "product-chairs-frames-chair-shell-frame",
+    "slug": "chairs-frames-chair-shell-frame",
     "specs": [
       {
         "label": "Range",
@@ -1572,7 +1574,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Chair shell frame for chairs and frames work, stocked for repeat workshop demand.",
+    "summary": "Chair shell frame for chairs and frames builds.",
     "tags": [
       "Veer",
       "Chairs and Frames",
@@ -1592,7 +1594,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 05, 06, 05.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-chairs-frames-ottoman-base-frame",
+    "id": "chairs-frames-ottoman-base-frame",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
@@ -1604,7 +1606,7 @@ export const syncedProducts = [
       "06",
       "05"
     ],
-    "slug": "product-chairs-frames-ottoman-base-frame",
+    "slug": "chairs-frames-ottoman-base-frame",
     "specs": [
       {
         "label": "Range",
@@ -1631,7 +1633,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Ottoman base frame for chairs and frames work, stocked for repeat workshop demand.",
+    "summary": "Ottoman base frame for chairs and frames builds.",
     "tags": [
       "Rapid",
       "Chairs and Frames",
@@ -1651,7 +1653,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 06, 05, 06.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-chairs-frames-rotation-disc",
+    "id": "chairs-frames-rotation-disc",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
@@ -1663,7 +1665,7 @@ export const syncedProducts = [
       "05",
       "06"
     ],
-    "slug": "product-chairs-frames-rotation-disc",
+    "slug": "chairs-frames-rotation-disc",
     "specs": [
       {
         "label": "Range",
@@ -1690,7 +1692,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Rotation disc for chairs and frames work, stocked for repeat workshop demand.",
+    "summary": "Rotation disc for chairs and frames builds.",
     "tags": [
       "Miles",
       "Chairs and Frames",
@@ -1710,7 +1712,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 05, 06, 05.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-chairs-frames-frame-connector-set",
+    "id": "chairs-frames-frame-connector-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
@@ -1722,7 +1724,7 @@ export const syncedProducts = [
       "06",
       "05"
     ],
-    "slug": "product-chairs-frames-frame-connector-set",
+    "slug": "chairs-frames-frame-connector-set",
     "specs": [
       {
         "label": "Range",
@@ -1749,7 +1751,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Frame connector set for chairs and frames work, stocked for repeat workshop demand.",
+    "summary": "Frame connector set for chairs and frames builds.",
     "tags": [
       "Veer",
       "Chairs and Frames",
@@ -1769,7 +1771,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 06, 05, 06.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-chairs-frames-back-support-assembly",
+    "id": "chairs-frames-back-support-assembly",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/cfc70dda8cde55f478fd7c1ea5f13e621bd5772a-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/64016a12d4a271de2b307c3a2f269c862e32c197-992x1403.jpg",
@@ -1781,7 +1783,7 @@ export const syncedProducts = [
       "05",
       "06"
     ],
-    "slug": "product-chairs-frames-back-support-assembly",
+    "slug": "chairs-frames-back-support-assembly",
     "specs": [
       {
         "label": "Range",
@@ -1808,13 +1810,73 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Back support assembly for chairs and frames work, stocked for repeat workshop demand.",
+    "summary": "Back support assembly for chairs and frames builds.",
     "tags": [
       "Rapid",
       "Chairs and Frames",
       "assembly"
     ],
     "type": "Structural components"
+  },
+  {
+    "badge": "New arrivals",
+    "brand": "Veer",
+    "categoryId": "fancy-legs",
+    "categoryTitle": "Fancy Legs",
+    "description": "Y-shape corner leg from the Fancy Legs range, supplied through Veer for decorative furniture legs work.",
+    "family": "hardware",
+    "features": [
+      "Y-shape corner leg suited to decorative furniture legs work.",
+      "Referenced across catalogue pages 09, 10, 11.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "fancy-legs-y-shape-corner-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/8bb16cf18046f74455089120e7dae8e3bf5d1453-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/253ee2f4efec2bc826d0e68d9c028bcbf5f23e33-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/3bbb360739a4c5f9defba6a637258705a34fe4d0-768x512.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/f089e063ff4fcf4512b901e37ba21c9a127d4b58-768x512.jpg"
+    ],
+    "name": "Y-shape corner leg",
+    "referencePageIds": [
+      "09",
+      "10",
+      "11"
+    ],
+    "slug": "fancy-legs-y-shape-corner-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Fancy Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Veer"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "09, 10, 11"
+      },
+      {
+        "label": "Application",
+        "value": "Decorative furniture legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Y-shape corner leg for fancy legs builds. Available in Brushed Gold · 5\", Matte Black · 5\", Rose Gold · 6\".",
+    "tags": [
+      "Veer",
+      "Fancy Legs",
+      "leg"
+    ],
+    "type": "Decorative furniture legs"
   },
   {
     "badge": "New arrivals",
@@ -1872,6 +1934,65 @@ export const syncedProducts = [
       "Veer",
       "Fancy Legs",
       "set"
+    ],
+    "type": "Decorative furniture legs"
+  },
+  {
+    "badge": "",
+    "brand": "Rapid",
+    "categoryId": "fancy-legs",
+    "categoryTitle": "Fancy Legs",
+    "description": "L-shape box corner leg from the Fancy Legs range, supplied through Rapid for decorative furniture legs work.",
+    "family": "hardware",
+    "features": [
+      "L-shape box corner leg suited to decorative furniture legs work.",
+      "Referenced across catalogue pages 10, 11, 09.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "fancy-legs-l-shape-box-corner-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg"
+    ],
+    "name": "L-shape box corner leg",
+    "referencePageIds": [
+      "10",
+      "11",
+      "09"
+    ],
+    "slug": "fancy-legs-l-shape-box-corner-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Fancy Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Rapid"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "10, 11, 09"
+      },
+      {
+        "label": "Application",
+        "value": "Decorative furniture legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "L-shape box corner leg for fancy legs builds. Available in Gold · 2\", Gold · 3\", Matte Black · 3\".",
+    "tags": [
+      "Rapid",
+      "Fancy Legs",
+      "leg"
     ],
     "type": "Decorative furniture legs"
   },
@@ -2000,6 +2121,65 @@ export const syncedProducts = [
     "brand": "Miles",
     "categoryId": "fancy-legs",
     "categoryTitle": "Fancy Legs",
+    "description": "Wire fan corner leg from the Fancy Legs range, supplied through Miles for decorative furniture legs work.",
+    "family": "hardware",
+    "features": [
+      "Wire fan corner leg suited to decorative furniture legs work.",
+      "Referenced across catalogue pages 11, 09, 10.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "fancy-legs-wire-fan-corner-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg"
+    ],
+    "name": "Wire fan corner leg",
+    "referencePageIds": [
+      "11",
+      "09",
+      "10"
+    ],
+    "slug": "fancy-legs-wire-fan-corner-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Fancy Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Miles"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "11, 09, 10"
+      },
+      {
+        "label": "Application",
+        "value": "Decorative furniture legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Wire fan corner leg for fancy legs builds.",
+    "tags": [
+      "Miles",
+      "Fancy Legs",
+      "leg"
+    ],
+    "type": "Decorative furniture legs"
+  },
+  {
+    "badge": "",
+    "brand": "Miles",
+    "categoryId": "fancy-legs",
+    "categoryTitle": "Fancy Legs",
     "description": "Matte black leg from the Fancy Legs range, supplied through Miles for decorative furniture legs work.",
     "family": "hardware",
     "features": [
@@ -2118,6 +2298,65 @@ export const syncedProducts = [
     "brand": "Veer",
     "categoryId": "fancy-legs",
     "categoryTitle": "Fancy Legs",
+    "description": "Cylindrical drum pillar leg from the Fancy Legs range, supplied through Veer for decorative furniture legs work.",
+    "family": "hardware",
+    "features": [
+      "Cylindrical drum pillar leg suited to decorative furniture legs work.",
+      "Referenced across catalogue pages 09, 10, 11.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "fancy-legs-cylindrical-drum-pillar-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg"
+    ],
+    "name": "Cylindrical drum pillar leg",
+    "referencePageIds": [
+      "09",
+      "10",
+      "11"
+    ],
+    "slug": "fancy-legs-cylindrical-drum-pillar-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Fancy Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Veer"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "09, 10, 11"
+      },
+      {
+        "label": "Application",
+        "value": "Decorative furniture legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Cylindrical drum pillar leg for fancy legs builds.",
+    "tags": [
+      "Veer",
+      "Fancy Legs",
+      "leg"
+    ],
+    "type": "Decorative furniture legs"
+  },
+  {
+    "badge": "",
+    "brand": "Veer",
+    "categoryId": "fancy-legs",
+    "categoryTitle": "Fancy Legs",
     "description": "Rose gold corner leg from the Fancy Legs range, supplied through Veer for decorative furniture legs work.",
     "family": "hardware",
     "features": [
@@ -2167,6 +2406,65 @@ export const syncedProducts = [
     "summary": "Rose gold corner leg for fancy legs work, stocked for repeat workshop demand.",
     "tags": [
       "Veer",
+      "Fancy Legs",
+      "leg"
+    ],
+    "type": "Decorative furniture legs"
+  },
+  {
+    "badge": "",
+    "brand": "Rapid",
+    "categoryId": "fancy-legs",
+    "categoryTitle": "Fancy Legs",
+    "description": "Ball sphere sofa leg from the Fancy Legs range, supplied through Rapid for decorative furniture legs work.",
+    "family": "hardware",
+    "features": [
+      "Ball sphere sofa leg suited to decorative furniture legs work.",
+      "Referenced across catalogue pages 10, 11, 09.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "fancy-legs-ball-sphere-sofa-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg"
+    ],
+    "name": "Ball sphere sofa leg",
+    "referencePageIds": [
+      "10",
+      "11",
+      "09"
+    ],
+    "slug": "fancy-legs-ball-sphere-sofa-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Fancy Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Rapid"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "10, 11, 09"
+      },
+      {
+        "label": "Application",
+        "value": "Decorative furniture legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Ball sphere sofa leg for fancy legs builds.",
+    "tags": [
+      "Rapid",
       "Fancy Legs",
       "leg"
     ],
@@ -2236,6 +2534,65 @@ export const syncedProducts = [
     "brand": "Miles",
     "categoryId": "fancy-legs",
     "categoryTitle": "Fancy Legs",
+    "description": "Tulip goblet and cabriole leg from the Fancy Legs range, supplied through Miles for decorative furniture legs work.",
+    "family": "hardware",
+    "features": [
+      "Tulip goblet and cabriole leg suited to decorative furniture legs work.",
+      "Referenced across catalogue pages 11, 09, 10.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "fancy-legs-tulip-goblet-and-cabriole-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/c6340cc6b8de139ccb0f6089cbdc923b64e7cc6d-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg"
+    ],
+    "name": "Tulip goblet and cabriole leg",
+    "referencePageIds": [
+      "11",
+      "09",
+      "10"
+    ],
+    "slug": "fancy-legs-tulip-goblet-and-cabriole-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Fancy Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Miles"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "11, 09, 10"
+      },
+      {
+        "label": "Application",
+        "value": "Decorative furniture legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Tulip goblet and cabriole leg for fancy legs builds.",
+    "tags": [
+      "Miles",
+      "Fancy Legs",
+      "leg"
+    ],
+    "type": "Decorative furniture legs"
+  },
+  {
+    "badge": "",
+    "brand": "Miles",
+    "categoryId": "fancy-legs",
+    "categoryTitle": "Fancy Legs",
     "description": "Sled base leg from the Fancy Legs range, supplied through Miles for decorative furniture legs work.",
     "family": "hardware",
     "features": [
@@ -2289,6 +2646,65 @@ export const syncedProducts = [
       "leg"
     ],
     "type": "Decorative furniture legs"
+  },
+  {
+    "badge": "",
+    "brand": "Veer",
+    "categoryId": "sofa-legs",
+    "categoryTitle": "Sofa Legs",
+    "description": "Tapered angled metal leg from the Sofa Legs range, supplied through Veer for premium metal & wood legs work.",
+    "family": "hardware",
+    "features": [
+      "Tapered angled metal leg suited to premium metal & wood legs work.",
+      "Referenced across catalogue pages 19, 10, 11.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "sofa-legs-tapered-angled-metal-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg"
+    ],
+    "name": "Tapered angled metal leg",
+    "referencePageIds": [
+      "19",
+      "10",
+      "11"
+    ],
+    "slug": "sofa-legs-tapered-angled-metal-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Sofa Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Veer"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "19, 10, 11"
+      },
+      {
+        "label": "Application",
+        "value": "Premium metal & wood legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Tapered angled metal leg for sofa legs builds. Available in Gold · 6\", Black & Gold Tip · 8\", Rose Gold · 6\".",
+    "tags": [
+      "Veer",
+      "Sofa Legs",
+      "leg"
+    ],
+    "type": "Premium metal & wood legs"
   },
   {
     "badge": "",
@@ -2354,6 +2770,65 @@ export const syncedProducts = [
     "brand": "Rapid",
     "categoryId": "sofa-legs",
     "categoryTitle": "Sofa Legs",
+    "description": "Wooden cone leg with brass tip from the Sofa Legs range, supplied through Rapid for premium metal & wood legs work.",
+    "family": "hardware",
+    "features": [
+      "Wooden cone leg with brass tip suited to premium metal & wood legs work.",
+      "Referenced across catalogue pages 10, 11, 19.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "sofa-legs-wooden-cone-leg-with-brass-tip",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg"
+    ],
+    "name": "Wooden cone leg with brass tip",
+    "referencePageIds": [
+      "10",
+      "11",
+      "19"
+    ],
+    "slug": "sofa-legs-wooden-cone-leg-with-brass-tip",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Sofa Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Rapid"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "10, 11, 19"
+      },
+      {
+        "label": "Application",
+        "value": "Premium metal & wood legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Wooden cone leg with brass tip for sofa legs builds.",
+    "tags": [
+      "Rapid",
+      "Sofa Legs",
+      "tip"
+    ],
+    "type": "Premium metal & wood legs"
+  },
+  {
+    "badge": "",
+    "brand": "Rapid",
+    "categoryId": "sofa-legs",
+    "categoryTitle": "Sofa Legs",
     "description": "Cross base leg from the Sofa Legs range, supplied through Rapid for premium metal legs work.",
     "family": "hardware",
     "features": [
@@ -2407,6 +2882,65 @@ export const syncedProducts = [
       "leg"
     ],
     "type": "Premium metal legs"
+  },
+  {
+    "badge": "",
+    "brand": "Miles",
+    "categoryId": "sofa-legs",
+    "categoryTitle": "Sofa Legs",
+    "description": "V-shape and hairpin sofa leg from the Sofa Legs range, supplied through Miles for premium metal & wood legs work.",
+    "family": "hardware",
+    "features": [
+      "V-shape and hairpin sofa leg suited to premium metal & wood legs work.",
+      "Referenced across catalogue pages 11, 19, 10.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "sofa-legs-v-shape-and-hairpin-sofa-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg"
+    ],
+    "name": "V-shape and hairpin sofa leg",
+    "referencePageIds": [
+      "11",
+      "19",
+      "10"
+    ],
+    "slug": "sofa-legs-v-shape-and-hairpin-sofa-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Sofa Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Miles"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "11, 19, 10"
+      },
+      {
+        "label": "Application",
+        "value": "Premium metal & wood legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "V-shape and hairpin sofa leg for sofa legs builds.",
+    "tags": [
+      "Miles",
+      "Sofa Legs",
+      "leg"
+    ],
+    "type": "Premium metal & wood legs"
   },
   {
     "badge": "",
@@ -2472,6 +3006,65 @@ export const syncedProducts = [
     "brand": "Veer",
     "categoryId": "sofa-legs",
     "categoryTitle": "Sofa Legs",
+    "description": "Trumpet pedestal leg from the Sofa Legs range, supplied through Veer for premium metal & wood legs work.",
+    "family": "hardware",
+    "features": [
+      "Trumpet pedestal leg suited to premium metal & wood legs work.",
+      "Referenced across catalogue pages 19, 10, 11.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "sofa-legs-trumpet-pedestal-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg"
+    ],
+    "name": "Trumpet pedestal leg",
+    "referencePageIds": [
+      "19",
+      "10",
+      "11"
+    ],
+    "slug": "sofa-legs-trumpet-pedestal-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Sofa Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Veer"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "19, 10, 11"
+      },
+      {
+        "label": "Application",
+        "value": "Premium metal & wood legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Trumpet pedestal leg for sofa legs builds.",
+    "tags": [
+      "Veer",
+      "Sofa Legs",
+      "leg"
+    ],
+    "type": "Premium metal & wood legs"
+  },
+  {
+    "badge": "",
+    "brand": "Veer",
+    "categoryId": "sofa-legs",
+    "categoryTitle": "Sofa Legs",
     "description": "Trumpet leg from the Sofa Legs range, supplied through Veer for premium metal legs work.",
     "family": "hardware",
     "features": [
@@ -2531,26 +3124,26 @@ export const syncedProducts = [
     "brand": "Rapid",
     "categoryId": "sofa-legs",
     "categoryTitle": "Sofa Legs",
-    "description": "Adjustable glide leg from the Sofa Legs range, supplied through Rapid for premium metal legs work.",
+    "description": "X-cross metal sofa leg from the Sofa Legs range, supplied through Rapid for premium metal & wood legs work.",
     "family": "hardware",
     "features": [
-      "Adjustable glide leg suited to premium metal legs work.",
+      "X-cross metal sofa leg suited to premium metal & wood legs work.",
       "Referenced across catalogue pages 10, 11, 19.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-sofa-legs-adjustable-glide-leg",
+    "id": "sofa-legs-x-cross-metal-sofa-leg",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg"
     ],
-    "name": "Adjustable glide leg",
+    "name": "X-cross metal sofa leg",
     "referencePageIds": [
       "10",
       "11",
       "19"
     ],
-    "slug": "product-sofa-legs-adjustable-glide-leg",
+    "slug": "sofa-legs-x-cross-metal-sofa-leg",
     "specs": [
       {
         "label": "Range",
@@ -2570,20 +3163,79 @@ export const syncedProducts = [
       },
       {
         "label": "Application",
-        "value": "Premium metal legs"
+        "value": "Premium metal & wood legs"
       },
       {
         "label": "Supply mode",
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Adjustable glide leg for sofa legs work, stocked for repeat workshop demand.",
+    "summary": "X-cross metal sofa leg for sofa legs builds.",
     "tags": [
       "Rapid",
       "Sofa Legs",
       "leg"
     ],
-    "type": "Premium metal legs"
+    "type": "Premium metal & wood legs"
+  },
+  {
+    "badge": "",
+    "brand": "Miles",
+    "categoryId": "sofa-legs",
+    "categoryTitle": "Sofa Legs",
+    "description": "Adjustable glide leg from the Sofa Legs range, supplied through Miles for premium metal & wood legs work.",
+    "family": "hardware",
+    "features": [
+      "Adjustable glide leg suited to premium metal & wood legs work.",
+      "Referenced across catalogue pages 11, 19, 10.",
+      "Available for walk-in purchase and bulk requirement planning."
+    ],
+    "id": "sofa-legs-adjustable-glide-leg",
+    "images": [
+      "https://cdn.sanity.io/images/6oql706x/production/7b53249213ed8cc94d4f92c345b6472a6be45f73-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/dcaf41dccf588f3852c809b8d7449bddc4d5fd9b-992x1403.jpg",
+      "https://cdn.sanity.io/images/6oql706x/production/e972f300de6cd29fb1fa7167d73434c757819a96-992x1364.jpg"
+    ],
+    "name": "Adjustable glide leg",
+    "referencePageIds": [
+      "11",
+      "19",
+      "10"
+    ],
+    "slug": "sofa-legs-adjustable-glide-leg",
+    "specs": [
+      {
+        "label": "Range",
+        "value": "Sofa Legs"
+      },
+      {
+        "label": "Family",
+        "value": "hardware"
+      },
+      {
+        "label": "Brand line",
+        "value": "Miles"
+      },
+      {
+        "label": "Catalogue ref",
+        "value": "11, 19, 10"
+      },
+      {
+        "label": "Application",
+        "value": "Premium metal & wood legs"
+      },
+      {
+        "label": "Supply mode",
+        "value": "Retail, repeat orders, and project enquiries"
+      }
+    ],
+    "summary": "Adjustable glide leg for sofa legs builds.",
+    "tags": [
+      "Miles",
+      "Sofa Legs",
+      "leg"
+    ],
+    "type": "Premium metal & wood legs"
   },
   {
     "badge": "",
@@ -2646,7 +3298,7 @@ export const syncedProducts = [
   },
   {
     "badge": "",
-    "brand": "Rapid Brand",
+    "brand": "Rapid",
     "categoryId": "accessories",
     "categoryTitle": "Accessories",
     "description": "Decorative handle from the Accessories range, supplied through Rapid for decorative hardware work.",
@@ -2656,19 +3308,19 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 12, 18.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-accessories-decorative-handle",
+    "id": "accessories-decorative-handle",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg"
     ],
-    "name": "Decorative Handle",
+    "name": "Decorative handle",
     "referencePageIds": [
       "07",
       "12",
       "18"
     ],
-    "slug": "product-accessories-decorative-handle",
+    "slug": "accessories-decorative-handle",
     "specs": [
       {
         "label": "Range",
@@ -2695,7 +3347,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Decorative handle for accessories work, stocked for repeat workshop demand.",
+    "summary": "Decorative handle for accessories builds.",
     "tags": [
       "Rapid",
       "Accessories",
@@ -2715,7 +3367,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 18, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-accessories-metal-rosette",
+    "id": "accessories-metal-rosette",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
@@ -2727,7 +3379,7 @@ export const syncedProducts = [
       "18",
       "07"
     ],
-    "slug": "product-accessories-metal-rosette",
+    "slug": "accessories-metal-rosette",
     "specs": [
       {
         "label": "Range",
@@ -2754,7 +3406,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Metal rosette for accessories work, stocked for repeat workshop demand.",
+    "summary": "Metal rosette for accessories builds.",
     "tags": [
       "Miles",
       "Accessories",
@@ -2774,7 +3426,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 18, 07, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-accessories-tufting-button",
+    "id": "accessories-tufting-button",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -2786,7 +3438,7 @@ export const syncedProducts = [
       "07",
       "12"
     ],
-    "slug": "product-accessories-tufting-button",
+    "slug": "accessories-tufting-button",
     "specs": [
       {
         "label": "Range",
@@ -2813,7 +3465,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Tufting button for accessories work, stocked for repeat workshop demand.",
+    "summary": "Tufting button for accessories builds.",
     "tags": [
       "Veer",
       "Accessories",
@@ -2833,7 +3485,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 12, 18.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-accessories-lion-head-knocker",
+    "id": "accessories-lion-head-knocker",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
@@ -2845,7 +3497,7 @@ export const syncedProducts = [
       "12",
       "18"
     ],
-    "slug": "product-accessories-lion-head-knocker",
+    "slug": "accessories-lion-head-knocker",
     "specs": [
       {
         "label": "Range",
@@ -2872,7 +3524,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Lion head knocker for accessories work, stocked for repeat workshop demand.",
+    "summary": "Lion head knocker for accessories builds.",
     "tags": [
       "Rapid",
       "Accessories",
@@ -2892,7 +3544,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 18, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-accessories-trim-clip",
+    "id": "accessories-trim-clip",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
@@ -2904,7 +3556,7 @@ export const syncedProducts = [
       "18",
       "07"
     ],
-    "slug": "product-accessories-trim-clip",
+    "slug": "accessories-trim-clip",
     "specs": [
       {
         "label": "Range",
@@ -2931,7 +3583,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Trim clip for accessories work, stocked for repeat workshop demand.",
+    "summary": "Trim clip for accessories builds.",
     "tags": [
       "Miles",
       "Accessories",
@@ -2951,7 +3603,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 18, 07, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-accessories-stud-strip",
+    "id": "accessories-stud-strip",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/5a31f4f89b4a3bbfe05e2b28e5dd0997123a10ff-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -2963,7 +3615,7 @@ export const syncedProducts = [
       "07",
       "12"
     ],
-    "slug": "product-accessories-stud-strip",
+    "slug": "accessories-stud-strip",
     "specs": [
       {
         "label": "Range",
@@ -2990,7 +3642,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Stud strip for accessories work, stocked for repeat workshop demand.",
+    "summary": "Stud strip for accessories builds.",
     "tags": [
       "Veer",
       "Accessories",
@@ -3010,7 +3662,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 08, 07, 08.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-fancy-items-decorative-piping",
+    "id": "fancy-items-decorative-piping",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -3022,7 +3674,7 @@ export const syncedProducts = [
       "07",
       "08"
     ],
-    "slug": "product-fancy-items-decorative-piping",
+    "slug": "fancy-items-decorative-piping",
     "specs": [
       {
         "label": "Range",
@@ -3049,7 +3701,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Decorative piping for fancy items work, stocked for repeat workshop demand.",
+    "summary": "Decorative piping for fancy items builds.",
     "tags": [
       "Rapid",
       "Fancy Items",
@@ -3069,7 +3721,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 08, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-fancy-items-welt-cord-roll",
+    "id": "fancy-items-welt-cord-roll",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
@@ -3081,7 +3733,7 @@ export const syncedProducts = [
       "08",
       "07"
     ],
-    "slug": "product-fancy-items-welt-cord-roll",
+    "slug": "fancy-items-welt-cord-roll",
     "specs": [
       {
         "label": "Range",
@@ -3108,7 +3760,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Welt cord roll for fancy items work, stocked for repeat workshop demand.",
+    "summary": "Welt cord roll for fancy items builds.",
     "tags": [
       "Innfix",
       "Fancy Items",
@@ -3128,7 +3780,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 08, 07, 08.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-fancy-items-gimp-braid-trim",
+    "id": "fancy-items-gimp-braid-trim",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -3140,7 +3792,7 @@ export const syncedProducts = [
       "07",
       "08"
     ],
-    "slug": "product-fancy-items-gimp-braid-trim",
+    "slug": "fancy-items-gimp-braid-trim",
     "specs": [
       {
         "label": "Range",
@@ -3167,7 +3819,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Gimp braid trim for fancy items work, stocked for repeat workshop demand.",
+    "summary": "Gimp braid trim for fancy items builds.",
     "tags": [
       "Polygrip",
       "Fancy Items",
@@ -3187,7 +3839,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 08, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-fancy-items-metal-trim-strip",
+    "id": "fancy-items-metal-trim-strip",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
@@ -3199,7 +3851,7 @@ export const syncedProducts = [
       "08",
       "07"
     ],
-    "slug": "product-fancy-items-metal-trim-strip",
+    "slug": "fancy-items-metal-trim-strip",
     "specs": [
       {
         "label": "Range",
@@ -3226,7 +3878,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Metal trim strip for fancy items work, stocked for repeat workshop demand.",
+    "summary": "Metal trim strip for fancy items builds.",
     "tags": [
       "Rapid",
       "Fancy Items",
@@ -3246,7 +3898,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 08, 07, 08.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-fancy-items-corner-angle-piece",
+    "id": "fancy-items-corner-angle-piece",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
@@ -3258,7 +3910,7 @@ export const syncedProducts = [
       "07",
       "08"
     ],
-    "slug": "product-fancy-items-corner-angle-piece",
+    "slug": "fancy-items-corner-angle-piece",
     "specs": [
       {
         "label": "Range",
@@ -3285,7 +3937,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Corner angle piece for fancy items work, stocked for repeat workshop demand.",
+    "summary": "Corner angle piece for fancy items builds.",
     "tags": [
       "Innfix",
       "Fancy Items",
@@ -3305,7 +3957,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 07, 08, 07.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-fancy-items-decorative-nail-set",
+    "id": "fancy-items-decorative-nail-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/98201f82bca7ac27b5f1a2f06dd0f11081891650-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b34a58212e61d849c4a98c8fe152351d98affe3b-992x1403.jpg",
@@ -3317,7 +3969,7 @@ export const syncedProducts = [
       "08",
       "07"
     ],
-    "slug": "product-fancy-items-decorative-nail-set",
+    "slug": "fancy-items-decorative-nail-set",
     "specs": [
       {
         "label": "Range",
@@ -3344,7 +3996,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Decorative nail set for fancy items work, stocked for repeat workshop demand.",
+    "summary": "Decorative nail set for fancy items builds.",
     "tags": [
       "Polygrip",
       "Fancy Items",
@@ -3364,7 +4016,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 14, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-springs-staples-80-series-staples",
+    "id": "springs-staples-80-series-staples",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3376,7 +4028,7 @@ export const syncedProducts = [
       "14",
       "12"
     ],
-    "slug": "product-springs-staples-80-series-staples",
+    "slug": "springs-staples-80-series-staples",
     "specs": [
       {
         "label": "Range",
@@ -3403,7 +4055,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "80 series staples for springs and staples work, stocked for repeat workshop demand.",
+    "summary": "80 series staples for springs and staples builds. Available in 80/9 mm Box, 80/12 mm Box, 100/45 Heavy.",
     "tags": [
       "Rapid",
       "Springs and Staples",
@@ -3423,7 +4075,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 12, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-springs-staples-100-series-staples",
+    "id": "springs-staples-100-series-staples",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
@@ -3435,7 +4087,7 @@ export const syncedProducts = [
       "12",
       "14"
     ],
-    "slug": "product-springs-staples-100-series-staples",
+    "slug": "springs-staples-100-series-staples",
     "specs": [
       {
         "label": "Range",
@@ -3462,7 +4114,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "100 series staples for springs and staples work, stocked for repeat workshop demand.",
+    "summary": "100 series staples for springs and staples builds.",
     "tags": [
       "Veer",
       "Springs and Staples",
@@ -3482,7 +4134,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 14, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-springs-staples-pocket-spring-unit",
+    "id": "springs-staples-pocket-spring-unit",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3494,7 +4146,7 @@ export const syncedProducts = [
       "14",
       "12"
     ],
-    "slug": "product-springs-staples-pocket-spring-unit",
+    "slug": "springs-staples-pocket-spring-unit",
     "specs": [
       {
         "label": "Range",
@@ -3521,7 +4173,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Pocket spring unit for springs and staples work, stocked for repeat workshop demand.",
+    "summary": "Pocket spring unit for springs and staples builds.",
     "tags": [
       "Miles",
       "Springs and Staples",
@@ -3541,7 +4193,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 12, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-springs-staples-zig-zag-spring",
+    "id": "springs-staples-zig-zag-spring",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
@@ -3553,7 +4205,7 @@ export const syncedProducts = [
       "12",
       "14"
     ],
-    "slug": "product-springs-staples-zig-zag-spring",
+    "slug": "springs-staples-zig-zag-spring",
     "specs": [
       {
         "label": "Range",
@@ -3580,7 +4232,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Zig-zag spring for springs and staples work, stocked for repeat workshop demand.",
+    "summary": "Zig-zag spring for springs and staples builds.",
     "tags": [
       "Rapid",
       "Springs and Staples",
@@ -3600,7 +4252,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 12, 14, 12.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-springs-staples-c-hog-ring-pack",
+    "id": "springs-staples-c-hog-ring-pack",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3612,7 +4264,7 @@ export const syncedProducts = [
       "14",
       "12"
     ],
-    "slug": "product-springs-staples-c-hog-ring-pack",
+    "slug": "springs-staples-c-hog-ring-pack",
     "specs": [
       {
         "label": "Range",
@@ -3639,7 +4291,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "C hog ring pack for springs and staples work, stocked for repeat workshop demand.",
+    "summary": "C hog ring pack for springs and staples builds.",
     "tags": [
       "Veer",
       "Springs and Staples",
@@ -3659,7 +4311,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 12, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-springs-staples-c24-pin-box",
+    "id": "springs-staples-c24-pin-box",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/463ba6bd604f3e715783d0431dcd1f727ebff83f-992x1403.jpg",
@@ -3671,7 +4323,7 @@ export const syncedProducts = [
       "12",
       "14"
     ],
-    "slug": "product-springs-staples-c24-pin-box",
+    "slug": "springs-staples-c24-pin-box",
     "specs": [
       {
         "label": "Range",
@@ -3698,7 +4350,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "C24 pin box for springs and staples work, stocked for repeat workshop demand.",
+    "summary": "C24 pin box for springs and staples builds.",
     "tags": [
       "Miles",
       "Springs and Staples",
@@ -3718,7 +4370,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 13, 14, 13.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-tools-pneumatic-stapler",
+    "id": "tools-pneumatic-stapler",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3730,7 +4382,7 @@ export const syncedProducts = [
       "14",
       "13"
     ],
-    "slug": "product-tools-pneumatic-stapler",
+    "slug": "tools-pneumatic-stapler",
     "specs": [
       {
         "label": "Range",
@@ -3757,7 +4409,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Pneumatic stapler for tools work, stocked for repeat workshop demand.",
+    "summary": "Pneumatic stapler for tools builds.",
     "tags": [
       "KAYMO",
       "Tools",
@@ -3777,7 +4429,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 13, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-tools-manual-tacker",
+    "id": "tools-manual-tacker",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
@@ -3789,7 +4441,7 @@ export const syncedProducts = [
       "13",
       "14"
     ],
-    "slug": "product-tools-manual-tacker",
+    "slug": "tools-manual-tacker",
     "specs": [
       {
         "label": "Range",
@@ -3816,7 +4468,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Manual tacker for tools work, stocked for repeat workshop demand.",
+    "summary": "Manual tacker for tools builds.",
     "tags": [
       "Miles",
       "Tools",
@@ -3836,7 +4488,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 13, 14, 13.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-tools-upholstery-scissors",
+    "id": "tools-upholstery-scissors",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3848,7 +4500,7 @@ export const syncedProducts = [
       "14",
       "13"
     ],
-    "slug": "product-tools-upholstery-scissors",
+    "slug": "tools-upholstery-scissors",
     "specs": [
       {
         "label": "Range",
@@ -3875,7 +4527,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Upholstery scissors for tools work, stocked for repeat workshop demand.",
+    "summary": "Upholstery scissors for tools builds.",
     "tags": [
       "Rapid",
       "Tools",
@@ -3895,7 +4547,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 13, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-tools-regulator-tool",
+    "id": "tools-regulator-tool",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
@@ -3907,7 +4559,7 @@ export const syncedProducts = [
       "13",
       "14"
     ],
-    "slug": "product-tools-regulator-tool",
+    "slug": "tools-regulator-tool",
     "specs": [
       {
         "label": "Range",
@@ -3934,7 +4586,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Regulator tool for tools work, stocked for repeat workshop demand.",
+    "summary": "Regulator tool for tools builds.",
     "tags": [
       "KAYMO",
       "Tools",
@@ -3954,7 +4606,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 13, 14, 13.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-tools-tack-puller",
+    "id": "tools-tack-puller",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
@@ -3966,7 +4618,7 @@ export const syncedProducts = [
       "14",
       "13"
     ],
-    "slug": "product-tools-tack-puller",
+    "slug": "tools-tack-puller",
     "specs": [
       {
         "label": "Range",
@@ -3993,7 +4645,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Tack puller for tools work, stocked for repeat workshop demand.",
+    "summary": "Tack puller for tools builds.",
     "tags": [
       "Miles",
       "Tools",
@@ -4013,7 +4665,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 14, 13, 14.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-tools-web-stretcher",
+    "id": "tools-web-stretcher",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/ff00a0dbd609987bbb2b9b31be073c9bf414365c-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/7ba3b8f08be22894cde5c61159442b78759413a2-992x1364.jpg",
@@ -4025,7 +4677,7 @@ export const syncedProducts = [
       "13",
       "14"
     ],
-    "slug": "product-tools-web-stretcher",
+    "slug": "tools-web-stretcher",
     "specs": [
       {
         "label": "Range",
@@ -4052,7 +4704,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Web stretcher for tools work, stocked for repeat workshop demand.",
+    "summary": "Web stretcher for tools builds.",
     "tags": [
       "Rapid",
       "Tools",
@@ -4072,7 +4724,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-elastic-fabric-elastic-webbing-roll",
+    "id": "elastic-fabric-elastic-webbing-roll",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4084,7 +4736,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "product-elastic-fabric-elastic-webbing-roll",
+    "slug": "elastic-fabric-elastic-webbing-roll",
     "specs": [
       {
         "label": "Range",
@@ -4111,7 +4763,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Elastic webbing roll for elastic and fabric work, stocked for repeat workshop demand.",
+    "summary": "Elastic webbing roll for elastic and fabric builds.",
     "tags": [
       "Polygrip",
       "Elastic and Fabric",
@@ -4131,7 +4783,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-elastic-fabric-seat-ribbon",
+    "id": "elastic-fabric-seat-ribbon",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4143,7 +4795,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "product-elastic-fabric-seat-ribbon",
+    "slug": "elastic-fabric-seat-ribbon",
     "specs": [
       {
         "label": "Range",
@@ -4170,7 +4822,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Seat ribbon for elastic and fabric work, stocked for repeat workshop demand.",
+    "summary": "Seat ribbon for elastic and fabric builds.",
     "tags": [
       "Innfix",
       "Elastic and Fabric",
@@ -4190,7 +4842,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-elastic-fabric-polygrip-adhesive",
+    "id": "elastic-fabric-polygrip-adhesive",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4202,7 +4854,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "product-elastic-fabric-polygrip-adhesive",
+    "slug": "elastic-fabric-polygrip-adhesive",
     "specs": [
       {
         "label": "Range",
@@ -4229,7 +4881,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Polygrip adhesive for elastic and fabric work, stocked for repeat workshop demand.",
+    "summary": "Polygrip adhesive for elastic and fabric builds.",
     "tags": [
       "Century Foam",
       "Elastic and Fabric",
@@ -4249,7 +4901,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-elastic-fabric-innfix-adhesive",
+    "id": "elastic-fabric-innfix-adhesive",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4261,7 +4913,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "product-elastic-fabric-innfix-adhesive",
+    "slug": "elastic-fabric-innfix-adhesive",
     "specs": [
       {
         "label": "Range",
@@ -4288,7 +4940,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Innfix adhesive for elastic and fabric work, stocked for repeat workshop demand.",
+    "summary": "Innfix adhesive for elastic and fabric builds.",
     "tags": [
       "Polygrip",
       "Elastic and Fabric",
@@ -4308,7 +4960,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-elastic-fabric-foam-bonding-glue",
+    "id": "elastic-fabric-foam-bonding-glue",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4320,7 +4972,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "product-elastic-fabric-foam-bonding-glue",
+    "slug": "elastic-fabric-foam-bonding-glue",
     "specs": [
       {
         "label": "Range",
@@ -4347,7 +4999,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Foam bonding glue for elastic and fabric work, stocked for repeat workshop demand.",
+    "summary": "Foam bonding glue for elastic and fabric builds.",
     "tags": [
       "Innfix",
       "Elastic and Fabric",
@@ -4367,7 +5019,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-elastic-fabric-cambric-base-cloth",
+    "id": "elastic-fabric-cambric-base-cloth",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4379,7 +5031,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "product-elastic-fabric-cambric-base-cloth",
+    "slug": "elastic-fabric-cambric-base-cloth",
     "specs": [
       {
         "label": "Range",
@@ -4406,7 +5058,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Cambric base cloth for elastic and fabric work, stocked for repeat workshop demand.",
+    "summary": "Cambric base cloth for elastic and fabric builds.",
     "tags": [
       "Century Foam",
       "Elastic and Fabric",
@@ -4426,7 +5078,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-threads-madura-upholstery-thread",
+    "id": "threads-madura-upholstery-thread",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4438,7 +5090,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "product-threads-madura-upholstery-thread",
+    "slug": "threads-madura-upholstery-thread",
     "specs": [
       {
         "label": "Range",
@@ -4465,7 +5117,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Madura upholstery thread for threads and accessories work, stocked for repeat workshop demand.",
+    "summary": "Madura upholstery thread for threads and accessories builds.",
     "tags": [
       "Madura Coats",
       "Threads and Accessories",
@@ -4485,7 +5137,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-threads-vardhman-a-e-thread",
+    "id": "threads-vardhman-a-e-thread",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4497,7 +5149,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "product-threads-vardhman-a-e-thread",
+    "slug": "threads-vardhman-a-e-thread",
     "specs": [
       {
         "label": "Range",
@@ -4524,7 +5176,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Vardhman A&E thread for threads and accessories work, stocked for repeat workshop demand.",
+    "summary": "Vardhman A&E thread for threads and accessories builds.",
     "tags": [
       "Vardhman A&E",
       "Threads and Accessories",
@@ -4544,7 +5196,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-threads-nylon-tkt-20-cone",
+    "id": "threads-nylon-tkt-20-cone",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4556,7 +5208,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "product-threads-nylon-tkt-20-cone",
+    "slug": "threads-nylon-tkt-20-cone",
     "specs": [
       {
         "label": "Range",
@@ -4583,7 +5235,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Nylon Tkt 20 cone for threads and accessories work, stocked for repeat workshop demand.",
+    "summary": "Nylon Tkt 20 cone for threads and accessories builds.",
     "tags": [
       "Groz-Beckert",
       "Threads and Accessories",
@@ -4603,7 +5255,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-threads-nylon-tkt-40-cone",
+    "id": "threads-nylon-tkt-40-cone",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4615,7 +5267,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "product-threads-nylon-tkt-40-cone",
+    "slug": "threads-nylon-tkt-40-cone",
     "specs": [
       {
         "label": "Range",
@@ -4642,7 +5294,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Nylon Tkt 40 cone for threads and accessories work, stocked for repeat workshop demand.",
+    "summary": "Nylon Tkt 40 cone for threads and accessories builds.",
     "tags": [
       "Madura Coats",
       "Threads and Accessories",
@@ -4662,7 +5314,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 16, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-threads-upholstery-needle-pack",
+    "id": "threads-upholstery-needle-pack",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
@@ -4674,7 +5326,7 @@ export const syncedProducts = [
       "16",
       "17"
     ],
-    "slug": "product-threads-upholstery-needle-pack",
+    "slug": "threads-upholstery-needle-pack",
     "specs": [
       {
         "label": "Range",
@@ -4701,7 +5353,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Upholstery needle pack for threads and accessories work, stocked for repeat workshop demand.",
+    "summary": "Upholstery needle pack for threads and accessories builds.",
     "tags": [
       "Vardhman A&E",
       "Threads and Accessories",
@@ -4721,7 +5373,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 16, 17, 16.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-threads-industrial-bobbin-set",
+    "id": "threads-industrial-bobbin-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/8721eb1829ace437740ac3bc6ccda3b8bff0a638-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4733,7 +5385,7 @@ export const syncedProducts = [
       "17",
       "16"
     ],
-    "slug": "product-threads-industrial-bobbin-set",
+    "slug": "threads-industrial-bobbin-set",
     "specs": [
       {
         "label": "Range",
@@ -4760,7 +5412,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Industrial bobbin set for threads and accessories work, stocked for repeat workshop demand.",
+    "summary": "Industrial bobbin set for threads and accessories builds.",
     "tags": [
       "Groz-Beckert",
       "Threads and Accessories",
@@ -4780,7 +5432,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 15, 17, 15.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-zip-runners-industrial-zipper-roll",
+    "id": "zip-runners-industrial-zipper-roll",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4792,7 +5444,7 @@ export const syncedProducts = [
       "17",
       "15"
     ],
-    "slug": "product-zip-runners-industrial-zipper-roll",
+    "slug": "zip-runners-industrial-zipper-roll",
     "specs": [
       {
         "label": "Range",
@@ -4819,7 +5471,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Industrial zipper roll for zip and runners work, stocked for repeat workshop demand.",
+    "summary": "Industrial zipper roll for zip and runners builds.",
     "tags": [
       "Groz-Beckert",
       "Zip and Runners",
@@ -4839,7 +5491,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 15, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-zip-runners-zip-runner-set",
+    "id": "zip-runners-zip-runner-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
@@ -4851,7 +5503,7 @@ export const syncedProducts = [
       "15",
       "17"
     ],
-    "slug": "product-zip-runners-zip-runner-set",
+    "slug": "zip-runners-zip-runner-set",
     "specs": [
       {
         "label": "Range",
@@ -4878,7 +5530,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Zip runner set for zip and runners work, stocked for repeat workshop demand.",
+    "summary": "Zip runner set for zip and runners builds.",
     "tags": [
       "Rapid",
       "Zip and Runners",
@@ -4898,7 +5550,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 15, 17, 15.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-zip-runners-continuous-zip-tape",
+    "id": "zip-runners-continuous-zip-tape",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -4910,7 +5562,7 @@ export const syncedProducts = [
       "17",
       "15"
     ],
-    "slug": "product-zip-runners-continuous-zip-tape",
+    "slug": "zip-runners-continuous-zip-tape",
     "specs": [
       {
         "label": "Range",
@@ -4937,7 +5589,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Continuous zip tape for zip and runners work, stocked for repeat workshop demand.",
+    "summary": "Continuous zip tape for zip and runners builds.",
     "tags": [
       "Veer",
       "Zip and Runners",
@@ -4957,7 +5609,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 15, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-zip-runners-hook-and-eye-tape",
+    "id": "zip-runners-hook-and-eye-tape",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
@@ -4969,7 +5621,7 @@ export const syncedProducts = [
       "15",
       "17"
     ],
-    "slug": "product-zip-runners-hook-and-eye-tape",
+    "slug": "zip-runners-hook-and-eye-tape",
     "specs": [
       {
         "label": "Range",
@@ -4996,7 +5648,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Hook-and-eye tape for zip and runners work, stocked for repeat workshop demand.",
+    "summary": "Hook-and-eye tape for zip and runners builds.",
     "tags": [
       "Groz-Beckert",
       "Zip and Runners",
@@ -5016,7 +5668,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 15, 17, 15.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-zip-runners-zip-plier",
+    "id": "zip-runners-zip-plier",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
@@ -5028,7 +5680,7 @@ export const syncedProducts = [
       "17",
       "15"
     ],
-    "slug": "product-zip-runners-zip-plier",
+    "slug": "zip-runners-zip-plier",
     "specs": [
       {
         "label": "Range",
@@ -5055,7 +5707,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "Zip plier for zip and runners work, stocked for repeat workshop demand.",
+    "summary": "Zip plier for zip and runners builds.",
     "tags": [
       "Rapid",
       "Zip and Runners",
@@ -5075,7 +5727,7 @@ export const syncedProducts = [
       "Referenced across catalogue pages 17, 15, 17.",
       "Available for walk-in purchase and bulk requirement planning."
     ],
-    "id": "product-zip-runners-end-clip-set",
+    "id": "zip-runners-end-clip-set",
     "images": [
       "https://cdn.sanity.io/images/6oql706x/production/b0acd4b39600a872d82f59d8b106191860017331-992x1403.jpg",
       "https://cdn.sanity.io/images/6oql706x/production/515fb87adfcfd4c5d41c593e7b9dfaf110a7d4ff-992x1403.jpg",
@@ -5087,7 +5739,7 @@ export const syncedProducts = [
       "15",
       "17"
     ],
-    "slug": "product-zip-runners-end-clip-set",
+    "slug": "zip-runners-end-clip-set",
     "specs": [
       {
         "label": "Range",
@@ -5114,7 +5766,7 @@ export const syncedProducts = [
         "value": "Retail, repeat orders, and project enquiries"
       }
     ],
-    "summary": "End clip set for zip and runners work, stocked for repeat workshop demand.",
+    "summary": "End clip set for zip and runners builds.",
     "tags": [
       "Veer",
       "Zip and Runners",
