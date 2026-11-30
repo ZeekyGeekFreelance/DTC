@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { useSiteContent } from "../cms/SiteContentProvider";
 import { BrandMarquee } from "../components/BrandMarquee";
-import { Hero } from "../components/Hero";
+import { LandingHero } from "../landing/LandingHero";
 import { PartIcon, kindFor } from "../components/PartIcon";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useReveal, useScrollCenterSpotlight } from "../hooks/useReveal";
@@ -76,7 +76,7 @@ export function HomePage() {
 
   return (
     <div>
-      <Hero />
+      <LandingHero />
 
       {/* ─── LINE-ART RAIL + SCROLL-DRIVEN SPOTLIGHT ─── */}
       <section className="band-cream">

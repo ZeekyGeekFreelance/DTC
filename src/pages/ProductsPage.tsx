@@ -80,7 +80,23 @@ export function ProductsPage() {
   const [range, setRange] = useState("all");
   const [brand, setBrand] = useState("all");
   const [page, setPage] = useState(0);
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterDialogRef = useRef<HTMLDialogElement>(null);
+
+  const openFilterDrawer = () => {
+    filterDialogRef.current?.showModal();
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeFilterDrawer = () => {
+    filterDialogRef.current?.close();
+    document.body.style.overflow = "";
+  };
+
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
 
   usePageTitle(`Products | ${siteBrand.name}`);
 
@@ -207,7 +223,7 @@ export function ProductsPage() {
     setFamily("all");
     setRange("all");
     setBrand("all");
-    setFiltersOpen(false);
+    if (filterDialogRef.current?.open) closeFilterDrawer();
   };
 
   const goToPage = (nextPage: number) => {
@@ -269,34 +285,132 @@ export function ProductsPage() {
       {/* ─── NMPL-INSPIRED SIDEBAR + CLEAN GRID ─── */}
       <section className="pt-8" ref={resultsTopRef}>
         <div className={ui.containerWide}>
-          {/* Mobile filter toggle */}
+          {/* Mobile filter trigger + Clear all */}
           <div className="mb-5 flex items-center justify-between gap-3 lg:hidden">
             <button
               type="button"
-              onClick={() => setFiltersOpen((o) => !o)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-[0.82rem] font-semibold text-[var(--forest-deep)]"
+              onClick={openFilterDrawer}
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[0.82rem] font-semibold text-[var(--forest-deep)] shadow-sm transition-colors hover:border-[var(--forest)]"
             >
               <SlidersHorizontal size={14} />
-              {filtersOpen ? "Hide filters" : "Filters"}
+              <span>Filters</span>
+              {activeFilterChips.length > 0 && (
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--forest-deep)] px-1.5 text-[0.68rem] font-bold text-[var(--cream)]">
+                  {activeFilterChips.length}
+                </span>
+              )}
             </button>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="border-0 bg-transparent text-[0.8rem] font-semibold text-[var(--accent-dark)] underline underline-offset-2"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-[0.8rem] font-semibold text-[var(--forest-deep)] shadow-sm transition-colors hover:border-[var(--forest)]"
               >
-                Reset all
+                Clear all
               </button>
             )}
           </div>
 
+          {/* Mobile (< lg): Slide-out Left Filter Drawer */}
+          <dialog
+            ref={filterDialogRef}
+            onClose={() => {
+              document.body.style.overflow = "";
+            }}
+            aria-label="Product filters"
+            className="drawer-dialog m-0 h-full max-h-none w-[min(320px,85vw)] border-r border-[var(--border)] bg-[var(--surface)] p-0 backdrop:bg-[rgba(18,30,19,0.4)] lg:hidden"
+            onClick={(event) => {
+              if (event.target === filterDialogRef.current) closeFilterDrawer();
+            }}
+          >
+            <div className="flex h-full w-full flex-col overflow-hidden">
+              {/* Sticky Header */}
+              <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border)] px-4 sm:px-5">
+                <div className="flex items-center gap-2">
+                  <SlidersHorizontal size={16} className="text-[var(--forest-deep)]" />
+                  <h2 className="m-0 font-sans text-[0.95rem] font-semibold text-[var(--forest-deep)]">Filters</h2>
+                  {activeFilterChips.length > 0 && (
+                    <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--forest-deep)] px-1.5 text-[0.68rem] font-bold text-[var(--cream)]">
+                      {activeFilterChips.length}
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close filters"
+                  onClick={closeFilterDrawer}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-0 bg-transparent text-[var(--forest-deep)] hover:bg-[rgba(47,90,50,0.08)]"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              {/* Scrollable Body */}
+              <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overflow-x-hidden px-4 py-3.5 sm:px-5">
+                {activeFilterChips.length > 0 && (
+                  <div className="flex flex-wrap gap-2 border-b border-[var(--border)] pb-3">
+                    <span className="w-full text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">
+                      Applied
+                    </span>
+                    {activeFilterChips.map((chip) => (
+                      <button
+                        key={chip.key}
+                        type="button"
+                        onClick={chip.clear}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[rgba(220,174,79,0.16)] px-3 py-1 text-[0.74rem] font-semibold text-[var(--forest-deep)]"
+                      >
+                        {chip.label} <X size={12} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <FilterAccordion
+                  title="Family"
+                  options={[...FAMILY_FILTERS]}
+                  value={family}
+                  onChange={(v) => setFamily(v as typeof family)}
+                />
+                <FilterAccordion
+                  title="Range"
+                  options={rangeOptions}
+                  value={range}
+                  onChange={setRange}
+                />
+                <FilterAccordion
+                  title="Brand"
+                  options={brandOptions}
+                  value={brand}
+                  onChange={setBrand}
+                  defaultOpen={false}
+                />
+              </div>
+
+              {/* Sticky Footer */}
+              <div className="flex shrink-0 items-center gap-3 border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:px-5">
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-[0.84rem] font-semibold text-[var(--forest-deep)] transition-colors hover:border-[var(--forest)]"
+                  >
+                    Clear all
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={closeFilterDrawer}
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl border-0 bg-[var(--forest-deep)] px-4 text-[0.84rem] font-semibold text-[var(--cream)] transition-opacity hover:opacity-90"
+                >
+                  Apply
+                </button>
+              </div>
+            </div>
+          </dialog>
+
           <div className="grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
-            {/* Left Sidebar Filters */}
-            <aside
-              className={`${
-                filtersOpen ? "block" : "hidden"
-              } lg:sticky lg:top-24 lg:block rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5`}
-            >
+            {/* Desktop (>= lg): Left Sidebar Filters */}
+            <aside className="hidden lg:sticky lg:top-24 lg:block rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[var(--border)] pb-3">
                 <span className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[var(--text-faint)]">
                   Filters

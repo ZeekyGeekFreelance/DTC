@@ -31,7 +31,7 @@ export const ui = {
   buttonBase:
     "inline-flex min-h-[2.75rem] transform-gpu items-center justify-center gap-[0.5rem] rounded-full border border-transparent px-[1.35rem] py-[0.65rem] text-[0.86rem] font-semibold tracking-[0.01em] [backface-visibility:hidden] [will-change:transform] transition-[transform,box-shadow,background-color,border-color,color] duration-200 hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 max-[780px]:min-h-[2.65rem] max-[780px]:px-[1.15rem] max-[780px]:text-[0.84rem]",
   buttonPrimary:
-    "bg-[var(--forest-deep)] !text-[var(--cream)] border-2 border-[var(--cream)] shadow-[0_0_0_3px_rgba(220,174,79,0.45),0_6px_18px_rgba(36,74,39,0.16)] hover:bg-[var(--forest)] hover:shadow-[0_0_0_4px_rgba(220,174,79,0.65),0_10px_24px_rgba(36,74,39,0.22)]",
+    "bg-[var(--forest-deep)] !text-[var(--cream)] border-2 border-[var(--cream)] shadow-[0_6px_18px_rgba(36,74,39,0.16)] hover:bg-[var(--forest)] hover:shadow-[0_10px_24px_rgba(36,74,39,0.22)]",
   buttonSecondary:
     "border border-[rgba(36,74,39,0.18)] bg-white !text-[var(--forest-deep)] shadow-[0_2px_8px_rgba(36,74,39,0.06)] hover:border-[var(--forest)] hover:bg-[rgba(255,251,230,0.85)]",
   chip:

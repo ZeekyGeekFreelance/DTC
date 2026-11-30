@@ -1,5 +1,5 @@
-import { ArrowRight, MessageCircle, Wrench } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, MessageCircle, Wrench, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { useSiteContent } from "../cms/SiteContentProvider";
 import { partPhoto } from "../lib/media";
@@ -34,6 +34,18 @@ export function Hero() {
   const { brand } = content;
   const photo = partPhoto("recliners");
   const [openSpot, setOpenSpot] = useState<string | null>(null);
+  const blobRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!openSpot) return;
+    const handlePointerDown = (e: PointerEvent) => {
+      if (blobRef.current && !blobRef.current.contains(e.target as Node)) {
+        setOpenSpot(null);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [openSpot]);
 
   return (
     <section className="hero dot-grid-cream">
@@ -63,7 +75,7 @@ export function Hero() {
           <span className="scroll-cue" aria-hidden="true" />
         </div>
 
-        <div className="blob-wrap">
+        <div className="blob-wrap" ref={blobRef} onClick={() => openSpot && setOpenSpot(null)}>
           <span className="orbit" aria-hidden="true" />
           <div className="blob" />
 
@@ -82,6 +94,12 @@ export function Hero() {
           {HOTSPOTS.map((h) => {
             const isOpen = openSpot === h.id;
             const waUrl = `https://wa.me/${brand.phoneRaw}?text=${encodeURIComponent(`Hello, I want details on ${h.label}.`)}`;
+            const posClasses = [
+              h.x > 60 ? "hot-popover--right" : h.x < 40 ? "hot-popover--left" : "",
+              h.y > 70 ? "hot-popover--below" : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
             return (
               <button
                 key={h.id}
@@ -90,13 +108,37 @@ export function Hero() {
                 style={{ left: `${h.x}%`, top: `${h.y}%` }}
                 aria-label={h.label}
                 aria-expanded={isOpen}
-                onClick={() => setOpenSpot(isOpen ? null : h.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpenSpot(isOpen ? null : h.id);
+                }}
               >
                 +
-                <div className="hot-popover" onClick={(e) => e.stopPropagation()}>
-                  <strong className="block text-[0.76rem] font-bold uppercase tracking-[0.06em] text-[var(--forest)]">
-                    {h.label}
-                  </strong>
+                <div className={`hot-popover ${posClasses}`.trim()} onClick={(e) => e.stopPropagation()}>
+                  <div className="flex items-start justify-between gap-2">
+                    <strong className="block text-[0.76rem] font-bold uppercase tracking-[0.06em] text-[var(--forest)]">
+                      {h.label}
+                    </strong>
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      aria-label="Close"
+                      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[var(--text-faint)] hover:bg-black/5 hover:text-[var(--forest-deep)]"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setOpenSpot(null);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setOpenSpot(null);
+                        }
+                      }}
+                    >
+                      <X size={12} />
+                    </span>
+                  </div>
                   <span className="mt-1 block text-[0.72rem] font-normal leading-[1.45] text-[var(--text-soft)]">
                     {h.spec}
                   </span>

@@ -509,17 +509,13 @@ a:active {
   padding: 0.7rem 1.45rem;
   border-radius: 9999px;
   border: 2px solid var(--cream);
-  box-shadow:
-    0 0 0 3px rgba(220, 174, 79, 0.45),
-    0 6px 18px rgba(36, 74, 39, 0.16);
+  box-shadow: 0 6px 18px rgba(36, 74, 39, 0.16);
   transition: transform 0.25s var(--ease-out-expo), background 0.2s, box-shadow 0.25s;
 }
 .btn-gold:hover {
   background: var(--forest);
   transform: translateY(-1px);
-  box-shadow:
-    0 0 0 4px rgba(220, 174, 79, 0.65),
-    0 10px 24px rgba(36, 74, 39, 0.22);
+  box-shadow: 0 10px 24px rgba(36, 74, 39, 0.22);
 }
 
 /* On dark forest bands, outer halo is deep forest/cream, inner pill is warm gold */
@@ -528,16 +524,12 @@ a:active {
   background: var(--gold);
   color: var(--forest-deep);
   border: 2px solid var(--forest-deep);
-  box-shadow:
-    0 0 0 3px rgba(255, 251, 230, 0.28),
-    0 6px 18px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 .band-green .btn-gold:hover,
 .promo .btn-gold:hover {
   background: var(--accent-dark);
-  box-shadow:
-    0 0 0 4px rgba(220, 174, 79, 0.48),
-    0 10px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
 /* Segmented dual-pill capsule (two-color background-under-background) */
@@ -549,9 +541,7 @@ a:active {
   border-radius: 9999px;
   background: linear-gradient(180deg, #ffffff 0%, #f8f3dc 100%);
   border: 1px solid rgba(220, 174, 79, 0.55);
-  box-shadow:
-    0 0 0 3px rgba(220, 174, 79, 0.16),
-    0 6px 20px rgba(36, 74, 39, 0.08);
+  box-shadow: 0 6px 20px rgba(36, 74, 39, 0.08);
 }
 .pill-primary {
   display: inline-flex;
@@ -769,7 +759,7 @@ a:active {
 
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   padding-top: 5.2rem;
 }
 .hero-grid {
@@ -893,7 +883,11 @@ a:active {
   border-color: var(--cream);
   color: var(--forest-deep);
   transform: scale(1.15);
+  z-index: 20;
   animation: none;
+}
+.hot.is-open {
+  z-index: 25;
 }
 @keyframes hotspot-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(220, 174, 79, 0.45); }
@@ -973,15 +967,37 @@ a:active {
     justify-content: center;
   }
   .hot-popover {
-    min-width: 11rem;
+    min-width: 11.5rem;
     max-width: 13rem;
+    padding: 0.65rem 0.8rem;
+  }
+  .hot-popover--left {
+    left: -0.5rem;
+    top: calc(100% + 10px);
+    bottom: auto;
+    transform: translateY(6px);
+  }
+  .hot.is-open .hot-popover--left,
+  .hot:hover .hot-popover--left {
+    transform: translateY(0);
+  }
+  .hot-popover--right {
+    left: auto;
+    right: -0.5rem;
+    transform: translateY(6px);
+  }
+  .hot.is-open .hot-popover--right,
+  .hot:hover .hot-popover--right {
+    transform: translateY(0);
+  }
+  .hot-popover--below {
     bottom: auto;
     top: calc(100% + 10px);
   }
 }
 
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; min-height: 0; padding-top: 1.5rem; }
+  .hero-grid { grid-template-columns: 1fr; min-height: 0; padding-top: 2rem; padding-bottom: 5.5rem; }
   .scroll-cue { display: none; }
 }
 
@@ -1209,6 +1225,34 @@ a:active {
 .store h3 { margin: 0.8rem 0 0.4rem; color: var(--gold); }
 .store p { margin: 0 0 1rem; font-size: 0.88rem; opacity: 0.88; line-height: 1.6; }
 .store .link-quiet { color: var(--cream); }
+
+.drawer-dialog {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, display 0.3s ease allow-discrete;
+  transform: translateX(-100%);
+  opacity: 0;
+}
+.drawer-dialog[open] {
+  transform: translateX(0);
+  opacity: 1;
+}
+@starting-style {
+  .drawer-dialog[open] {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+.drawer-dialog::backdrop {
+  transition: opacity 0.3s ease, display 0.3s ease allow-discrete;
+  opacity: 0;
+}
+.drawer-dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .drawer-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .blob, .orbit, .hero-art, .hero-photo, .scroll-progress-bar {

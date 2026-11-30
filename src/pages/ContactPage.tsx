@@ -116,7 +116,7 @@ export function ContactPage() {
                   href={brand.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--forest-deep)] bg-[var(--gold)] px-5 py-2.5 text-[0.84rem] font-semibold text-[var(--forest-deep)] shadow-[0_0_0_3px_rgba(255,251,230,0.22)] transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--forest-deep)] bg-[var(--gold)] px-5 py-2.5 text-[0.84rem] font-semibold text-[var(--forest-deep)] transition-transform hover:-translate-y-0.5"
                 >
                   <MessageCircle size={15} /> {copy.contact.whatsappTitle}
                 </a>
