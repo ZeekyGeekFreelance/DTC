@@ -172,6 +172,12 @@ const STUDIO_IMAGES = {
     "/products/recliners-manual-recliner-mechanism/3.jpg",
     "/products/recliners-manual-recliner-mechanism/4.jpg",
   ],
+  "recliners-wall-hugger-system": [
+    "/products/recliners-wall-hugger-system/1.jpg",
+    "/products/recliners-wall-hugger-system/2.jpg",
+    "/products/recliners-wall-hugger-system/3.jpg",
+    "/products/recliners-wall-hugger-system/4.jpg",
+  ],
   "chairs-frames-swivel-base-plate": [
     "/products/chairs-frames-swivel-base-plate/1.jpg",
     "/products/chairs-frames-swivel-base-plate/2.jpg",

@@ -24,9 +24,16 @@ export function ProductDetailPage() {
   const product = useMemo(() => {
     const clean = slug.replace(/^product-/, "");
     const aliased = clean === "sofa-legs-y-shape-sofa-leg" ? "fancy-legs-y-shape-corner-leg" : clean;
-    return products.find(
-      (p) => p.slug === slug || p.id === slug || p.slug === aliased || p.id === aliased,
-    );
+    return products.find((p) => {
+      const pSlug = p.slug.replace(/^product-/, "");
+      const pId = p.id.replace(/^product-/, "");
+      return (
+        p.slug === slug ||
+        p.id === slug ||
+        pSlug === aliased ||
+        pId === aliased
+      );
+    });
   }, [products, slug]);
 
   const relatedProducts = useMemo(() => {
