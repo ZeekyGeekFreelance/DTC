@@ -2,30 +2,28 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { useSiteContent } from "../cms/SiteContentProvider";
-import { AmbientBackdrop } from "./AmbientBackdrop";
+import { getChapterMidProgress, resolveChapterIndex, STORY_CHAPTERS } from "./storyConfig";
 import "./landing.css";
 
 const SofaScene = lazy(() => import("./SofaScene").then((m) => ({ default: m.SofaScene })));
 
-// scroll-progress boundaries for each chapter of the story
-const CH = [0, 0.1, 0.22, 0.33, 0.44, 0.55, 0.66, 0.77, 0.88, 1.001];
-const NAMES = [
-  "Intro",
-  "Take apart",
-  "01 · Seat & foam",
-  "02 · Back & zips",
-  "03 · Springs",
-  "04 · Frame",
-  "05 · Legs",
-  "06 · Studs & trims",
-  "Same day",
-];
+declare global {
+  interface Window {
+    p5?: unknown;
+    VANTA?: {
+      TOPOLOGY?: (opts: Record<string, unknown>) => { destroy?: () => void };
+    };
+  }
+}
+
+// Chapter thresholds live in ./storyConfig.ts
 
 export function LandingHero() {
   const { content } = useSiteContent();
   const { brand } = content;
   const sectionRef = useRef<HTMLElement>(null);
   const stickRef = useRef<HTMLDivElement>(null);
+  const vantaRef = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
   const [chapter, setChapter] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -36,21 +34,87 @@ export function LandingHero() {
   const pinned = !reduced && !failed;
 
   useEffect(() => {
+    let cancelled = false;
+    let vantaEffect: { destroy?: () => void } | undefined;
+
+    const loadScript = (src: string) =>
+      new Promise<void>((resolve, reject) => {
+        const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
+        if (existing) {
+          if (existing.dataset.loaded === "1") {
+            resolve();
+            return;
+          }
+          existing.addEventListener("load", () => resolve(), { once: true });
+          existing.addEventListener("error", () => reject(), { once: true });
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = () => {
+          s.dataset.loaded = "1";
+          resolve();
+        };
+        s.onerror = () => reject();
+        document.head.appendChild(s);
+      });
+
+    const initVanta = async () => {
+      try {
+        if (!window.p5) {
+          await loadScript("https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.min.js");
+        }
+        if (!window.VANTA?.TOPOLOGY) {
+          await loadScript("https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js");
+        }
+        if (!cancelled && vantaRef.current && window.VANTA?.TOPOLOGY) {
+          vantaEffect = window.VANTA.TOPOLOGY({
+            el: vantaRef.current,
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.0,
+            minWidth: 200.0,
+            scale: 1.0,
+            scaleMobile: 1.0,
+            color: 0x5c7a48,
+            backgroundColor: 0x112214,
+          });
+        }
+      } catch {
+        // Fallback to dark #09090b background if CDN fails
+      }
+    };
+
+    initVanta();
+    return () => {
+      cancelled = true;
+      vantaEffect?.destroy?.();
+    };
+  }, []);
+
+  useEffect(() => {
     if (!pinned) return;
-    const onScroll = () => {
+    let scrollRaf = 0;
+    const updateScroll = () => {
+      scrollRaf = 0;
       const el = sectionRef.current;
       if (!el) return;
-      const total = el.offsetHeight - window.innerHeight;
+      const total = Math.max(1, el.offsetHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total));
       progress.current = p;
-      let c = 0;
-      for (let i = 0; i < CH.length - 1; i++) if (p >= CH[i]) c = i;
+      const c = resolveChapterIndex(p);
       setChapter((prev) => (prev === c ? prev : c));
     };
-    onScroll();
+    const onScroll = () => {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
+    };
+    updateScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -60,8 +124,20 @@ export function LandingHero() {
     const el = sectionRef.current;
     if (!el) return;
     const total = el.offsetHeight - window.innerHeight;
-    const mid = i === 0 ? 0.02 : (CH[i] + Math.min(CH[i + 1], 1)) / 2;
+    const mid = getChapterMidProgress(i);
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + total * mid, behavior: "smooth" });
+  };
+
+  const skipHero = () => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const next = el.nextElementSibling as HTMLElement | null;
+    if (next) {
+      const top = next.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: el.offsetTop + el.offsetHeight, behavior: "smooth" });
+    }
   };
 
   const panel = (i: number, side: "l" | "r" | "c") => `l26-panel s-${side} ${chapter === i ? "on" : ""}`;
@@ -69,7 +145,7 @@ export function LandingHero() {
   return (
     <section ref={sectionRef} className={`l26 l26-story dot-grid-cream ${pinned ? "" : "is-static"}`}>
       <div ref={stickRef} className="l26-stick">
-        <AmbientBackdrop progressRef={progress} />
+        <div ref={vantaRef} className="l26-unicorn" aria-hidden="true" />
         {!failed && (
           <Suspense fallback={null}>
             <SofaScene
@@ -228,10 +304,13 @@ export function LandingHero() {
             <div className={`l26-cue ${chapter === 0 ? "on" : ""}`} aria-hidden="true">
               <ArrowDown size={14} /> Scroll
             </div>
+            <button type="button" className={`l26-skip ${chapter > 0 ? "on" : ""}`} onClick={skipHero}>
+              Skip <ArrowDown size={13} />
+            </button>
             <nav className="l26-railnav" aria-label="Story chapters">
-              {NAMES.map((n, i) => (
-                <button key={n} type="button" className={chapter === i ? "on" : ""} onClick={() => goto(i)} aria-label={n}>
-                  <span>{n}</span>
+              {STORY_CHAPTERS.map((ch, i) => (
+                <button key={ch.id} type="button" className={chapter === i ? "on" : ""} onClick={() => goto(i)} aria-label={ch.navLabel}>
+                  <span>{ch.navLabel}</span>
                   <i />
                 </button>
               ))}

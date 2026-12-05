@@ -11,6 +11,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   isolation: isolate;
+  background: #112214;
   color: var(--cream, #fffbe6);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
@@ -30,7 +31,7 @@
 .l26-link:hover { gap: 0.85rem; color: var(--gold, #dcae4f); }
 
 /* pinned scroll story */
-.l26-story { height: 820vh; }
+.l26-story { height: 620vh; }
 .l26-story.is-static { height: 100svh; }
 .l26-stick { position: sticky; top: 0; height: 100svh; overflow: hidden; --p: 0; }
 .l26-unicorn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -99,6 +100,27 @@
 .l26-cue.on { opacity: 0.75; }
 .l26-cue svg { animation: l26bob 1.6s ease-in-out infinite; }
 @keyframes l26bob { 50% { transform: translateY(4px); } }
+
+.l26-skip {
+  position: absolute; z-index: 4; right: 1.3rem; bottom: 1.6rem;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.42rem 0.85rem; border-radius: 999px;
+  border: 1px solid rgba(255, 251, 230, 0.24);
+  background: rgba(11, 22, 13, 0.65); backdrop-filter: blur(8px);
+  color: var(--cream, #fffbe6); font-family: var(--font);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity 0.35s, border-color 0.25s, background 0.25s, transform 0.25s;
+}
+.l26-skip.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.l26-skip:hover {
+  border-color: var(--gold, #dcae4f);
+  background: rgba(22, 42, 25, 0.88);
+  transform: translateY(-1px);
+}
 
 .l26-railnav { position: absolute; z-index: 4; right: 1.3rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-end; }
 .l26-railnav button { display: flex; align-items: center; gap: 0.7rem; padding: 0.35rem 0; border: 0; background: none; color: var(--faint); cursor: pointer; font-family: var(--font); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -184,6 +206,7 @@
   .l26-lbl.s-l .l26-card { left: auto; right: 18px; }
   .l26-lbl.s-l .l26-card::before { left: auto; right: -14px; }
   .l26-cue { display: none; }
+  .l26-skip { right: 1rem; bottom: 1rem; padding: 0.38rem 0.75rem; font-size: 0.64rem; }
   .l26-fallback img { width: min(86vw, 420px); margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

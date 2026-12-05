@@ -60,24 +60,56 @@ void main() {
   );
   float f = fbm(p * 1.35 + q * 1.4 + vec2(0.0, t * 0.5));
 
-  // Sleek dark obsidian-charcoal studio gradient with subtle localized spotlight
-  vec3 bgDark = vec3(0.035, 0.037, 0.041);     // #09090b
-  vec3 bgMid = vec3(0.067, 0.075, 0.082);      // #111315
-  vec3 spotLight = vec3(0.110, 0.135, 0.125);  // subtle cool-emerald studio fill
+  // Bold diagonal translucent green jelly-like plastic strips over black -> charcoal -> smoky white gradient
+  float diag = clamp(uv.x * 0.72 + uv.y * 0.55 - 0.18, 0.0, 1.0);
+  float textSafe = smoothstep(0.08, 0.68, uv.x * 0.8 + uv.y * 0.35);
 
-  float grad = smoothstep(-0.6, 0.8, p.y * 0.6 + p.x * 0.25);
-  vec3 col = mix(bgDark, bgMid, grad);
+  // Flowing smoky FBM drift along the diagonal
+  vec2 flow = vec2(-t * 0.45, -t * 0.32) + m * 0.12 + vec2(scrollShift * 0.25, 0.0);
+  float w1 = fbm(p * 1.15 + flow);
+  float w2 = fbm(p * 1.85 - flow * 0.7 + vec2(w1 * 1.35));
+  float smoke = smoothstep(0.22, 0.85, diag * 0.78 + w2 * 0.45);
 
-  // Soft studio spotlight behind the sofa
-  float spot = exp(-length((p - vec2(0.18, 0.12) - m * 0.25) * vec2(0.85, 1.15)) * 1.45);
-  col = mix(col, spotLight, spot * (0.65 + 0.2 * sin(t + f * 2.0)));
+  vec3 pureBlack  = vec3(0.024, 0.024, 0.027);
+  vec3 charcoal   = vec3(0.110, 0.114, 0.122);
+  vec3 midSmoke   = vec3(0.320, 0.328, 0.338);
+  vec3 smokyWhite = vec3(0.760, 0.768, 0.775);
 
-  // Subtle ambient vignette
-  float vig = smoothstep(1.5, 0.35, length(p * vec2(0.75, 1.0)));
-  col *= mix(0.72, 1.0, vig);
+  vec3 baseCol = mix(pureBlack, charcoal, smoothstep(0.05, 0.52, smoke));
+  baseCol = mix(baseCol, midSmoke, smoothstep(0.45, 0.82, smoke) * textSafe);
+  baseCol = mix(baseCol, smokyWhite, smoothstep(0.68, 0.98, smoke) * textSafe * 0.82);
 
-  // Ultra-fine film grain
-  float grain = (hash(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.018;
+  // Wide diagonal jelly strips with organic wobble
+  float wobble = sin(p.y * 1.8 - p.x * 1.2 + t * 1.3) * 0.12 + (w1 - 0.5) * 0.18;
+  float stripCoord = (p.x * 0.72 - p.y * 0.69) * 2.8 + wobble + scrollShift * 1.2;
+  float stripF = fract(stripCoord);
+  float jellyProfile = sin(stripF * 3.14159);
+  float jellySlope = cos(stripF * 3.14159);
+
+  // Distinct rounded jelly bars with clean dark gaps
+  float stripMask = smoothstep(0.22, 0.34, jellyProfile);
+  float edgeShadow = smoothstep(0.20, 0.28, jellyProfile) * (1.0 - smoothstep(0.28, 0.42, jellyProfile));
+
+  // Refracted smoky background inside each jelly strip
+  vec2 refractP = p + vec2(jellySlope * 0.08, -jellySlope * 0.06) * stripMask;
+  float rw = fbm(refractP * 1.6 + flow);
+  vec3 refractedBg = mix(baseCol, smokyWhite * 0.55, rw * 0.45 * textSafe);
+
+  // Vibrant translucent emerald jelly tint + glossy plastic specular
+  vec3 jellyCore = vec3(0.09, 0.34, 0.15);
+  vec3 jellyGlow = vec3(0.26, 0.72, 0.36);
+  vec3 jellyBody = mix(jellyCore, jellyGlow, smoothstep(0.3, 0.95, jellyProfile)) + refractedBg * 0.45;
+
+  float spec1 = pow(max(0.0, jellyProfile * 0.75 + jellySlope * 0.55), 18.0) * stripMask;
+  float spec2 = pow(max(0.0, jellyProfile * 0.65 - jellySlope * 0.60), 28.0) * stripMask;
+
+  vec3 col = mix(baseCol, jellyBody, stripMask * (0.45 + 0.45 * textSafe));
+  col *= 1.0 - edgeShadow * 0.45;
+  col += vec3(0.82, 1.0, 0.85) * spec1 * (0.45 + 0.45 * textSafe);
+  col += vec3(0.55, 0.92, 0.64) * spec2 * 0.35;
+
+  // Fine film grain
+  float grain = (hash(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.022;
   col += grain;
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);

@@ -11,8 +11,32 @@ export function Header() {
   const { brand, copy } = content;
   const [open, setOpen] = useState(false);
   const [location] = useLocation();
+  const [overDarkHero, setOverDarkHero] = useState(() => location === "/");
 
   useEffect(() => setOpen(false), [location]);
+
+  useEffect(() => {
+    if (location !== "/") {
+      setOverDarkHero(false);
+      return;
+    }
+    const update = () => {
+      const hero = document.querySelector<HTMLElement>(".l26-story");
+      if (!hero) {
+        setOverDarkHero(false);
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      setOverDarkHero(rect.bottom > 72);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [location]);
 
   useEffect(() => {
     if (!open) return;
@@ -41,7 +65,7 @@ export function Header() {
 
   return (
     <>
-      <header className="hdr">
+      <header className={`hdr ${overDarkHero && !open ? "hdr--hero" : ""}`.trim()}>
         <div className={`${ui.containerWide} hdr-in`}>
           <Link href="/" className="flex items-center gap-3">
             {brand.logoUrl ? (
